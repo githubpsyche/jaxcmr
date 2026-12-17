@@ -14,6 +14,8 @@ project:
     - tutorials/*.qmd
     - overview/*.qmd
     - overview/*.ipynb
+    - analyses/*.qmd
+    - models/*.qmd
     - templates.qmd
     - template-data.qmd
     - running-templates.qmd
@@ -31,6 +33,7 @@ project:
     - reference/helpers.qmd
     - reference/examples.qmd
     - reference/loss-*.qmd
+    - reference/specifications.qmd
     - reference/models*.qmd
     - reference/components*.qmd
     - reference/fitting.qmd
@@ -43,6 +46,7 @@ project:
   resources:
     - .nojekyll
     - templates/data/**
+    - templates/results/**
     - downloads/**
 
 website:
@@ -63,6 +67,10 @@ website:
         text: Tutorials
       - href: overview/index.qmd
         text: Library Guide
+      - href: analyses/index.qmd
+        text: Analyses
+      - href: models/index.qmd
+        text: Models
       - href: reference/index.qmd
         text: API Reference
       - href: templates.qmd
@@ -98,6 +106,26 @@ website:
         - overview/fitting.ipynb
         - overview/simulation.ipynb
         - overview/evaluation.ipynb
+    - title: Behavioural analyses
+      id: analyses
+      contents:
+        - href: analyses/index.qmd
+          text: Overview
+        - analyses/recall.qmd
+        - analyses/lag-crp.qmd
+        - analyses/distance-crp.qmd
+        - analyses/clustering.qmd
+        - analyses/categories.qmd
+        - analyses/aggregation.qmd
+        - analyses/intervals.qmd
+    - title: Models
+      contents:
+        - models/index.qmd
+        - models/cmr.qmd
+        - models/source-only.qmd
+        - models/broad.qmd
+        - models/semantics.qmd
+        - models/configure.qmd
     - title: API Reference
       id: api-reference
       collapse-level: 1
@@ -194,6 +222,8 @@ website:
         - section: Memory models
           href: reference/index.html#memory-models
           contents:
+            - href: reference/specifications.qmd
+              text: Named specifications
             - section: Memory-search models
               href: reference/models.qmd
               contents:
@@ -299,6 +329,10 @@ website:
             - templates/simulation.ipynb
             - templates/parameter_shifting.ipynb
             - templates/model_comparison.ipynb
+        - href: analyses/index.html
+          text: How the scores are calculated
+        - href: analyses/intervals.html
+          text: Confidence intervals
         - template-data.qmd
         - running-templates.qmd
 

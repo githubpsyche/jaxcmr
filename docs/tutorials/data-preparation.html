@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -315,6 +315,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Library Guide</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../analyses/index.html"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../models/index.html"> 
+<span class="menu-text">Models</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../reference/index.html"> 
 <span class="menu-text">API Reference</span></a>
   </li>  
@@ -375,12 +383,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="1">
     <h2 id="toc-title">On this page</h2>
     <ul>
-    <li><a href="#start-with-scored-records" id="toc-start-with-scored-records" class="nav-link active" data-scroll-target="#start-with-scored-records">Start with scored records</a></li>
+    <li><a href="#parameters" id="toc-parameters" class="nav-link active" data-scroll-target="#parameters">Parameters</a></li>
+    <li><a href="#start-with-scored-records" id="toc-start-with-scored-records" class="nav-link" data-scroll-target="#start-with-scored-records">Start with scored records</a></li>
     <li><a href="#align-trials-study-positions-and-item-identities" id="toc-align-trials-study-positions-and-item-identities" class="nav-link" data-scroll-target="#align-trials-study-positions-and-item-identities">Align trials, study positions and item identities</a></li>
     <li><a href="#prepare-semantic-inputs" id="toc-prepare-semantic-inputs" class="nav-link" data-scroll-target="#prepare-semantic-inputs">Prepare semantic inputs</a></li>
     <li><a href="#save-and-reuse-the-inputs" id="toc-save-and-reuse-the-inputs" class="nav-link" data-scroll-target="#save-and-reuse-the-inputs">Save and reuse the inputs</a></li>
     </ul>
-  <div class="quarto-code-links"><h2>Code Links</h2><ul><li><a href="../downloads/tutorials/data-preparation.ipynb"><i class="bi bi-download"></i>Download notebook</a></li></ul></div></nav>
+  <div class="quarto-code-links"><h2>Code Links</h2><ul><li><a href="../downloads/tutorials/data-preparation.ipynb"><i class="bi bi-download"></i>Download notebook</a></li><li><a href="https://colab.research.google.com/github/githubpsyche/jaxcmr/blob/main/guide/tutorials/data-preparation.ipynb" rel="noopener" target="_blank"><i class="bi bi-box-arrow-up-right"></i>Open in Colab</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -409,6 +418,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="TOC-body" role="doc-toc" aria-labelledby="toc-title-body">
     <h2 id="toc-title-body">On this page</h2>
     <ul>
+    <li><a href="#parameters" id="toc-parameters-body">Parameters</a></li>
     <li><a href="#start-with-scored-records" id="toc-start-with-scored-records-body">Start with scored records</a></li>
     <li><a href="#align-trials-study-positions-and-item-identities" id="toc-align-trials-study-positions-and-item-identities-body">Align trials, study positions and item identities</a></li>
     <li><a href="#prepare-semantic-inputs" id="toc-prepare-semantic-inputs-body">Prepare semantic inputs</a></li>
@@ -416,12 +426,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </ul>
   </nav>
 </details>
-<p>Turn scored study and recall records into a dataset and aligned semantic inputs. This small, invented example uses four stimuli and three lists so that every conversion is visible; its feature values are for teaching, not empirical semantic estimates. Run the notebook from top to bottom after <a href="../developer-setup.html">Local setup with VS Code</a>, or use Colab; no input files are needed.</p>
+<p>How do you record which items someone studied and the order in which they recalled them? This notebook shows how to turn scored free recall records into a JAXCMR data file using three example lists.</p>
+<p>To use your own records, supply each participant’s ID, the items in study order and the correctly recalled items in recall order. The notebook saves <code>teaching_recall.mat</code>, a lookup table of item IDs, item features and matrices of similarities and distances.</p>
+<p>You can <a href="https://colab.research.google.com/github/githubpsyche/jaxcmr/blob/main/guide/tutorials/data-preparation.ipynb">open this notebook in Google Colab</a> to run it in your browser, as shown in the <a href="https://githubpsyche.github.io/jaxcmr/colab-setup.html">Colab setup guide</a>.</p>
+<section id="parameters" class="level2">
+<h2 class="anchored" data-anchor-id="parameters">Parameters</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 68%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>What it controls</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>project_root</code></td>
+<td>Folder for relative paths. With <code>None</code>, use the project folder or the current working folder in Colab.</td>
+</tr>
+<tr class="even">
+<td><code>output_dir</code></td>
+<td>Folder for the results of this analysis.</td>
+</tr>
+</tbody>
+</table>
 <div id="8ebb11be" class="cell" data-tags="[&quot;parameters&quot;]" data-execution_count="1">
 <details open="" class="code-fold">
 <summary>1 — Set the output location</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a>project_root <span class="op">=</span> <span class="va">None</span>  <span class="co"># Git root locally; the working directory otherwise.</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>output_dir <span class="op">=</span> <span class="st">"results/tutorial/data-preparation"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co"># Choose where to save the data and item ratings.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>project_root <span class="op">=</span> <span class="va">None</span>  <span class="co"># Git root locally; the working directory otherwise.</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>output_dir <span class="op">=</span> <span class="st">"results/tutorial/data-preparation"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="16d7b9ed" class="cell">
@@ -444,7 +481,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-6"><a href="#cb3-6" aria-label="6"></a></span>
 <span id="cb3-7"><a href="#cb3-7" aria-label="7"></a><span class="im">from</span> jaxcmr.components.factory <span class="im">import</span> build_trial_connections_from_similarity</span>
 <span id="cb3-8"><a href="#cb3-8" aria-label="8"></a><span class="im">from</span> jaxcmr.helpers <span class="im">import</span> find_project_root, resolve_project_path</span>
-<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a><span class="im">from</span> jaxcmr.helpers <span class="im">import</span> load_data, save_dict_to_hdf5</span>
+<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a><span class="im">from</span> jaxcmr <span class="im">import</span> load_data, load_similarity, save_data</span>
 <span id="cb3-10"><a href="#cb3-10" aria-label="10"></a><span class="im">from</span> jaxcmr.math <span class="im">import</span> cosine_similarity_matrix</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
@@ -462,6 +499,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-9"><a href="#cb4-9" aria-label="9"></a>output_path.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+</section>
 <section id="start-with-scored-records" class="level2">
 <h2 class="anchored" data-anchor-id="start-with-scored-records">Start with scored records</h2>
 <p>Each record is one study–recall trial. Responses have already been matched to stimulus identities, in recall order. These lists contain no repeated presentations or intrusions; deciding how to score those is part of preparing a real experiment, before this conversion.</p>
@@ -555,6 +593,7 @@ recalls =
 <section id="prepare-semantic-inputs" class="level2">
 <h2 class="anchored" data-anchor-id="prepare-semantic-inputs">Prepare semantic inputs</h2>
 <p>Rows of an item-feature matrix must follow the shared ID order: item 1 is row 0. Here the features are supplied explicitly; real features could come from a separately chosen embedding model or stimulus descriptors. Human pairwise similarity ratings instead begin with an item-by-item matrix and its row/column labels.</p>
+<p>The example uses invented feature values to illustrate the calculations.</p>
 <div id="2d1c6ddf" class="cell" data-execution_count="8">
 <details open="" class="code-fold">
 <summary>8 — Align item features and calculate cosine similarities</summary>
@@ -610,29 +649,38 @@ Cosine distances:
 </section>
 <section id="save-and-reuse-the-inputs" class="level2">
 <h2 class="anchored" data-anchor-id="save-and-reuse-the-inputs">Save and reuse the inputs</h2>
+<p>Keep one row per list in <code>data</code> and store each similarity matrix separately by name in the same file. The example uses <code>semantic</code>. To include several matrices, give each one a name, as in <code>similarities={"semantic": meaning, "visual": appearance}</code>. Use the same code with a filename ending in <code>.h5</code> to write HDF5 instead.</p>
 <div id="86f6dfef" class="cell" data-execution_count="10">
 <details open="" class="code-fold">
 <summary>10 — Save the dataset, semantic arrays and stimulus lookup</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a>dataset_path <span class="op">=</span> output_path <span class="op">/</span> <span class="st">"teaching_recall.h5"</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-label="2"></a>save_dict_to_hdf5(data, <span class="bu">str</span>(dataset_path))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a>dataset_path <span class="op">=</span> output_path <span class="op">/</span> <span class="st">"teaching_recall.mat"</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-label="2"></a>save_data(data, dataset_path, similarities<span class="op">=</span>{<span class="st">"semantic"</span>: np.asarray(similarities)})</span>
 <span id="cb15-3"><a href="#cb15-3" aria-label="3"></a>np.save(output_path <span class="op">/</span> <span class="st">"item_features.npy"</span>, np.asarray(features))</span>
 <span id="cb15-4"><a href="#cb15-4" aria-label="4"></a>np.save(output_path <span class="op">/</span> <span class="st">"semantic_similarities.npy"</span>, np.asarray(similarities))</span>
 <span id="cb15-5"><a href="#cb15-5" aria-label="5"></a>np.save(output_path <span class="op">/</span> <span class="st">"semantic_distances.npy"</span>, np.asarray(distances))</span>
 <span id="cb15-6"><a href="#cb15-6" aria-label="6"></a>(output_path <span class="op">/</span> <span class="st">"stimulus_ids.json"</span>).write_text(json.dumps(item_ids, indent<span class="op">=</span><span class="dv">2</span>) <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb15-7"><a href="#cb15-7" aria-label="7"></a>reloaded <span class="op">=</span> load_data(<span class="bu">str</span>(dataset_path))</span>
-<span id="cb15-8"><a href="#cb15-8" aria-label="8"></a>arrays_preserved <span class="op">=</span> <span class="bu">all</span>(np.array_equal(data[name], reloaded[name]) <span class="cf">for</span> name <span class="kw">in</span> data)</span>
-<span id="cb15-9"><a href="#cb15-9" aria-label="9"></a><span class="cf">assert</span> arrays_preserved</span>
-<span id="cb15-10"><a href="#cb15-10" aria-label="10"></a><span class="bu">print</span>(<span class="st">"All dataset arrays preserved:"</span>, arrays_preserved)</span>
-<span id="cb15-11"><a href="#cb15-11" aria-label="11"></a><span class="bu">print</span>(<span class="st">"Saved files:"</span>, <span class="bu">sorted</span>(path.name <span class="cf">for</span> path <span class="kw">in</span> output_path.iterdir()))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-7"><a href="#cb15-7" aria-label="7"></a>reloaded <span class="op">=</span> load_data(dataset_path)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-label="8"></a>np.testing.assert_array_equal(load_similarity(dataset_path, field<span class="op">=</span><span class="st">"semantic"</span>), similarities)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-label="9"></a>arrays_preserved <span class="op">=</span> <span class="bu">all</span>(np.array_equal(data[name], reloaded[name]) <span class="cf">for</span> name <span class="kw">in</span> data)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-label="10"></a><span class="cf">assert</span> arrays_preserved</span>
+<span id="cb15-11"><a href="#cb15-11" aria-label="11"></a><span class="bu">print</span>(<span class="st">"All dataset arrays preserved:"</span>, arrays_preserved)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-label="12"></a><span class="bu">print</span>(<span class="st">"Saved files:"</span>, <span class="bu">sorted</span>(path.name <span class="cf">for</span> path <span class="kw">in</span> output_path.iterdir()))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>All dataset arrays preserved: True
-Saved files: ['item_features.npy', 'semantic_distances.npy', 'semantic_similarities.npy', 'stimulus_ids.json', 'teaching_recall.h5']</code></pre>
+Saved files: ['item_features.npy', 'semantic_distances.npy', 'semantic_similarities.npy', 'stimulus_ids.json', 'teaching_recall.mat']</code></pre>
 </div>
 </div>
-<p>Supply <code>teaching_recall.h5</code> as an analysis input and, for semantic analyses, <code>semantic_distances.npy</code> as <code>distance_matrix_path</code>. This example’s condition field is <code>condition</code>, so use queries such as <code>data['condition'] == 1</code> rather than the workshop’s <code>list_type</code>. Keep <code>stimulus_ids.json</code> with the semantic arrays when adapting the procedure to another experiment.</p>
-<p><a href="../downloads/examples/war-photo-data-preparation.ipynb">Complete research example: preparing the war-photo-recall data</a> shows the original workbook reconciliation, scoring exclusions, item mapping and saved provenance. It requires private lab inputs and is provided for inspection; the tutorial above is self-contained. The real example’s final feature table contains <strong>emotion ratings</strong>, not semantic associations.</p>
-<p>Continue with <a href="../tutorials/template-tour.html">From data to model comparison</a>.</p>
+<p>For a first analysis, open <a href="https://colab.research.google.com/github/githubpsyche/jaxcmr/blob/main/templates/spc.ipynb">Recall probability by study position</a>. If you start a new Colab session, upload <code>teaching_recall.mat</code> to the Files panel. Use these settings for all three lists, including the shorter ones.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-label="1"></a>data_paths <span class="op">=</span> [<span class="st">"/content/teaching_recall.mat"</span>]</span>
+<span id="cb17-2"><a href="#cb17-2" aria-label="2"></a>data_labels <span class="op">=</span> [<span class="st">"Observed"</span>]</span>
+<span id="cb17-3"><a href="#cb17-3" aria-label="3"></a>trial_queries <span class="op">=</span> [<span class="va">None</span>]</span>
+<span id="cb17-4"><a href="#cb17-4" aria-label="4"></a>labels <span class="op">=</span> [<span class="st">"All lists"</span>]</span>
+<span id="cb17-5"><a href="#cb17-5" aria-label="5"></a>complete_lists_only <span class="op">=</span> <span class="va">False</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Check <code>summary_intervals.csv</code> after the analysis. At study position 3 the two participants’ recall probabilities are 0.5 and 0, giving a mean of 0.25. Only one participant studied a fourth item, so the confidence limits at position 4 are blank.</p>
+<p>This dataset uses <code>condition</code> for its list types. To select the first condition alone, set <code>trial_queries = ["data['condition'] == 1"]</code> and <code>labels = ["Condition 1"]</code>. Keep <code>stimulus_ids.json</code> with the arrays. The distance and fitting templates read the saved ratings with <code>similarity_field = "semantic"</code>. Leave the optional external matrix paths at <code>None</code>.</p>
+<p>The <a href="https://githubpsyche.github.io/jaxcmr/downloads/examples/war-photo-data-preparation.ipynb">war photograph example</a> shows how the original workbooks were reconciled and scored. It requires private lab records and is provided for inspection. Its feature table gives emotion ratings.</p>
+<p>Continue with <a href="https://githubpsyche.github.io/jaxcmr/tutorials/template-tour.html">From data to model comparison</a>.</p>
 
 
 </section>

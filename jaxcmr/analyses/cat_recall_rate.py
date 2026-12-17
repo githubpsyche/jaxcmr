@@ -176,6 +176,7 @@ def plot_category_rates(
     confidence_level: float = 0.95,
     n_resamples: int = 9999,
     bootstrap_seed: int | None = None,
+    curve_results: list[dict] | None = None,
     contrast_name: str | None = None,
 ) -> Axes:
     """Plot category means from participant rates already calculated for each group.
@@ -198,6 +199,10 @@ def plot_category_rates(
     contrast_name : str, optional
         Title for the category legend.
 
+    curve_results : list, optional
+        Append participant values, plotted means and interval endpoints for
+        each curve in drawing order. Omit to return only the usual axes.
+
     Returns
     -------
     Axes
@@ -216,6 +221,16 @@ def plot_category_rates(
             n_resamples=n_resamples,
             bootstrap_seed=bootstrap_seed,
         )
+        if curve_results is not None:
+            mean, low, high = np.full((3, len(category_labels)), np.nan)
+            for index, value, errors in summaries:
+                mean[index] = value
+                low[index] = value - errors[0][0]
+                high[index] = value + errors[1][0]
+            curve_results.append(dict(
+                x=category_labels, values=subject_values_for_dataset, mean=mean,
+                n=np.isfinite(subject_values_for_dataset).sum(axis=0), low=low, high=high,
+            ))
         if not summaries:
             continue
         offsets = (

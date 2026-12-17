@@ -2,13 +2,17 @@
 title: "Memory-search models"
 ---
 
+Choose a [named specification](../models/index.qmd) for fitting. The modules below are the building blocks of these and other models.
+
+The [specifications API](specifications.qmd) lists the named models and shows how to inspect or change their parameters before fitting.
+
 ## Context Maintenance and Retrieval
 
 [Ordinary CMR](models-cmr.qmd) learns associations between items and temporal context. Its factory combines two associative memories, a context, and a [response policy](components-response.qmd). The [model interface](typing.qmd#jaxcmr.typing.MemorySearch) describes the events that simulators and losses use.
 
 ## Semantic associations
 
-The first recall uses temporal support. After that, the last recalled item cues semantic support for the next response. Two choices determine which factory to use.
+For CMR the first recall uses temporal support. The additive semantic eCMR factory also includes source support from the first response. After that, the last recalled item cues semantic support for the next response. Two choices determine which factory to use.
 
 | Combination at retrieval | Vocabulary input | Factory |
 |---|---|---|
@@ -26,6 +30,16 @@ Both models add support from temporal and emotional context when choosing the ne
 | [CMR3](models-factories.qmd#jaxcmr.models.cmr3.make_factory) | Negative feature | No initial valence association | Positive feature |
 
 The [trial-input reference](components-factory.qmd) shows how valence and vocabulary IDs are matched to the model's item codes.
+
+### CMR3 in JAXCMR {#cmr3}
+
+Suppose someone recalls a negative word. Does that make another negative word more likely to come to mind than a positive word? In [Cohen and Kahana’s CMR3 (2022)](https://memory.psych.upenn.edu/files/pubs/CoheKaha22.pdf#page=4), positive and negative experiences contribute separately to emotional context. Recalling a negative word can reinstate the negative context associated with it. A neutral word has no valence feature of its own, although it can become associated with the emotional context present during study.
+
+Valence and arousal play different roles in the published model. Valence determines which emotional features are active. Arousal can strengthen associations from both temporal and emotional context to an item. In their [word-list study](https://memory.psych.upenn.edu/files/pubs/CoheKaha22.pdf#page=9), Cohen and Kahana set the arousal multiplier to one to examine clustering by valence alone. [Broad eCMR](../models/broad.qmd#relationship-to-published-models) also allows enhancement of both types of association, while retaining binary emotional categories.
+
+The JAXCMR [CMR3 factory](models-factories.qmd#jaxcmr.models.cmr3.make_factory) implements the valence representation for individual lists. It reads the sign of `valence`, uses nonzero valence to identify items eligible for enhanced learning and takes no independent arousal measure. The [source-switch variant](models-factories.qmd#jaxcmr.models.cmr3_source_switch.make_factory) also allows temporal context to change when the valence category changes during study.
+
+These variants are available through custom configurations. Neither factory uses a supplied semantic matrix. Both default to [stopping by output position](components-response.qmd). In the published model, context cues semantic associates, memories carry over across lists and items compete for recall over time. A retrieved item must also pass a context match criterion before it is reported. These features are outside the scope of the two factories.
 
 ## Repeated presentations
 

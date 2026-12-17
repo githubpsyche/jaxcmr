@@ -84,12 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -319,11 +316,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Library Guide</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link active" href="../analyses/index.html" aria-current="page"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../models/index.html"> 
+<span class="menu-text">Models</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../reference/index.html"> 
 <span class="menu-text">API Reference</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="../templates.html" aria-current="page"> 
+    <a class="nav-link" href="../templates.html"> 
 <span class="menu-text">Templates</span></a>
   </li>  
 </ul>
@@ -494,6 +499,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../analyses/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How the scores are calculated</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analyses/intervals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Confidence intervals</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../template-data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">About the example data</span></a>
   </div>
@@ -513,7 +530,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="1">
     <h2 id="toc-title">On this page</h2>
     <ul>
-    <li><a href="#configure-this-run" id="toc-configure-this-run" class="nav-link active" data-scroll-target="#configure-this-run">Configure this run</a></li>
+    <li><a href="#parameters" id="toc-parameters" class="nav-link active" data-scroll-target="#parameters">Parameters</a></li>
+    <li><a href="#configure-this-run" id="toc-configure-this-run" class="nav-link" data-scroll-target="#configure-this-run">Configure this run</a></li>
     <li><a href="#load-baseline-fits-and-select-trials" id="toc-load-baseline-fits-and-select-trials" class="nav-link" data-scroll-target="#load-baseline-fits-and-select-trials">Load baseline fits and select trials</a></li>
     <li><a href="#simulate-baseline-and-changed-parameters" id="toc-simulate-baseline-and-changed-parameters" class="nav-link" data-scroll-target="#simulate-baseline-and-changed-parameters">Simulate baseline and changed parameters</a></li>
     <li><a href="#compare-recall-with-the-fitted-baseline" id="toc-compare-recall-with-the-fitted-baseline" class="nav-link" data-scroll-target="#compare-recall-with-the-fitted-baseline">Compare recall with the fitted baseline</a></li>
@@ -547,6 +565,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="TOC-body" role="doc-toc" aria-labelledby="toc-title-body">
     <h2 id="toc-title-body">On this page</h2>
     <ul>
+    <li><a href="#parameters" id="toc-parameters-body">Parameters</a></li>
     <li><a href="#configure-this-run" id="toc-configure-this-run-body">Configure this run</a></li>
     <li><a href="#load-baseline-fits-and-select-trials" id="toc-load-baseline-fits-and-select-trials-body">Load baseline fits and select trials</a></li>
     <li><a href="#simulate-baseline-and-changed-parameters" id="toc-simulate-baseline-and-changed-parameters-body">Simulate baseline and changed parameters</a></li>
@@ -554,177 +573,194 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </ul>
   </nav>
 </details>
-<p>How do recall predictions change when a fitted parameter changes? Compare each intervention with the fitted baseline on the same study lists, holding the other parameters at their fitted values.</p>
-<div id="notebook-reference">
+<p>How would recall change if a parameter took a different value? This notebook simulates recall on the same study lists using the fitted values and the alternatives you specify.</p>
+<p>In <em>Configure this run</em>, select the original data file and a saved fit from the <a href="https://colab.research.google.com/github/githubpsyche/jaxcmr/blob/main/templates/fitting.ipynb">fitting notebook</a>. Choose which values to vary, individually or together. The notebook saves the responses and settings for each case and can plot the differences from the fitted model.</p>
+<p>You can <a href="https://colab.research.google.com/github/githubpsyche/jaxcmr/blob/main/templates/parameter_shifting.ipynb">open this notebook in Google Colab</a> to run it in your browser, as shown in the <a href="https://githubpsyche.github.io/jaxcmr/colab-setup.html">Colab setup guide</a>.</p>
+<section id="parameters" class="level2">
+<h2 class="anchored" data-anchor-id="parameters">Parameters</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 32%">
+<col style="width: 68%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Parameter</th>
-<th>Meaning</th>
+<th>What it controls</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>fit_paths</code>, <code>model_labels</code></td>
-<td>Name the baseline fit JSON files and their optional display labels.</td>
+<td><code>project_root</code></td>
+<td>Folder for relative paths. With <code>None</code>, use the project folder or the current working folder in Colab.</td>
 </tr>
 <tr class="even">
-<td><code>parameter_sweeps</code></td>
-<td>Choose a baseline (<code>fit</code>), a single <code>parameter</code>, and its <code>values</code>. Each value is a separate simulation starting from the baseline.</td>
+<td><code>data_path</code></td>
+<td>The original <code>.mat</code> or <code>.h5</code> observations file recorded in the fit.</td>
 </tr>
 <tr class="odd">
-<td><code>parameter_interventions</code></td>
-<td>Choose a baseline and a set of <code>overrides</code> to apply together in one simulation. The optional <code>label</code> names that case in figures.</td>
+<td><code>output_dir</code></td>
+<td>Folder for the results of this analysis.</td>
+</tr>
+<tr class="even">
+<td><code>fit_paths</code></td>
+<td>Pair each label with a saved fit, for example <code>{"CMR": "results/fits/my_fit.json"}</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>model_labels</code></td>
+<td>Optional names for figures, keyed by the labels in <code>fit_paths</code>.</td>
 </tr>
 <tr class="even">
 <td><code>trial_query</code></td>
-<td>Select trials to simulate. With <code>None</code>, use the rows or query recorded in each fit.</td>
+<td>Rule for selecting lists to simulate. With <code>None</code>, use the selection recorded with each fit.</td>
 </tr>
 <tr class="odd">
-<td><code>max_subjects</code>, <code>subject_indices</code></td>
-<td>Limit the sorted participant IDs (zero keeps all), then optionally select by zero-based index. Individual fits apply only to their own participants.</td>
+<td><code>max_subjects</code></td>
+<td>Number of participants to include, starting with the lowest IDs. Use <code>0</code> for everyone.</td>
 </tr>
 <tr class="even">
-<td><code>experiment_count</code>, <code>simulation_seed</code></td>
-<td>Replications per selected trial and the random seed. Replications keep the participant ID of the original trial.</td>
+<td><code>subject_indices</code></td>
+<td>Positions in the sorted participant list after applying <code>max_subjects</code>. Use <code>[0]</code> for the first or <code>[]</code> for all selected participants.</td>
 </tr>
 <tr class="odd">
-<td><code>project_root</code>, <code>data_path</code>, <code>output_dir</code></td>
-<td>Project directory for relative paths, HDF5 observation file, and output directory.</td>
+<td><code>parameter_sweeps</code></td>
+<td>Give the baseline <code>fit</code>, one <code>parameter</code> and a list of <code>values</code>. Each simulation starts from the fitted values.</td>
 </tr>
 <tr class="even">
+<td><code>parameter_interventions</code></td>
+<td>Give the baseline <code>fit</code>, the parameter <code>overrides</code> to apply together and, optionally, a <code>label</code> for the figure.</td>
+</tr>
+<tr class="odd">
+<td><code>experiment_count</code></td>
+<td>Number of times to simulate each study list.</td>
+</tr>
+<tr class="even">
+<td><code>simulation_seed</code></td>
+<td>Starting value for sampling responses. Keep it the same to reproduce a simulation.</td>
+</tr>
+<tr class="odd">
 <td><code>enable_x64</code></td>
-<td>Use 64-bit JAX calculations.</td>
-</tr>
-<tr class="odd">
-<td><code>comparison_analysis_configs</code>, <code>single_analysis_configs</code></td>
-<td>Plot the requested analyses with the datasets overlaid or separately. Each entry names an analysis plotter and can supply its arguments and trial query. An empty list skips that set of figures.</td>
+<td>Use 64-bit numbers for model calculations when <code>True</code>.</td>
 </tr>
 <tr class="even">
-<td><code>analysis_trial_query</code>, <code>filter_repeated_recalls</code></td>
-<td>Select trials for the figures and optionally remove repeated responses before plotting.</td>
+<td><code>confidence_level</code></td>
+<td>Confidence level for the intervals around the means. Use <code>0.95</code> for 95%.</td>
 </tr>
 <tr class="odd">
-<td><code>confidence_level</code>, <code>plot_seed</code></td>
-<td>Confidence level and bootstrap seed for participant summaries.</td>
+<td><code>plot_seed</code></td>
+<td>Starting value for resampling participants. Keep it the same to reproduce the intervals.</td>
 </tr>
 <tr class="even">
-<td><code>redo_figures</code>, <code>figure_dir</code>, <code>figure_str</code></td>
-<td>Draw the figures, choose their directory, and set the filename stem. An empty stem displays figures without saving.</td>
+<td><code>comparison_analysis_configs</code></td>
+<td>Analyses to plot together for the observations and model predictions.</td>
 </tr>
 <tr class="odd">
-<td><code>figure_size</code>, <code>figure_formats</code></td>
-<td>Figure width and height in inches and the file formats to save.</td>
+<td><code>single_analysis_configs</code></td>
+<td>Analyses to plot separately for each set of responses.</td>
+</tr>
+<tr class="even">
+<td><code>analysis_trial_query</code></td>
+<td>Which lists to include in figures. The example keeps lists with no unused study positions.</td>
+</tr>
+<tr class="odd">
+<td><code>filter_repeated_recalls</code></td>
+<td>Remove repeated responses before calculating the measures shown in the figures.</td>
+</tr>
+<tr class="even">
+<td><code>redo_figures</code></td>
+<td>Set to <code>True</code> to draw the behavioural figures.</td>
+</tr>
+<tr class="odd">
+<td><code>figure_dir</code></td>
+<td>Folder for saved figures. With <code>None</code>, use <code>output_dir</code>.</td>
+</tr>
+<tr class="even">
+<td><code>figure_str</code></td>
+<td>First part of each figure filename. Use <code>""</code> to display figures without saving them.</td>
+</tr>
+<tr class="odd">
+<td><code>figure_formats</code></td>
+<td>File types to save, for example <code>["png", "pdf"]</code>.</td>
+</tr>
+<tr class="even">
+<td><code>figure_size</code></td>
+<td>Width and height of each figure in inches.</td>
 </tr>
 </tbody>
 </table>
-<p>Each named comparison gets a directory under <code>output_dir</code> containing <code>baseline.h5</code>, a response file per changed value (<code>&lt;parameter&gt;_&lt;value&gt;.h5</code>) or <code>intervention.h5</code>, and matching JSON settings. Figures for each comparison go in its own directory under <code>figure_dir</code> or <code>output_dir</code>.</p>
-</div>
+</section>
 <section id="configure-this-run" class="level2">
 <h2 class="anchored" data-anchor-id="configure-this-run">Configure this run</h2>
-<div id="4b959e7c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T01:47:37.755346Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T01:47:37.755268Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T01:47:37.760089Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T01:47:37.759732Z&quot;}}" data-tags="[&quot;parameters&quot;]" data-execution_count="1">
+<p>Use the filename saved by your own run in <code>fit_paths</code>. If you used a separate similarity matrix, keep it at the path recorded in the fit.</p>
+<p>For the archived Dupertuys fits, use <code>data_path = "data/Dupertuys2026.h5"</code>. New fits use the MAT file by default.</p>
+<div id="4b959e7c" class="cell" data-tags="[&quot;parameters&quot;]">
 <details open="" class="code-fold">
 <summary>Choose baselines, parameter changes, and figures</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co"># Files and directories</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co"># Use the original observations file recorded in the fit.</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>project_root <span class="op">=</span> <span class="va">None</span>  <span class="co"># Explicit folder, enclosing Git root, or current directory.</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>data_path <span class="op">=</span> <span class="st">"data/Dupertuys2026.h5"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>data_path <span class="op">=</span> <span class="st">"data/Dupertuys2026.mat"</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>output_dir <span class="op">=</span> <span class="st">"results/parameter_shifting"</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-label="5"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a><span class="co"># Saved fits</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>fit_paths <span class="op">=</span> {</span>
-<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>    <span class="st">"CMR"</span>: <span class="st">"data/fits/Dupertuys2026_CMR_demo.json"</span>,</span>
-<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>    <span class="st">"eCMR_source_only"</span>: <span class="st">"data/fits/Dupertuys2026_eCMR_source_only.json"</span>,</span>
-<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>    <span class="st">"eCMR_broad"</span>: <span class="st">"data/fits/Dupertuys2026_eCMR_broad.json"</span>,</span>
-<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a>}</span>
-<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a>model_labels <span class="op">=</span> {</span>
-<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a>    <span class="st">"CMR"</span>: <span class="st">"CMR"</span>,</span>
-<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a>    <span class="st">"eCMR_source_only"</span>: <span class="st">"Source-only eCMR"</span>,</span>
-<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a>    <span class="st">"eCMR_broad"</span>: <span class="st">"Broader eCMR"</span>,</span>
-<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a>}</span>
-<span id="cb1-17"><a href="#cb1-17" aria-label="17"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-label="18"></a><span class="co"># Trials and participants</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-label="19"></a>trial_query <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-label="20"></a>max_subjects <span class="op">=</span> <span class="dv">0</span>  <span class="co"># Zero keeps all participants; a positive value selects the first IDs.</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-label="21"></a>subject_indices <span class="op">=</span> []</span>
-<span id="cb1-22"><a href="#cb1-22" aria-label="22"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-label="23"></a><span class="co"># Parameter changes</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-label="24"></a>parameter_sweeps <span class="op">=</span> {</span>
-<span id="cb1-25"><a href="#cb1-25" aria-label="25"></a>    <span class="st">"CMR_encoding"</span>: {</span>
-<span id="cb1-26"><a href="#cb1-26" aria-label="26"></a>        <span class="st">"fit"</span>: <span class="st">"CMR"</span>,</span>
-<span id="cb1-27"><a href="#cb1-27" aria-label="27"></a>        <span class="st">"parameter"</span>: <span class="st">"encoding_drift_rate"</span>,</span>
-<span id="cb1-28"><a href="#cb1-28" aria-label="28"></a>        <span class="st">"values"</span>: [<span class="fl">0.2</span>, <span class="fl">0.5</span>, <span class="fl">0.8</span>],</span>
-<span id="cb1-29"><a href="#cb1-29" aria-label="29"></a>    },</span>
-<span id="cb1-30"><a href="#cb1-30" aria-label="30"></a>    <span class="st">"eCMR_source_only_encoding"</span>: {</span>
-<span id="cb1-31"><a href="#cb1-31" aria-label="31"></a>        <span class="st">"fit"</span>: <span class="st">"eCMR_source_only"</span>,</span>
-<span id="cb1-32"><a href="#cb1-32" aria-label="32"></a>        <span class="st">"parameter"</span>: <span class="st">"encoding_drift_rate"</span>,</span>
-<span id="cb1-33"><a href="#cb1-33" aria-label="33"></a>        <span class="st">"values"</span>: [<span class="fl">0.2</span>, <span class="fl">0.5</span>, <span class="fl">0.8</span>],</span>
-<span id="cb1-34"><a href="#cb1-34" aria-label="34"></a>    },</span>
-<span id="cb1-35"><a href="#cb1-35" aria-label="35"></a>    <span class="st">"eCMR_broad_encoding"</span>: {</span>
-<span id="cb1-36"><a href="#cb1-36" aria-label="36"></a>        <span class="st">"fit"</span>: <span class="st">"eCMR_broad"</span>,</span>
-<span id="cb1-37"><a href="#cb1-37" aria-label="37"></a>        <span class="st">"parameter"</span>: <span class="st">"encoding_drift_rate"</span>,</span>
-<span id="cb1-38"><a href="#cb1-38" aria-label="38"></a>        <span class="st">"values"</span>: [<span class="fl">0.2</span>, <span class="fl">0.5</span>, <span class="fl">0.8</span>],</span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a><span class="co"># Select the saved fits. They retain the matrix chosen during fitting.</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>fit_paths <span class="op">=</span> {<span class="st">"CMR"</span>: <span class="st">"results/fits/Dupertuys2026_CMR_fit_best_of_4.json"</span>}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>model_labels <span class="op">=</span> {}</span>
+<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a><span class="co"># Trials and participants</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a>trial_query <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a>max_subjects <span class="op">=</span> <span class="dv">0</span>  <span class="co"># Zero keeps all participants; a positive value selects the first IDs.</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a>subject_indices <span class="op">=</span> []</span>
+<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a><span class="co"># Parameter changes</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a>parameter_sweeps <span class="op">=</span> {</span>
+<span id="cb1-17"><a href="#cb1-17" aria-label="17"></a>    <span class="st">"CMR_encoding"</span>: {</span>
+<span id="cb1-18"><a href="#cb1-18" aria-label="18"></a>        <span class="st">"fit"</span>: <span class="st">"CMR"</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-label="19"></a>        <span class="st">"parameter"</span>: <span class="st">"encoding_drift_rate"</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-label="20"></a>        <span class="st">"values"</span>: [<span class="fl">0.2</span>, <span class="fl">0.5</span>, <span class="fl">0.8</span>],</span>
+<span id="cb1-21"><a href="#cb1-21" aria-label="21"></a>    },</span>
+<span id="cb1-22"><a href="#cb1-22" aria-label="22"></a>}</span>
+<span id="cb1-23"><a href="#cb1-23" aria-label="23"></a>parameter_interventions <span class="op">=</span> {}</span>
+<span id="cb1-24"><a href="#cb1-24" aria-label="24"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-label="25"></a><span class="co"># Simulation</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-label="26"></a>experiment_count <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-label="27"></a>simulation_seed <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-label="28"></a>enable_x64 <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-label="29"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-label="30"></a><span class="co"># Behavioral figures</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-label="31"></a>confidence_level <span class="op">=</span> <span class="fl">0.95</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-label="32"></a>plot_seed <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-label="33"></a>comparison_analysis_configs <span class="op">=</span> [</span>
+<span id="cb1-34"><a href="#cb1-34" aria-label="34"></a>    {<span class="st">"target"</span>: <span class="st">"jaxcmr.analyses.spc.plot_spc"</span>, <span class="st">"title"</span>: <span class="st">"Recall by study position"</span>},</span>
+<span id="cb1-35"><a href="#cb1-35" aria-label="35"></a>    {</span>
+<span id="cb1-36"><a href="#cb1-36" aria-label="36"></a>        <span class="st">"target"</span>: <span class="st">"jaxcmr.analyses.pnr.plot_pnr"</span>,</span>
+<span id="cb1-37"><a href="#cb1-37" aria-label="37"></a>        <span class="st">"title"</span>: <span class="st">"First recall"</span>,</span>
+<span id="cb1-38"><a href="#cb1-38" aria-label="38"></a>        <span class="st">"kwargs"</span>: {<span class="st">"query_recall_position"</span>: <span class="dv">0</span>},</span>
 <span id="cb1-39"><a href="#cb1-39" aria-label="39"></a>    },</span>
-<span id="cb1-40"><a href="#cb1-40" aria-label="40"></a>    <span class="st">"temporal_emotional_modulation"</span>: {</span>
-<span id="cb1-41"><a href="#cb1-41" aria-label="41"></a>        <span class="st">"fit"</span>: <span class="st">"eCMR_broad"</span>,</span>
-<span id="cb1-42"><a href="#cb1-42" aria-label="42"></a>        <span class="st">"parameter"</span>: <span class="st">"phi_emot_modulates_temporal"</span>,</span>
-<span id="cb1-43"><a href="#cb1-43" aria-label="43"></a>        <span class="st">"values"</span>: [<span class="va">False</span>, <span class="va">True</span>],</span>
+<span id="cb1-40"><a href="#cb1-40" aria-label="40"></a>    {</span>
+<span id="cb1-41"><a href="#cb1-41" aria-label="41"></a>        <span class="st">"target"</span>: <span class="st">"jaxcmr.analyses.crp.plot_crp"</span>,</span>
+<span id="cb1-42"><a href="#cb1-42" aria-label="42"></a>        <span class="st">"title"</span>: <span class="st">"Temporal transitions"</span>,</span>
+<span id="cb1-43"><a href="#cb1-43" aria-label="43"></a>        <span class="st">"kwargs"</span>: {<span class="st">"max_lag"</span>: <span class="dv">5</span>},</span>
 <span id="cb1-44"><a href="#cb1-44" aria-label="44"></a>    },</span>
-<span id="cb1-45"><a href="#cb1-45" aria-label="45"></a>}</span>
-<span id="cb1-46"><a href="#cb1-46" aria-label="46"></a>parameter_interventions <span class="op">=</span> {}</span>
-<span id="cb1-47"><a href="#cb1-47" aria-label="47"></a></span>
-<span id="cb1-48"><a href="#cb1-48" aria-label="48"></a><span class="co"># Simulation</span></span>
-<span id="cb1-49"><a href="#cb1-49" aria-label="49"></a>experiment_count <span class="op">=</span> <span class="dv">10</span></span>
-<span id="cb1-50"><a href="#cb1-50" aria-label="50"></a>simulation_seed <span class="op">=</span> <span class="dv">2</span></span>
-<span id="cb1-51"><a href="#cb1-51" aria-label="51"></a>enable_x64 <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb1-52"><a href="#cb1-52" aria-label="52"></a></span>
-<span id="cb1-53"><a href="#cb1-53" aria-label="53"></a><span class="co"># Behavioral figures</span></span>
-<span id="cb1-54"><a href="#cb1-54" aria-label="54"></a>confidence_level <span class="op">=</span> <span class="fl">0.95</span></span>
-<span id="cb1-55"><a href="#cb1-55" aria-label="55"></a>plot_seed <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb1-56"><a href="#cb1-56" aria-label="56"></a>comparison_analysis_configs <span class="op">=</span> [</span>
-<span id="cb1-57"><a href="#cb1-57" aria-label="57"></a>    {<span class="st">"target"</span>: <span class="st">"jaxcmr.analyses.spc.plot_spc"</span>, <span class="st">"title"</span>: <span class="st">"Recall by study position"</span>},</span>
-<span id="cb1-58"><a href="#cb1-58" aria-label="58"></a>    {</span>
-<span id="cb1-59"><a href="#cb1-59" aria-label="59"></a>        <span class="st">"target"</span>: <span class="st">"jaxcmr.analyses.pnr.plot_pnr"</span>,</span>
-<span id="cb1-60"><a href="#cb1-60" aria-label="60"></a>        <span class="st">"title"</span>: <span class="st">"First recall"</span>,</span>
-<span id="cb1-61"><a href="#cb1-61" aria-label="61"></a>        <span class="st">"kwargs"</span>: {<span class="st">"query_recall_position"</span>: <span class="dv">0</span>},</span>
-<span id="cb1-62"><a href="#cb1-62" aria-label="62"></a>    },</span>
-<span id="cb1-63"><a href="#cb1-63" aria-label="63"></a>    {</span>
-<span id="cb1-64"><a href="#cb1-64" aria-label="64"></a>        <span class="st">"target"</span>: <span class="st">"jaxcmr.analyses.crp.plot_crp"</span>,</span>
-<span id="cb1-65"><a href="#cb1-65" aria-label="65"></a>        <span class="st">"title"</span>: <span class="st">"Temporal transitions"</span>,</span>
-<span id="cb1-66"><a href="#cb1-66" aria-label="66"></a>        <span class="st">"kwargs"</span>: {<span class="st">"max_lag"</span>: <span class="dv">5</span>},</span>
-<span id="cb1-67"><a href="#cb1-67" aria-label="67"></a>    },</span>
-<span id="cb1-68"><a href="#cb1-68" aria-label="68"></a>    {</span>
-<span id="cb1-69"><a href="#cb1-69" aria-label="69"></a>        <span class="st">"target"</span>: <span class="st">"jaxcmr.analyses.cat_recall_rate.plot_cat_recall_rate"</span>,</span>
-<span id="cb1-70"><a href="#cb1-70" aria-label="70"></a>        <span class="st">"title"</span>: <span class="st">"Category recall within mixed lists"</span>,</span>
-<span id="cb1-71"><a href="#cb1-71" aria-label="71"></a>        <span class="st">"contrast_name"</span>: <span class="st">"Item category"</span>,</span>
-<span id="cb1-72"><a href="#cb1-72" aria-label="72"></a>        <span class="st">"trial_query"</span>: <span class="st">"data['list_type'] == 1"</span>,</span>
-<span id="cb1-73"><a href="#cb1-73" aria-label="73"></a>        <span class="st">"kwargs"</span>: {</span>
-<span id="cb1-74"><a href="#cb1-74" aria-label="74"></a>            <span class="st">"category_field"</span>: <span class="st">"valence"</span>,</span>
-<span id="cb1-75"><a href="#cb1-75" aria-label="75"></a>            <span class="st">"category_values"</span>: [<span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>],</span>
-<span id="cb1-76"><a href="#cb1-76" aria-label="76"></a>            <span class="st">"category_labels"</span>: [<span class="st">"Emotional"</span>, <span class="st">"Neutral"</span>],</span>
-<span id="cb1-77"><a href="#cb1-77" aria-label="77"></a>            <span class="st">"valid_field"</span>: <span class="st">"pres_itemnos"</span>,</span>
-<span id="cb1-78"><a href="#cb1-78" aria-label="78"></a>        },</span>
-<span id="cb1-79"><a href="#cb1-79" aria-label="79"></a>    },</span>
-<span id="cb1-80"><a href="#cb1-80" aria-label="80"></a>]</span>
-<span id="cb1-81"><a href="#cb1-81" aria-label="81"></a>single_analysis_configs <span class="op">=</span> []</span>
-<span id="cb1-82"><a href="#cb1-82" aria-label="82"></a>analysis_trial_query <span class="op">=</span> <span class="st">"jnp.all(data['pres_itemnos'] &gt; 0, 1)"</span></span>
-<span id="cb1-83"><a href="#cb1-83" aria-label="83"></a>filter_repeated_recalls <span class="op">=</span> <span class="va">False</span></span>
-<span id="cb1-84"><a href="#cb1-84" aria-label="84"></a>redo_figures <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb1-85"><a href="#cb1-85" aria-label="85"></a></span>
-<span id="cb1-86"><a href="#cb1-86" aria-label="86"></a><span class="co"># Output locations and figure settings</span></span>
-<span id="cb1-87"><a href="#cb1-87" aria-label="87"></a>figure_dir <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb1-88"><a href="#cb1-88" aria-label="88"></a>figure_str <span class="op">=</span> <span class="st">"model_and_data"</span>  <span class="co"># Empty displays figures without saving.</span></span>
-<span id="cb1-89"><a href="#cb1-89" aria-label="89"></a>figure_formats <span class="op">=</span> [<span class="st">"png"</span>]</span>
-<span id="cb1-90"><a href="#cb1-90" aria-label="90"></a>figure_size <span class="op">=</span> (<span class="dv">10</span>, <span class="fl">4.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-45"><a href="#cb1-45" aria-label="45"></a>    {</span>
+<span id="cb1-46"><a href="#cb1-46" aria-label="46"></a>        <span class="st">"target"</span>: <span class="st">"jaxcmr.analyses.termination_probability.plot_termination_probability"</span>,</span>
+<span id="cb1-47"><a href="#cb1-47" aria-label="47"></a>        <span class="st">"title"</span>: <span class="st">"Probability of stopping by output position"</span>,</span>
+<span id="cb1-48"><a href="#cb1-48" aria-label="48"></a>    },</span>
+<span id="cb1-49"><a href="#cb1-49" aria-label="49"></a>]</span>
+<span id="cb1-50"><a href="#cb1-50" aria-label="50"></a>single_analysis_configs <span class="op">=</span> []</span>
+<span id="cb1-51"><a href="#cb1-51" aria-label="51"></a>analysis_trial_query <span class="op">=</span> <span class="st">"jnp.all(data['pres_itemnos'] &gt; 0, 1)"</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-label="52"></a>filter_repeated_recalls <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-label="53"></a>redo_figures <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-label="54"></a></span>
+<span id="cb1-55"><a href="#cb1-55" aria-label="55"></a><span class="co"># Output locations and figure settings</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-label="56"></a>figure_dir <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-label="57"></a>figure_str <span class="op">=</span> <span class="st">"model_and_data"</span>  <span class="co"># Empty displays figures without saving.</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-label="58"></a>figure_formats <span class="op">=</span> [<span class="st">"png"</span>]</span>
+<span id="cb1-59"><a href="#cb1-59" aria-label="59"></a>figure_size <span class="op">=</span> (<span class="dv">10</span>, <span class="fl">4.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 <section id="load-baseline-fits-and-select-trials" class="level2">
 <h2 class="anchored" data-anchor-id="load-baseline-fits-and-select-trials">Load baseline fits and select trials</h2>
-<div id="1ff8716c" class="cell" data-execution_count="2">
+<div id="1ff8716c" class="cell">
 <details open="" class="code-fold">
 <summary>Install JAXCMR in Colab</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="im">import</span> sys</span>
@@ -733,7 +769,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>    <span class="op">%</span>pip install <span class="op">--</span>upgrade <span class="st">"jaxcmr @ git+https://github.com/githubpsyche/jaxcmr.git@main"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="28080c07" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T01:47:37.764511Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T01:47:37.764447Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T01:47:38.919276Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T01:47:38.918726Z&quot;}}" data-execution_count="3">
+<div id="28080c07" class="cell">
 <details open="" class="code-fold">
 <summary>Import dataset and model operations</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="im">import</span> json</span>
@@ -756,7 +792,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-18"><a href="#cb3-18" aria-label="18"></a><span class="im">from</span> jaxcmr.simulation <span class="im">import</span> simulate_dataset</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="9436509c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T01:47:38.925277Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T01:47:38.925195Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T01:47:38.945257Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T01:47:38.944837Z&quot;}}" data-execution_count="4">
+<div id="9436509c" class="cell">
 <details open="" class="code-fold">
 <summary>Load the observation file</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>root_path <span class="op">=</span> resolve_project_root(project_root)</span>
@@ -775,348 +811,213 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-14"><a href="#cb4-14" aria-label="14"></a>)</span>
 <span id="cb4-15"><a href="#cb4-15" aria-label="15"></a>subjects <span class="op">=</span> np.asarray(data[<span class="st">"subject"</span>]).ravel()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code>Prepared bundled input: data/Dupertuys2026.h5
-Prepared bundled input: data/fits/Dupertuys2026_CMR_demo.json
-Prepared bundled input: data/fits/Dupertuys2026_eCMR_source_only.json
-Prepared bundled input: data/fits/Dupertuys2026_eCMR_broad.json</code></pre>
 </div>
-</div>
-<div id="b7b98569" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T01:47:38.946676Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T01:47:38.946594Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T01:47:39.148196Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T01:47:39.147782Z&quot;}}" data-execution_count="5">
+<div id="b7b98569" class="cell">
 <details open="" class="code-fold">
 <summary>Load baselines and select their trials</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a>fit_paths <span class="op">=</span> {name: resolve_project_path(path, root_path) <span class="cf">for</span> name, path <span class="kw">in</span> fit_paths.items()}</span>
-<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>records <span class="op">=</span> {name: json.loads(path.read_text()) <span class="cf">for</span> name, path <span class="kw">in</span> fit_paths.items()}</span>
-<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a><span class="cf">if</span> <span class="kw">not</span> records:</span>
-<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Supply at least one saved fit."</span>)</span>
-<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a>display_labels <span class="op">=</span> {</span>
-<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>    name: model_labels.get(name, record.get(<span class="st">"label"</span>, name))</span>
-<span id="cb6-7"><a href="#cb6-7" aria-label="7"></a>    <span class="cf">for</span> name, record <span class="kw">in</span> records.items()</span>
-<span id="cb6-8"><a href="#cb6-8" aria-label="8"></a>}</span>
-<span id="cb6-9"><a href="#cb6-9" aria-label="9"></a>subject_ids <span class="op">=</span> np.unique(subjects)</span>
-<span id="cb6-10"><a href="#cb6-10" aria-label="10"></a><span class="cf">if</span> max_subjects:</span>
-<span id="cb6-11"><a href="#cb6-11" aria-label="11"></a>    subject_ids <span class="op">=</span> subject_ids[:max_subjects]</span>
-<span id="cb6-12"><a href="#cb6-12" aria-label="12"></a><span class="cf">if</span> subject_indices:</span>
-<span id="cb6-13"><a href="#cb6-13" aria-label="13"></a>    subject_ids <span class="op">=</span> subject_ids[np.asarray(subject_indices, dtype<span class="op">=</span><span class="bu">int</span>)]</span>
-<span id="cb6-14"><a href="#cb6-14" aria-label="14"></a></span>
-<span id="cb6-15"><a href="#cb6-15" aria-label="15"></a>selections <span class="op">=</span> {}</span>
-<span id="cb6-16"><a href="#cb6-16" aria-label="16"></a><span class="cf">for</span> name, record <span class="kw">in</span> records.items():</span>
-<span id="cb6-17"><a href="#cb6-17" aria-label="17"></a>    <span class="cf">if</span> record.get(<span class="st">"data_path"</span>, data_source) <span class="op">!=</span> data_source:</span>
-<span id="cb6-18"><a href="#cb6-18" aria-label="18"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: the fit refers to a different observation file."</span>)</span>
-<span id="cb6-19"><a href="#cb6-19" aria-label="19"></a>    <span class="cf">if</span> trial_query <span class="kw">is</span> <span class="va">None</span> <span class="kw">and</span> <span class="st">"selected_trial_indices"</span> <span class="kw">in</span> record:</span>
-<span id="cb6-20"><a href="#cb6-20" aria-label="20"></a>        mask <span class="op">=</span> (</span>
-<span id="cb6-21"><a href="#cb6-21" aria-label="21"></a>            jnp.zeros(<span class="bu">len</span>(subjects), dtype<span class="op">=</span><span class="bu">bool</span>)</span>
-<span id="cb6-22"><a href="#cb6-22" aria-label="22"></a>            .at[jnp.asarray(record[<span class="st">"selected_trial_indices"</span>], dtype<span class="op">=</span><span class="bu">int</span>)]</span>
-<span id="cb6-23"><a href="#cb6-23" aria-label="23"></a>            .<span class="bu">set</span>(<span class="va">True</span>)</span>
-<span id="cb6-24"><a href="#cb6-24" aria-label="24"></a>        )</span>
-<span id="cb6-25"><a href="#cb6-25" aria-label="25"></a>    <span class="cf">else</span>:</span>
-<span id="cb6-26"><a href="#cb6-26" aria-label="26"></a>        mask <span class="op">=</span> generate_trial_mask(</span>
-<span id="cb6-27"><a href="#cb6-27" aria-label="27"></a>            data,</span>
-<span id="cb6-28"><a href="#cb6-28" aria-label="28"></a>            trial_query</span>
-<span id="cb6-29"><a href="#cb6-29" aria-label="29"></a>            <span class="cf">if</span> trial_query <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span></span>
-<span id="cb6-30"><a href="#cb6-30" aria-label="30"></a>            <span class="cf">else</span> record.get(<span class="st">"trial_query"</span>, record.get(<span class="st">"data_query"</span>)),</span>
-<span id="cb6-31"><a href="#cb6-31" aria-label="31"></a>        )</span>
-<span id="cb6-32"><a href="#cb6-32" aria-label="32"></a>    mask <span class="op">&amp;=</span> jnp.isin(data[<span class="st">"subject"</span>].ravel(), subject_ids)</span>
-<span id="cb6-33"><a href="#cb6-33" aria-label="33"></a>    <span class="cf">if</span> <span class="kw">not</span> record.get(<span class="st">"pooled"</span>, record[<span class="st">"fits"</span>][<span class="st">"subject"</span>] <span class="op">==</span> [<span class="op">-</span><span class="dv">1</span>]):</span>
-<span id="cb6-34"><a href="#cb6-34" aria-label="34"></a>        mask <span class="op">&amp;=</span> jnp.isin(</span>
-<span id="cb6-35"><a href="#cb6-35" aria-label="35"></a>            data[<span class="st">"subject"</span>].ravel(), jnp.asarray(record[<span class="st">"fits"</span>][<span class="st">"subject"</span>])</span>
-<span id="cb6-36"><a href="#cb6-36" aria-label="36"></a>        )</span>
-<span id="cb6-37"><a href="#cb6-37" aria-label="37"></a>    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">bool</span>(mask.<span class="bu">any</span>()):</span>
-<span id="cb6-38"><a href="#cb6-38" aria-label="38"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: no observations match the selected work unit."</span>)</span>
-<span id="cb6-39"><a href="#cb6-39" aria-label="39"></a>    selections[name] <span class="op">=</span> mask</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>fit_paths <span class="op">=</span> {name: resolve_project_path(path, root_path) <span class="cf">for</span> name, path <span class="kw">in</span> fit_paths.items()}</span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>records <span class="op">=</span> {name: json.loads(path.read_text()) <span class="cf">for</span> name, path <span class="kw">in</span> fit_paths.items()}</span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a><span class="cf">if</span> <span class="kw">not</span> records:</span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Supply at least one saved fit."</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>display_labels <span class="op">=</span> {</span>
+<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>    name: model_labels.get(name, record.get(<span class="st">"label"</span>, name))</span>
+<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a>    <span class="cf">for</span> name, record <span class="kw">in</span> records.items()</span>
+<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a>}</span>
+<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a>subject_ids <span class="op">=</span> np.unique(subjects)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-label="10"></a><span class="cf">if</span> max_subjects:</span>
+<span id="cb5-11"><a href="#cb5-11" aria-label="11"></a>    subject_ids <span class="op">=</span> subject_ids[:max_subjects]</span>
+<span id="cb5-12"><a href="#cb5-12" aria-label="12"></a><span class="cf">if</span> subject_indices:</span>
+<span id="cb5-13"><a href="#cb5-13" aria-label="13"></a>    subject_ids <span class="op">=</span> subject_ids[np.asarray(subject_indices, dtype<span class="op">=</span><span class="bu">int</span>)]</span>
+<span id="cb5-14"><a href="#cb5-14" aria-label="14"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-label="15"></a>selections <span class="op">=</span> {}</span>
+<span id="cb5-16"><a href="#cb5-16" aria-label="16"></a><span class="cf">for</span> name, record <span class="kw">in</span> records.items():</span>
+<span id="cb5-17"><a href="#cb5-17" aria-label="17"></a>    <span class="cf">if</span> record.get(<span class="st">"data_path"</span>, data_source) <span class="op">!=</span> data_source:</span>
+<span id="cb5-18"><a href="#cb5-18" aria-label="18"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: the fit refers to a different observation file."</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-label="19"></a>    <span class="cf">if</span> trial_query <span class="kw">is</span> <span class="va">None</span> <span class="kw">and</span> <span class="st">"selected_trial_indices"</span> <span class="kw">in</span> record:</span>
+<span id="cb5-20"><a href="#cb5-20" aria-label="20"></a>        mask <span class="op">=</span> (</span>
+<span id="cb5-21"><a href="#cb5-21" aria-label="21"></a>            jnp.zeros(<span class="bu">len</span>(subjects), dtype<span class="op">=</span><span class="bu">bool</span>)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-label="22"></a>            .at[jnp.asarray(record[<span class="st">"selected_trial_indices"</span>], dtype<span class="op">=</span><span class="bu">int</span>)]</span>
+<span id="cb5-23"><a href="#cb5-23" aria-label="23"></a>            .<span class="bu">set</span>(<span class="va">True</span>)</span>
+<span id="cb5-24"><a href="#cb5-24" aria-label="24"></a>        )</span>
+<span id="cb5-25"><a href="#cb5-25" aria-label="25"></a>    <span class="cf">else</span>:</span>
+<span id="cb5-26"><a href="#cb5-26" aria-label="26"></a>        mask <span class="op">=</span> generate_trial_mask(</span>
+<span id="cb5-27"><a href="#cb5-27" aria-label="27"></a>            data,</span>
+<span id="cb5-28"><a href="#cb5-28" aria-label="28"></a>            trial_query</span>
+<span id="cb5-29"><a href="#cb5-29" aria-label="29"></a>            <span class="cf">if</span> trial_query <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-label="30"></a>            <span class="cf">else</span> record.get(<span class="st">"trial_query"</span>, record.get(<span class="st">"data_query"</span>)),</span>
+<span id="cb5-31"><a href="#cb5-31" aria-label="31"></a>        )</span>
+<span id="cb5-32"><a href="#cb5-32" aria-label="32"></a>    mask <span class="op">&amp;=</span> jnp.isin(data[<span class="st">"subject"</span>].ravel(), subject_ids)</span>
+<span id="cb5-33"><a href="#cb5-33" aria-label="33"></a>    <span class="cf">if</span> <span class="kw">not</span> record.get(<span class="st">"pooled"</span>, record[<span class="st">"fits"</span>][<span class="st">"subject"</span>] <span class="op">==</span> [<span class="op">-</span><span class="dv">1</span>]):</span>
+<span id="cb5-34"><a href="#cb5-34" aria-label="34"></a>        mask <span class="op">&amp;=</span> jnp.isin(</span>
+<span id="cb5-35"><a href="#cb5-35" aria-label="35"></a>            data[<span class="st">"subject"</span>].ravel(), jnp.asarray(record[<span class="st">"fits"</span>][<span class="st">"subject"</span>])</span>
+<span id="cb5-36"><a href="#cb5-36" aria-label="36"></a>        )</span>
+<span id="cb5-37"><a href="#cb5-37" aria-label="37"></a>    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">bool</span>(mask.<span class="bu">any</span>()):</span>
+<span id="cb5-38"><a href="#cb5-38" aria-label="38"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: no observations match the selected work unit."</span>)</span>
+<span id="cb5-39"><a href="#cb5-39" aria-label="39"></a>    selections[name] <span class="op">=</span> mask</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 <section id="simulate-baseline-and-changed-parameters" class="level2">
 <h2 class="anchored" data-anchor-id="simulate-baseline-and-changed-parameters">Simulate baseline and changed parameters</h2>
 <p>Each case starts from the fitted parameter values. The baseline and its interventions use the same selected trials, simulator, and random seed. A simulator that imposes observed recall counts lets you examine changes in recall order at those counts.</p>
-<div id="a8a4427d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T01:47:38.921057Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T01:47:38.920889Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T01:47:38.924112Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T01:47:38.923627Z&quot;}}" data-execution_count="6">
+<div id="a8a4427d" class="cell">
 <details open="" class="code-fold">
-<summary>Read vocabulary features used by a model</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="kw">def</span> load_features(record):</span>
-<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>    embedding_path <span class="op">=</span> record.get(<span class="st">"embedding_path"</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>    category_path <span class="op">=</span> record.get(<span class="st">"emotion_feature_path"</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a>    embeddings <span class="op">=</span> np.load(resolve_project_path(embedding_path, root_path)) <span class="cf">if</span> embedding_path <span class="cf">else</span> <span class="va">None</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a>    categories <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a>    <span class="cf">if</span> category_path:</span>
-<span id="cb7-7"><a href="#cb7-7" aria-label="7"></a>        column <span class="op">=</span> <span class="bu">int</span>(record.get(<span class="st">"feature_column"</span>, <span class="dv">6</span>))</span>
-<span id="cb7-8"><a href="#cb7-8" aria-label="8"></a>        categories <span class="op">=</span> np.load(resolve_project_path(category_path, root_path))[:, column : column <span class="op">+</span> <span class="dv">1</span>]</span>
-<span id="cb7-9"><a href="#cb7-9" aria-label="9"></a>    <span class="cf">if</span> record.get(<span class="st">"concat_features"</span>):</span>
-<span id="cb7-10"><a href="#cb7-10" aria-label="10"></a>        <span class="cf">return</span> np.concatenate([categories, embeddings], axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb7-11"><a href="#cb7-11" aria-label="11"></a>    <span class="cf">return</span> categories <span class="cf">if</span> categories <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="cf">else</span> embeddings</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<summary>Recover and check the inputs recorded at fitting</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="im">from</span> jaxcmr.specifications.records <span class="im">import</span> load_fit_features</span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>features_by_model <span class="op">=</span> {</span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a>    key: load_fit_features(record, root_path, observations<span class="op">=</span>data_path)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a>    <span class="cf">for</span> key, record <span class="kw">in</span> records.items()</span>
+<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="234747c4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T01:47:39.149644Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T01:47:39.149563Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T01:47:39.369579Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T01:47:39.369131Z&quot;}}" data-execution_count="7">
+<div id="234747c4" class="cell">
 <details open="" class="code-fold">
 <summary>List the cases for each baseline comparison</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="cf">if</span> <span class="bu">set</span>(parameter_sweeps) <span class="op">&amp;</span> <span class="bu">set</span>(parameter_interventions):</span>
-<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Sweep and intervention names must be distinct"</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>comparisons <span class="op">=</span> {}</span>
-<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a><span class="cf">for</span> name, sweep <span class="kw">in</span> parameter_sweeps.items():</span>
-<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>    values <span class="op">=</span> sweep[<span class="st">"values"</span>]</span>
-<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>    <span class="cf">if</span> <span class="kw">not</span> values <span class="kw">or</span> <span class="bu">len</span>(<span class="bu">set</span>(values)) <span class="op">!=</span> <span class="bu">len</span>(values):</span>
-<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: supply distinct parameter values"</span>)</span>
-<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a>    comparisons[name] <span class="op">=</span> {</span>
-<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a>        <span class="st">"fit"</span>: sweep[<span class="st">"fit"</span>],</span>
-<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a>        <span class="st">"cases"</span>: [{<span class="st">"label"</span>: <span class="bu">str</span>(value), <span class="st">"stem"</span>: <span class="ss">f"</span><span class="sc">{</span>sweep[<span class="st">'parameter'</span>]<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">"</span>,</span>
-<span id="cb8-11"><a href="#cb8-11" aria-label="11"></a>                   <span class="st">"overrides"</span>: {sweep[<span class="st">"parameter"</span>]: value}} <span class="cf">for</span> value <span class="kw">in</span> values],</span>
-<span id="cb8-12"><a href="#cb8-12" aria-label="12"></a>    }</span>
-<span id="cb8-13"><a href="#cb8-13" aria-label="13"></a><span class="cf">for</span> name, intervention <span class="kw">in</span> parameter_interventions.items():</span>
-<span id="cb8-14"><a href="#cb8-14" aria-label="14"></a>    <span class="cf">if</span> <span class="kw">not</span> intervention[<span class="st">"overrides"</span>]:</span>
-<span id="cb8-15"><a href="#cb8-15" aria-label="15"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: supply at least one parameter override"</span>)</span>
-<span id="cb8-16"><a href="#cb8-16" aria-label="16"></a>    comparisons[name] <span class="op">=</span> {</span>
-<span id="cb8-17"><a href="#cb8-17" aria-label="17"></a>        <span class="st">"fit"</span>: intervention[<span class="st">"fit"</span>],</span>
-<span id="cb8-18"><a href="#cb8-18" aria-label="18"></a>        <span class="st">"cases"</span>: [{<span class="st">"label"</span>: intervention.get(<span class="st">"label"</span>, name), <span class="st">"stem"</span>: <span class="st">"intervention"</span>,</span>
-<span id="cb8-19"><a href="#cb8-19" aria-label="19"></a>                   <span class="st">"overrides"</span>: intervention[<span class="st">"overrides"</span>]}],</span>
-<span id="cb8-20"><a href="#cb8-20" aria-label="20"></a>    }</span>
-<span id="cb8-21"><a href="#cb8-21" aria-label="21"></a></span>
-<span id="cb8-22"><a href="#cb8-22" aria-label="22"></a><span class="cf">for</span> name, comparison <span class="kw">in</span> comparisons.items():</span>
-<span id="cb8-23"><a href="#cb8-23" aria-label="23"></a>    parameter_names <span class="op">=</span> records[comparison[<span class="st">"fit"</span>]][<span class="st">"fits"</span>].keys() <span class="op">-</span> {<span class="st">"subject"</span>}</span>
-<span id="cb8-24"><a href="#cb8-24" aria-label="24"></a>    <span class="cf">for</span> case <span class="kw">in</span> comparison[<span class="st">"cases"</span>]:</span>
-<span id="cb8-25"><a href="#cb8-25" aria-label="25"></a>        <span class="cf">for</span> key <span class="kw">in</span> case[<span class="st">"overrides"</span>]:</span>
-<span id="cb8-26"><a href="#cb8-26" aria-label="26"></a>            <span class="cf">if</span> key <span class="kw">not</span> <span class="kw">in</span> parameter_names:</span>
-<span id="cb8-27"><a href="#cb8-27" aria-label="27"></a>                <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: unknown or invalid parameter </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="cf">if</span> <span class="bu">set</span>(parameter_sweeps) <span class="op">&amp;</span> <span class="bu">set</span>(parameter_interventions):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Sweep and intervention names must be distinct"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>comparisons <span class="op">=</span> {}</span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a><span class="cf">for</span> name, sweep <span class="kw">in</span> parameter_sweeps.items():</span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a>    values <span class="op">=</span> sweep[<span class="st">"values"</span>]</span>
+<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a>    <span class="cf">if</span> <span class="kw">not</span> values <span class="kw">or</span> <span class="bu">len</span>(<span class="bu">set</span>(values)) <span class="op">!=</span> <span class="bu">len</span>(values):</span>
+<span id="cb7-7"><a href="#cb7-7" aria-label="7"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: supply distinct parameter values"</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-label="8"></a>    comparisons[name] <span class="op">=</span> {</span>
+<span id="cb7-9"><a href="#cb7-9" aria-label="9"></a>        <span class="st">"fit"</span>: sweep[<span class="st">"fit"</span>],</span>
+<span id="cb7-10"><a href="#cb7-10" aria-label="10"></a>        <span class="st">"cases"</span>: [{<span class="st">"label"</span>: <span class="bu">str</span>(value), <span class="st">"stem"</span>: <span class="ss">f"</span><span class="sc">{</span>sweep[<span class="st">'parameter'</span>]<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">"</span>,</span>
+<span id="cb7-11"><a href="#cb7-11" aria-label="11"></a>                   <span class="st">"overrides"</span>: {sweep[<span class="st">"parameter"</span>]: value}} <span class="cf">for</span> value <span class="kw">in</span> values],</span>
+<span id="cb7-12"><a href="#cb7-12" aria-label="12"></a>    }</span>
+<span id="cb7-13"><a href="#cb7-13" aria-label="13"></a><span class="cf">for</span> name, intervention <span class="kw">in</span> parameter_interventions.items():</span>
+<span id="cb7-14"><a href="#cb7-14" aria-label="14"></a>    <span class="cf">if</span> <span class="kw">not</span> intervention[<span class="st">"overrides"</span>]:</span>
+<span id="cb7-15"><a href="#cb7-15" aria-label="15"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: supply at least one parameter override"</span>)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-label="16"></a>    comparisons[name] <span class="op">=</span> {</span>
+<span id="cb7-17"><a href="#cb7-17" aria-label="17"></a>        <span class="st">"fit"</span>: intervention[<span class="st">"fit"</span>],</span>
+<span id="cb7-18"><a href="#cb7-18" aria-label="18"></a>        <span class="st">"cases"</span>: [{<span class="st">"label"</span>: intervention.get(<span class="st">"label"</span>, name), <span class="st">"stem"</span>: <span class="st">"intervention"</span>,</span>
+<span id="cb7-19"><a href="#cb7-19" aria-label="19"></a>                   <span class="st">"overrides"</span>: intervention[<span class="st">"overrides"</span>]}],</span>
+<span id="cb7-20"><a href="#cb7-20" aria-label="20"></a>    }</span>
+<span id="cb7-21"><a href="#cb7-21" aria-label="21"></a></span>
+<span id="cb7-22"><a href="#cb7-22" aria-label="22"></a><span class="cf">for</span> name, comparison <span class="kw">in</span> comparisons.items():</span>
+<span id="cb7-23"><a href="#cb7-23" aria-label="23"></a>    parameter_names <span class="op">=</span> records[comparison[<span class="st">"fit"</span>]][<span class="st">"fits"</span>].keys() <span class="op">-</span> {<span class="st">"subject"</span>}</span>
+<span id="cb7-24"><a href="#cb7-24" aria-label="24"></a>    <span class="cf">for</span> case <span class="kw">in</span> comparison[<span class="st">"cases"</span>]:</span>
+<span id="cb7-25"><a href="#cb7-25" aria-label="25"></a>        <span class="cf">for</span> key <span class="kw">in</span> case[<span class="st">"overrides"</span>]:</span>
+<span id="cb7-26"><a href="#cb7-26" aria-label="26"></a>            <span class="cf">if</span> key <span class="op">==</span> <span class="st">"semantic_scale"</span> <span class="kw">and</span> records[comparison[<span class="st">"fit"</span>]].get(<span class="st">"semantic_enabled"</span>) <span class="kw">is</span> <span class="va">False</span>:</span>
+<span id="cb7-27"><a href="#cb7-27" aria-label="27"></a>                <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Choose a fit with semantic associations to vary semantic_scale."</span>)</span>
+<span id="cb7-28"><a href="#cb7-28" aria-label="28"></a>            <span class="cf">if</span> key <span class="kw">not</span> <span class="kw">in</span> parameter_names:</span>
+<span id="cb7-29"><a href="#cb7-29" aria-label="29"></a>                <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: unknown or invalid parameter </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="ed17d15a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T01:48:07.168336Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T01:48:07.168253Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T01:48:07.170969Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T01:48:07.170613Z&quot;}}" data-execution_count="8">
+<div id="ed17d15a" class="cell">
 <details open="" class="code-fold">
 <summary>Record the parameters and trials behind a response file</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="kw">def</span> save_case_settings(path, fit_record, fit_path, selected_trials, params, overrides):</span>
-<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a>    metadata <span class="op">=</span> {</span>
-<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a>        <span class="st">"baseline_fit_path"</span>: (fit_path.relative_to(root_path).as_posix()</span>
-<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a>                              <span class="cf">if</span> fit_path.is_relative_to(root_path)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a>                              <span class="cf">else</span> <span class="bu">str</span>(fit_path)),</span>
-<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a>        <span class="st">"baseline_fits"</span>: fit_record[<span class="st">"fits"</span>],</span>
-<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a>        <span class="st">"applied_parameters"</span>: {key: np.asarray(value).tolist() <span class="cf">for</span> key, value <span class="kw">in</span> params.items()},</span>
-<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a>        <span class="st">"parameter_overrides"</span>: overrides,</span>
-<span id="cb9-9"><a href="#cb9-9" aria-label="9"></a>        <span class="st">"data_path"</span>: data_source,</span>
-<span id="cb9-10"><a href="#cb9-10" aria-label="10"></a>        <span class="st">"selected_trial_indices"</span>: np.flatnonzero(np.asarray(selected_trials)).tolist(),</span>
-<span id="cb9-11"><a href="#cb9-11" aria-label="11"></a>        <span class="st">"model_factory"</span>: fit_record[<span class="st">"model_factory"</span>], <span class="st">"components"</span>: fit_record[<span class="st">"components"</span>],</span>
-<span id="cb9-12"><a href="#cb9-12" aria-label="12"></a>        <span class="st">"simulation_function"</span>: fit_record[<span class="st">"simulation_function"</span>],</span>
-<span id="cb9-13"><a href="#cb9-13" aria-label="13"></a>        <span class="st">"embedding_path"</span>: fit_record.get(<span class="st">"embedding_path"</span>, <span class="st">""</span>),</span>
-<span id="cb9-14"><a href="#cb9-14" aria-label="14"></a>        <span class="st">"emotion_feature_path"</span>: fit_record.get(<span class="st">"emotion_feature_path"</span>, <span class="st">""</span>),</span>
-<span id="cb9-15"><a href="#cb9-15" aria-label="15"></a>        <span class="st">"feature_column"</span>: fit_record.get(<span class="st">"feature_column"</span>, <span class="dv">6</span>),</span>
-<span id="cb9-16"><a href="#cb9-16" aria-label="16"></a>        <span class="st">"concat_features"</span>: fit_record.get(<span class="st">"concat_features"</span>, <span class="va">False</span>),</span>
-<span id="cb9-17"><a href="#cb9-17" aria-label="17"></a>        <span class="st">"seed"</span>: simulation_seed, <span class="st">"experiment_count"</span>: experiment_count,</span>
-<span id="cb9-18"><a href="#cb9-18" aria-label="18"></a>        <span class="st">"jaxcmr_version"</span>: jaxcmr.__version__, <span class="st">"jax_version"</span>: jax.__version__,</span>
-<span id="cb9-19"><a href="#cb9-19" aria-label="19"></a>        <span class="st">"jax_enable_x64"</span>: enable_x64,</span>
-<span id="cb9-20"><a href="#cb9-20" aria-label="20"></a>    }</span>
-<span id="cb9-21"><a href="#cb9-21" aria-label="21"></a></span>
-<span id="cb9-22"><a href="#cb9-22" aria-label="22"></a>    <span class="cf">for</span> key <span class="kw">in</span> (<span class="st">"embedding_path"</span>, <span class="st">"emotion_feature_path"</span>):</span>
-<span id="cb9-23"><a href="#cb9-23" aria-label="23"></a>        <span class="cf">if</span> metadata[key]:</span>
-<span id="cb9-24"><a href="#cb9-24" aria-label="24"></a>            feature_path <span class="op">=</span> resolve_project_path(metadata[key], root_path)</span>
-<span id="cb9-25"><a href="#cb9-25" aria-label="25"></a>            metadata[key] <span class="op">=</span> (feature_path.relative_to(root_path).as_posix()</span>
-<span id="cb9-26"><a href="#cb9-26" aria-label="26"></a>                          <span class="cf">if</span> feature_path.is_relative_to(root_path) <span class="cf">else</span> <span class="bu">str</span>(feature_path))</span>
-<span id="cb9-27"><a href="#cb9-27" aria-label="27"></a>    path.with_suffix(<span class="st">".json"</span>).write_text(json.dumps(metadata, indent<span class="op">=</span><span class="dv">2</span>) <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="kw">def</span> save_case_settings(path, fit_record, fit_path, selected_trials, params, overrides):</span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>    metadata <span class="op">=</span> {</span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>        <span class="st">"baseline_fit_path"</span>: (fit_path.relative_to(root_path).as_posix()</span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>                              <span class="cf">if</span> fit_path.is_relative_to(root_path)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>                              <span class="cf">else</span> <span class="bu">str</span>(fit_path)),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>        <span class="st">"baseline_fits"</span>: fit_record[<span class="st">"fits"</span>],</span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>        <span class="st">"applied_parameters"</span>: {key: np.asarray(value).tolist() <span class="cf">for</span> key, value <span class="kw">in</span> params.items()},</span>
+<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a>        <span class="st">"parameter_overrides"</span>: overrides,</span>
+<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a>        <span class="st">"data_path"</span>: data_source,</span>
+<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a>        <span class="st">"selected_trial_indices"</span>: np.flatnonzero(np.asarray(selected_trials)).tolist(),</span>
+<span id="cb8-11"><a href="#cb8-11" aria-label="11"></a>        <span class="st">"model_factory"</span>: fit_record[<span class="st">"model_factory"</span>], <span class="st">"components"</span>: fit_record[<span class="st">"components"</span>],</span>
+<span id="cb8-12"><a href="#cb8-12" aria-label="12"></a>        <span class="st">"simulation_function"</span>: fit_record[<span class="st">"simulation_function"</span>],</span>
+<span id="cb8-13"><a href="#cb8-13" aria-label="13"></a>        <span class="st">"embedding_path"</span>: fit_record.get(<span class="st">"embedding_path"</span>, <span class="st">""</span>),</span>
+<span id="cb8-14"><a href="#cb8-14" aria-label="14"></a>        <span class="st">"emotion_feature_path"</span>: fit_record.get(<span class="st">"emotion_feature_path"</span>, <span class="st">""</span>),</span>
+<span id="cb8-15"><a href="#cb8-15" aria-label="15"></a>        <span class="st">"feature_column"</span>: fit_record.get(<span class="st">"feature_column"</span>, <span class="dv">6</span>),</span>
+<span id="cb8-16"><a href="#cb8-16" aria-label="16"></a>        <span class="st">"concat_features"</span>: fit_record.get(<span class="st">"concat_features"</span>, <span class="va">False</span>),</span>
+<span id="cb8-17"><a href="#cb8-17" aria-label="17"></a>        <span class="st">"seed"</span>: simulation_seed, <span class="st">"experiment_count"</span>: experiment_count,</span>
+<span id="cb8-18"><a href="#cb8-18" aria-label="18"></a>        <span class="st">"jaxcmr_version"</span>: jaxcmr.__version__, <span class="st">"jax_version"</span>: jax.__version__,</span>
+<span id="cb8-19"><a href="#cb8-19" aria-label="19"></a>        <span class="st">"jax_enable_x64"</span>: enable_x64,</span>
+<span id="cb8-20"><a href="#cb8-20" aria-label="20"></a>    }</span>
+<span id="cb8-21"><a href="#cb8-21" aria-label="21"></a></span>
+<span id="cb8-22"><a href="#cb8-22" aria-label="22"></a>    <span class="cf">for</span> key <span class="kw">in</span> (<span class="st">"embedding_path"</span>, <span class="st">"emotion_feature_path"</span>):</span>
+<span id="cb8-23"><a href="#cb8-23" aria-label="23"></a>        <span class="cf">if</span> metadata[key]:</span>
+<span id="cb8-24"><a href="#cb8-24" aria-label="24"></a>            feature_path <span class="op">=</span> resolve_project_path(metadata[key], root_path)</span>
+<span id="cb8-25"><a href="#cb8-25" aria-label="25"></a>            metadata[key] <span class="op">=</span> (feature_path.relative_to(root_path).as_posix()</span>
+<span id="cb8-26"><a href="#cb8-26" aria-label="26"></a>                          <span class="cf">if</span> feature_path.is_relative_to(root_path) <span class="cf">else</span> <span class="bu">str</span>(feature_path))</span>
+<span id="cb8-27"><a href="#cb8-27" aria-label="27"></a>    <span class="cf">for</span> key <span class="kw">in</span> (<span class="st">"semantic_input"</span>, <span class="st">"semantic_enabled"</span>, <span class="st">"input_hashes"</span>):</span>
+<span id="cb8-28"><a href="#cb8-28" aria-label="28"></a>        <span class="cf">if</span> key <span class="kw">in</span> fit_record:</span>
+<span id="cb8-29"><a href="#cb8-29" aria-label="29"></a>            metadata[key] <span class="op">=</span> fit_record[key]</span>
+<span id="cb8-30"><a href="#cb8-30" aria-label="30"></a>    path.with_suffix(<span class="st">".json"</span>).write_text(json.dumps(metadata, indent<span class="op">=</span><span class="dv">2</span>) <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="97354e3a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T01:47:39.371564Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T01:47:39.371466Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T01:48:07.166870Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T01:48:07.166211Z&quot;}}" data-execution_count="9">
+<div id="97354e3a" class="cell">
 <details open="" class="code-fold">
 <summary>Simulate and save the baseline and each intervention</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a>all_shifted_paths <span class="op">=</span> {}</span>
-<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a><span class="cf">for</span> sweep_name, comparison <span class="kw">in</span> comparisons.items():</span>
-<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>    model_name <span class="op">=</span> comparison[<span class="st">"fit"</span>]</span>
-<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a>    fit_record <span class="op">=</span> records[model_name]</span>
-<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a>    model_factory <span class="op">=</span> model_factory_from_paths(fit_record[<span class="st">"model_factory"</span>], fit_record[<span class="st">"components"</span>])</span>
-<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a>    loaded_features <span class="op">=</span> load_features(fit_record)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a>    features <span class="op">=</span> <span class="va">None</span> <span class="cf">if</span> loaded_features <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> jnp.asarray(loaded_features)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a>    selected_trials <span class="op">=</span> selections[model_name]</span>
-<span id="cb10-9"><a href="#cb10-9" aria-label="9"></a>    participant_ids <span class="op">=</span> jnp.unique(data[<span class="st">"subject"</span>].ravel()[selected_trials])</span>
-<span id="cb10-10"><a href="#cb10-10" aria-label="10"></a>    baseline <span class="op">=</span> parameters_for_subjects(fit_record, participant_ids)</span>
-<span id="cb10-11"><a href="#cb10-11" aria-label="11"></a>    paths <span class="op">=</span> {}</span>
-<span id="cb10-12"><a href="#cb10-12" aria-label="12"></a>    cases <span class="op">=</span> [{<span class="st">"label"</span>: <span class="st">"Fitted baseline"</span>, <span class="st">"stem"</span>: <span class="st">"baseline"</span>, <span class="st">"overrides"</span>: {}}] <span class="op">+</span> comparison[<span class="st">"cases"</span>]</span>
-<span id="cb10-13"><a href="#cb10-13" aria-label="13"></a>    <span class="cf">for</span> case <span class="kw">in</span> cases:</span>
-<span id="cb10-14"><a href="#cb10-14" aria-label="14"></a>        params <span class="op">=</span> <span class="bu">dict</span>(baseline)</span>
-<span id="cb10-15"><a href="#cb10-15" aria-label="15"></a>        <span class="cf">for</span> key, value <span class="kw">in</span> case[<span class="st">"overrides"</span>].items():</span>
-<span id="cb10-16"><a href="#cb10-16" aria-label="16"></a>            params[key] <span class="op">=</span> jnp.full_like(params[key], value)</span>
-<span id="cb10-17"><a href="#cb10-17" aria-label="17"></a>        simulated <span class="op">=</span> simulate_dataset(</span>
-<span id="cb10-18"><a href="#cb10-18" aria-label="18"></a>            model_factory, data, features, params, selected_trials,</span>
-<span id="cb10-19"><a href="#cb10-19" aria-label="19"></a>            experiment_count<span class="op">=</span>experiment_count,</span>
-<span id="cb10-20"><a href="#cb10-20" aria-label="20"></a>            rng<span class="op">=</span>jax.random.PRNGKey(simulation_seed),</span>
-<span id="cb10-21"><a href="#cb10-21" aria-label="21"></a>            simulate_trial_fn<span class="op">=</span>import_from_string(fit_record[<span class="st">"simulation_function"</span>]),</span>
-<span id="cb10-22"><a href="#cb10-22" aria-label="22"></a>        )</span>
-<span id="cb10-23"><a href="#cb10-23" aria-label="23"></a>        path <span class="op">=</span> output_dir <span class="op">/</span> sweep_name <span class="op">/</span> (case[<span class="st">"stem"</span>] <span class="op">+</span> <span class="st">".h5"</span>)</span>
-<span id="cb10-24"><a href="#cb10-24" aria-label="24"></a>        path.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb10-25"><a href="#cb10-25" aria-label="25"></a>        save_dict_to_hdf5(simulated, <span class="bu">str</span>(path))</span>
-<span id="cb10-26"><a href="#cb10-26" aria-label="26"></a>        save_case_settings(path, fit_record, fit_paths[model_name], selected_trials, params, case[<span class="st">"overrides"</span>])</span>
-<span id="cb10-27"><a href="#cb10-27" aria-label="27"></a>        <span class="bu">print</span>(display_labels[model_name], <span class="st">"—"</span>, case[<span class="st">"label"</span>], path)</span>
-<span id="cb10-28"><a href="#cb10-28" aria-label="28"></a>        paths[case[<span class="st">"label"</span>]] <span class="op">=</span> <span class="bu">str</span>(path)</span>
-<span id="cb10-29"><a href="#cb10-29" aria-label="29"></a>    all_shifted_paths[sweep_name] <span class="op">=</span> paths</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a>all_shifted_paths <span class="op">=</span> {}</span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a><span class="cf">for</span> sweep_name, comparison <span class="kw">in</span> comparisons.items():</span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a>    model_name <span class="op">=</span> comparison[<span class="st">"fit"</span>]</span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a>    fit_record <span class="op">=</span> records[model_name]</span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a>    model_factory <span class="op">=</span> model_factory_from_paths(fit_record[<span class="st">"model_factory"</span>], fit_record[<span class="st">"components"</span>])</span>
+<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a>    loaded_features <span class="op">=</span> features_by_model[model_name]</span>
+<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a>    features <span class="op">=</span> <span class="va">None</span> <span class="cf">if</span> loaded_features <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> jnp.asarray(loaded_features)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a>    selected_trials <span class="op">=</span> selections[model_name]</span>
+<span id="cb9-9"><a href="#cb9-9" aria-label="9"></a>    participant_ids <span class="op">=</span> jnp.unique(data[<span class="st">"subject"</span>].ravel()[selected_trials])</span>
+<span id="cb9-10"><a href="#cb9-10" aria-label="10"></a>    baseline <span class="op">=</span> parameters_for_subjects(fit_record, participant_ids)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-label="11"></a>    paths <span class="op">=</span> {}</span>
+<span id="cb9-12"><a href="#cb9-12" aria-label="12"></a>    cases <span class="op">=</span> [{<span class="st">"label"</span>: <span class="st">"Fitted baseline"</span>, <span class="st">"stem"</span>: <span class="st">"baseline"</span>, <span class="st">"overrides"</span>: {}}] <span class="op">+</span> comparison[<span class="st">"cases"</span>]</span>
+<span id="cb9-13"><a href="#cb9-13" aria-label="13"></a>    <span class="cf">for</span> case <span class="kw">in</span> cases:</span>
+<span id="cb9-14"><a href="#cb9-14" aria-label="14"></a>        params <span class="op">=</span> <span class="bu">dict</span>(baseline)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-label="15"></a>        <span class="cf">for</span> key, value <span class="kw">in</span> case[<span class="st">"overrides"</span>].items():</span>
+<span id="cb9-16"><a href="#cb9-16" aria-label="16"></a>            params[key] <span class="op">=</span> jnp.full_like(params[key], value)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-label="17"></a>        simulated <span class="op">=</span> simulate_dataset(</span>
+<span id="cb9-18"><a href="#cb9-18" aria-label="18"></a>            model_factory, data, features, params, selected_trials,</span>
+<span id="cb9-19"><a href="#cb9-19" aria-label="19"></a>            experiment_count<span class="op">=</span>experiment_count,</span>
+<span id="cb9-20"><a href="#cb9-20" aria-label="20"></a>            rng<span class="op">=</span>jax.random.PRNGKey(simulation_seed),</span>
+<span id="cb9-21"><a href="#cb9-21" aria-label="21"></a>            simulate_trial_fn<span class="op">=</span>import_from_string(fit_record[<span class="st">"simulation_function"</span>]),</span>
+<span id="cb9-22"><a href="#cb9-22" aria-label="22"></a>        )</span>
+<span id="cb9-23"><a href="#cb9-23" aria-label="23"></a>        path <span class="op">=</span> output_dir <span class="op">/</span> sweep_name <span class="op">/</span> (case[<span class="st">"stem"</span>] <span class="op">+</span> <span class="st">".h5"</span>)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-label="24"></a>        path.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb9-25"><a href="#cb9-25" aria-label="25"></a>        save_dict_to_hdf5(simulated, <span class="bu">str</span>(path))</span>
+<span id="cb9-26"><a href="#cb9-26" aria-label="26"></a>        save_case_settings(path, fit_record, fit_paths[model_name], selected_trials, params, case[<span class="st">"overrides"</span>])</span>
+<span id="cb9-27"><a href="#cb9-27" aria-label="27"></a>        <span class="bu">print</span>(display_labels[model_name], <span class="st">"—"</span>, case[<span class="st">"label"</span>], path)</span>
+<span id="cb9-28"><a href="#cb9-28" aria-label="28"></a>        paths[case[<span class="st">"label"</span>]] <span class="op">=</span> <span class="bu">str</span>(path)</span>
+<span id="cb9-29"><a href="#cb9-29" aria-label="29"></a>    all_shifted_paths[sweep_name] <span class="op">=</span> paths</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code>CMR — Fitted baseline results/parameter_shifting/CMR_encoding/baseline.h5
-CMR — 0.2 results/parameter_shifting/CMR_encoding/encoding_drift_rate_0.2.h5
-CMR — 0.5 results/parameter_shifting/CMR_encoding/encoding_drift_rate_0.5.h5
-CMR — 0.8 results/parameter_shifting/CMR_encoding/encoding_drift_rate_0.8.h5
-Source-only eCMR — Fitted baseline results/parameter_shifting/eCMR_source_only_encoding/baseline.h5
-Source-only eCMR — 0.2 results/parameter_shifting/eCMR_source_only_encoding/encoding_drift_rate_0.2.h5
-Source-only eCMR — 0.5 results/parameter_shifting/eCMR_source_only_encoding/encoding_drift_rate_0.5.h5
-Source-only eCMR — 0.8 results/parameter_shifting/eCMR_source_only_encoding/encoding_drift_rate_0.8.h5
-Broader eCMR — Fitted baseline results/parameter_shifting/eCMR_broad_encoding/baseline.h5
-Broader eCMR — 0.2 results/parameter_shifting/eCMR_broad_encoding/encoding_drift_rate_0.2.h5
-Broader eCMR — 0.5 results/parameter_shifting/eCMR_broad_encoding/encoding_drift_rate_0.5.h5
-Broader eCMR — 0.8 results/parameter_shifting/eCMR_broad_encoding/encoding_drift_rate_0.8.h5
-Broader eCMR — Fitted baseline results/parameter_shifting/temporal_emotional_modulation/baseline.h5
-Broader eCMR — False results/parameter_shifting/temporal_emotional_modulation/phi_emot_modulates_temporal_False.h5
-Broader eCMR — True results/parameter_shifting/temporal_emotional_modulation/phi_emot_modulates_temporal_True.h5</code></pre>
-</div>
 </div>
 </section>
 <section id="compare-recall-with-the-fitted-baseline" class="level2">
 <h2 class="anchored" data-anchor-id="compare-recall-with-the-fitted-baseline">Compare recall with the fitted baseline</h2>
 <p>Each overlay includes the observations, the fitted baseline, and the changed parameter values on the same trial selection. Differences between the model curves show the effect of changing those parameters while holding the others fixed.</p>
-<div id="172997dd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T01:48:07.172304Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T01:48:07.172218Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T01:48:38.983693Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T01:48:38.983247Z&quot;}}" data-execution_count="10">
+<div id="172997dd" class="cell">
 <details open="" class="code-fold">
 <summary>Draw and save the comparisons for each intervention</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a><span class="cf">if</span> redo_figures:</span>
-<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a>    base_dir <span class="op">=</span> resolve_project_path(figure_dir, root_path) <span class="cf">if</span> figure_dir <span class="cf">else</span> output_dir</span>
-<span id="cb12-3"><a href="#cb12-3" aria-label="3"></a>    observed <span class="op">=</span> data.copy()</span>
-<span id="cb12-4"><a href="#cb12-4" aria-label="4"></a>    <span class="cf">if</span> filter_repeated_recalls:</span>
-<span id="cb12-5"><a href="#cb12-5" aria-label="5"></a>        observed[<span class="st">"recalls"</span>] <span class="op">=</span> repetition.filter_repeated_recalls(observed[<span class="st">"recalls"</span>])</span>
-<span id="cb12-6"><a href="#cb12-6" aria-label="6"></a>    <span class="cf">for</span> sweep_name, paths <span class="kw">in</span> all_shifted_paths.items():</span>
-<span id="cb12-7"><a href="#cb12-7" aria-label="7"></a>        fit_name <span class="op">=</span> comparisons[sweep_name][<span class="st">"fit"</span>]</span>
-<span id="cb12-8"><a href="#cb12-8" aria-label="8"></a>        labels <span class="op">=</span> [<span class="st">"Observed"</span>, <span class="op">*</span>paths]</span>
-<span id="cb12-9"><a href="#cb12-9" aria-label="9"></a>        response_paths <span class="op">=</span> [<span class="va">None</span>, <span class="op">*</span>paths.values()]</span>
-<span id="cb12-10"><a href="#cb12-10" aria-label="10"></a>        groups <span class="op">=</span> [(comparison_analysis_configs, response_paths, labels, <span class="st">""</span>)]</span>
-<span id="cb12-11"><a href="#cb12-11" aria-label="11"></a>        <span class="cf">if</span> single_analysis_configs:</span>
-<span id="cb12-12"><a href="#cb12-12" aria-label="12"></a>            <span class="cf">for</span> index, (path, label) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(response_paths, labels, strict<span class="op">=</span><span class="va">True</span>)):</span>
-<span id="cb12-13"><a href="#cb12-13" aria-label="13"></a>                groups.append((single_analysis_configs, [path], [label], <span class="ss">f"_single_</span><span class="sc">{</span>index<span class="sc">}</span><span class="ss">"</span>))</span>
-<span id="cb12-14"><a href="#cb12-14" aria-label="14"></a></span>
-<span id="cb12-15"><a href="#cb12-15" aria-label="15"></a>        <span class="cf">for</span> analyses, files, curve_labels, suffix <span class="kw">in</span> groups:</span>
-<span id="cb12-16"><a href="#cb12-16" aria-label="16"></a>            <span class="cf">if</span> <span class="kw">not</span> analyses:</span>
-<span id="cb12-17"><a href="#cb12-17" aria-label="17"></a>                <span class="cf">continue</span></span>
-<span id="cb12-18"><a href="#cb12-18" aria-label="18"></a>            datasets, masks <span class="op">=</span> [], []</span>
-<span id="cb12-19"><a href="#cb12-19" aria-label="19"></a>            <span class="cf">for</span> path <span class="kw">in</span> files:</span>
-<span id="cb12-20"><a href="#cb12-20" aria-label="20"></a>                dataset <span class="op">=</span> observed <span class="cf">if</span> path <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> load_data(path)</span>
-<span id="cb12-21"><a href="#cb12-21" aria-label="21"></a>                <span class="cf">if</span> path <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> filter_repeated_recalls:</span>
-<span id="cb12-22"><a href="#cb12-22" aria-label="22"></a>                    dataset[<span class="st">"recalls"</span>] <span class="op">=</span> repetition.filter_repeated_recalls(dataset[<span class="st">"recalls"</span>])</span>
-<span id="cb12-23"><a href="#cb12-23" aria-label="23"></a>                datasets.append(dataset)</span>
-<span id="cb12-24"><a href="#cb12-24" aria-label="24"></a>                masks.append(selections[fit_name] <span class="cf">if</span> path <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> <span class="va">None</span>)</span>
-<span id="cb12-25"><a href="#cb12-25" aria-label="25"></a>            <span class="cf">for</span> figure, filename_suffix <span class="kw">in</span> iter_analysis_figures(</span>
-<span id="cb12-26"><a href="#cb12-26" aria-label="26"></a>                datasets, analyses, curve_labels, base_masks<span class="op">=</span>masks, suffix<span class="op">=</span>suffix,</span>
-<span id="cb12-27"><a href="#cb12-27" aria-label="27"></a>                trial_query<span class="op">=</span>analysis_trial_query, confidence_level<span class="op">=</span>confidence_level,</span>
-<span id="cb12-28"><a href="#cb12-28" aria-label="28"></a>                figure_size<span class="op">=</span>figure_size, bootstrap_seed<span class="op">=</span>plot_seed,</span>
-<span id="cb12-29"><a href="#cb12-29" aria-label="29"></a>            ):</span>
-<span id="cb12-30"><a href="#cb12-30" aria-label="30"></a>                <span class="cf">if</span> figure_str:</span>
-<span id="cb12-31"><a href="#cb12-31" aria-label="31"></a>                    save_figure(base_dir <span class="op">/</span> sweep_name, figure_str, suffix<span class="op">=</span>filename_suffix,</span>
-<span id="cb12-32"><a href="#cb12-32" aria-label="32"></a>                                formats<span class="op">=</span>figure_formats, figure<span class="op">=</span>figure)</span>
-<span id="cb12-33"><a href="#cb12-33" aria-label="33"></a>                <span class="cf">else</span>:</span>
-<span id="cb12-34"><a href="#cb12-34" aria-label="34"></a>                    figure.tight_layout()</span>
-<span id="cb12-35"><a href="#cb12-35" aria-label="35"></a>                plt.show()</span>
-<span id="cb12-36"><a href="#cb12-36" aria-label="36"></a>                plt.close(figure)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="cf">if</span> redo_figures:</span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>    base_dir <span class="op">=</span> resolve_project_path(figure_dir, root_path) <span class="cf">if</span> figure_dir <span class="cf">else</span> output_dir</span>
+<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>    observed <span class="op">=</span> data.copy()</span>
+<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a>    <span class="cf">if</span> filter_repeated_recalls:</span>
+<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a>        observed[<span class="st">"recalls"</span>] <span class="op">=</span> repetition.filter_repeated_recalls(observed[<span class="st">"recalls"</span>])</span>
+<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a>    <span class="cf">for</span> sweep_name, paths <span class="kw">in</span> all_shifted_paths.items():</span>
+<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a>        fit_name <span class="op">=</span> comparisons[sweep_name][<span class="st">"fit"</span>]</span>
+<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a>        labels <span class="op">=</span> [<span class="st">"Observed"</span>, <span class="op">*</span>paths]</span>
+<span id="cb10-9"><a href="#cb10-9" aria-label="9"></a>        response_paths <span class="op">=</span> [<span class="va">None</span>, <span class="op">*</span>paths.values()]</span>
+<span id="cb10-10"><a href="#cb10-10" aria-label="10"></a>        groups <span class="op">=</span> [(comparison_analysis_configs, response_paths, labels, <span class="st">""</span>)]</span>
+<span id="cb10-11"><a href="#cb10-11" aria-label="11"></a>        <span class="cf">if</span> single_analysis_configs:</span>
+<span id="cb10-12"><a href="#cb10-12" aria-label="12"></a>            <span class="cf">for</span> index, (path, label) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(response_paths, labels, strict<span class="op">=</span><span class="va">True</span>)):</span>
+<span id="cb10-13"><a href="#cb10-13" aria-label="13"></a>                groups.append((single_analysis_configs, [path], [label], <span class="ss">f"_single_</span><span class="sc">{</span>index<span class="sc">}</span><span class="ss">"</span>))</span>
+<span id="cb10-14"><a href="#cb10-14" aria-label="14"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-label="15"></a>        <span class="cf">for</span> analyses, files, curve_labels, suffix <span class="kw">in</span> groups:</span>
+<span id="cb10-16"><a href="#cb10-16" aria-label="16"></a>            <span class="cf">if</span> <span class="kw">not</span> analyses:</span>
+<span id="cb10-17"><a href="#cb10-17" aria-label="17"></a>                <span class="cf">continue</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-label="18"></a>            datasets, masks <span class="op">=</span> [], []</span>
+<span id="cb10-19"><a href="#cb10-19" aria-label="19"></a>            <span class="cf">for</span> path <span class="kw">in</span> files:</span>
+<span id="cb10-20"><a href="#cb10-20" aria-label="20"></a>                dataset <span class="op">=</span> observed <span class="cf">if</span> path <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> load_data(path)</span>
+<span id="cb10-21"><a href="#cb10-21" aria-label="21"></a>                <span class="cf">if</span> path <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> filter_repeated_recalls:</span>
+<span id="cb10-22"><a href="#cb10-22" aria-label="22"></a>                    dataset[<span class="st">"recalls"</span>] <span class="op">=</span> repetition.filter_repeated_recalls(dataset[<span class="st">"recalls"</span>])</span>
+<span id="cb10-23"><a href="#cb10-23" aria-label="23"></a>                datasets.append(dataset)</span>
+<span id="cb10-24"><a href="#cb10-24" aria-label="24"></a>                masks.append(selections[fit_name] <span class="cf">if</span> path <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> <span class="va">None</span>)</span>
+<span id="cb10-25"><a href="#cb10-25" aria-label="25"></a>            <span class="cf">for</span> figure, filename_suffix <span class="kw">in</span> iter_analysis_figures(</span>
+<span id="cb10-26"><a href="#cb10-26" aria-label="26"></a>                datasets, analyses, curve_labels, base_masks<span class="op">=</span>masks, suffix<span class="op">=</span>suffix,</span>
+<span id="cb10-27"><a href="#cb10-27" aria-label="27"></a>                trial_query<span class="op">=</span>analysis_trial_query, confidence_level<span class="op">=</span>confidence_level,</span>
+<span id="cb10-28"><a href="#cb10-28" aria-label="28"></a>                figure_size<span class="op">=</span>figure_size, bootstrap_seed<span class="op">=</span>plot_seed,</span>
+<span id="cb10-29"><a href="#cb10-29" aria-label="29"></a>            ):</span>
+<span id="cb10-30"><a href="#cb10-30" aria-label="30"></a>                <span class="cf">if</span> figure_str:</span>
+<span id="cb10-31"><a href="#cb10-31" aria-label="31"></a>                    save_figure(base_dir <span class="op">/</span> sweep_name, figure_str, suffix<span class="op">=</span>filename_suffix,</span>
+<span id="cb10-32"><a href="#cb10-32" aria-label="32"></a>                                formats<span class="op">=</span>figure_formats, figure<span class="op">=</span>figure)</span>
+<span id="cb10-33"><a href="#cb10-33" aria-label="33"></a>                <span class="cf">else</span>:</span>
+<span id="cb10-34"><a href="#cb10-34" aria-label="34"></a>                    figure.tight_layout()</span>
+<span id="cb10-35"><a href="#cb10-35" aria-label="35"></a>                plt.show()</span>
+<span id="cb10-36"><a href="#cb10-36" aria-label="36"></a>                plt.close(figure)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="parameter_shifting_files/figure-html/cell-11-output-1.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="parameter_shifting_files/figure-html/cell-11-output-2.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="parameter_shifting_files/figure-html/cell-11-output-3.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-4.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="parameter_shifting_files/figure-html/cell-11-output-4.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-5.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="parameter_shifting_files/figure-html/cell-11-output-5.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-6.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="parameter_shifting_files/figure-html/cell-11-output-6.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-7.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="parameter_shifting_files/figure-html/cell-11-output-7.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-8.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="parameter_shifting_files/figure-html/cell-11-output-8.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-9.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="parameter_shifting_files/figure-html/cell-11-output-9.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-10.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="parameter_shifting_files/figure-html/cell-11-output-10.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-11.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="parameter_shifting_files/figure-html/cell-11-output-11.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-12.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="parameter_shifting_files/figure-html/cell-11-output-12.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-13.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="parameter_shifting_files/figure-html/cell-11-output-13.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-14.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="parameter_shifting_files/figure-html/cell-11-output-14.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-15.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="parameter_shifting_files/figure-html/cell-11-output-15.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="parameter_shifting_files/figure-html/cell-11-output-16.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img src="parameter_shifting_files/figure-html/cell-11-output-16.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
 </div>
 
 
@@ -1711,38 +1612,6 @@ Broader eCMR — True results/parameter_shifting/temporal_emotional_modulation/p
   </div>
 </nav>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 

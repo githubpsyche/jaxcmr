@@ -104,6 +104,7 @@ def plot_termination_probability(
     *,
     n_resamples: int = 9999,
     bootstrap_seed: int | None = None,
+    curve_results: list[dict] | None = None,
 ) -> Axes:
     """Plot termination probability curves.
 
@@ -131,6 +132,10 @@ def plot_termination_probability(
     bootstrap_seed : int, optional
         Seed for reproducible intervals. Fewer than two finite participant scores
         gives no interval; a constant sample gives a point interval.
+
+    curve_results : list, optional
+        Append participant values, plotted means and interval endpoints for
+        each curve in drawing order. Omit to return only the usual axes.
 
     Returns
     -------
@@ -177,6 +182,7 @@ def plot_termination_probability(
             confidence_level=confidence_level,
             n_resamples=n_resamples,
             bootstrap_seed=bootstrap_seed,
+            curve_results=curve_results,
         )
 
     ylabel = "P(Terminate | Reach)" if mode == "conditional" else "P(Terminate)"

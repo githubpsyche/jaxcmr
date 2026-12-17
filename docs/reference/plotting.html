@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -315,6 +315,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li class="nav-item">
     <a class="nav-link" href="../overview/index.html"> 
 <span class="menu-text">Library Guide</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../analyses/index.html"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../models/index.html"> 
+<span class="menu-text">Models</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../reference/index.html" aria-current="page"> 
@@ -647,6 +655,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             </button> 
       </div>
       <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/specifications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Named specifications</span></a>
+  </div>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../reference/models.html" class="sidebar-item-text sidebar-link">
@@ -960,6 +974,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </ul>
   </nav>
 </details>
+<p><a href="../analyses/intervals.html">Confidence intervals for the plotted means</a></p>
 <p>Draw behavioral summaries and arrange comparisons across datasets and conditions.</p>
 <p>If you have a recall dataset, start with the plotter for the measure you want, such as <code>jaxcmr.analyses.spc.plot_spc</code>. It selects trials, calculates a serial position curve for each participant, and passes those curves to <code>plot_mean_curve</code>. If you already have participant scores, you can call <code>plot_mean_curve</code> directly. Each row is an observation and each column a position or bin. The mean and optional bootstrap interval therefore give each participant with a finite score equal weight in that column.</p>
 <p>When writing an analysis plotter, use <code>prepare_plot_inputs</code> to obtain axes, trial selections and colors. Several mean curves can share those axes. <code>format_analysis_axes</code> labels them after the curves are drawn. For a matrix of values, <code>matrix_heatmap</code> displays the cells on a common color scale.</p>
@@ -1186,7 +1201,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="jaxcmr.plotting.plot_mean_curve" class="level3 api-entry">
 <h3 class="api-entry anchored" data-anchor-id="jaxcmr.plotting.plot_mean_curve">plot_mean_curve</h3>
 <div class="api-signature">
-<code>jaxcmr.plotting.plot_mean_curve(axis, x_values, y_values, label, color, *, draw_ci=True, confidence_level=0.95, n_resamples=9999, bootstrap_seed=None)</code>
+<code>jaxcmr.plotting.plot_mean_curve(axis, x_values, y_values, label, color, *, draw_ci=True, confidence_level=0.95, n_resamples=9999, bootstrap_seed=None, curve_results=None)</code>
 </div>
 <p>Draw the mean across observation rows, optionally with bootstrap intervals.</p>
 <section id="parameters-2" class="level4 doc-section doc-section-parameters">
@@ -1259,6 +1274,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>bootstrap_seed</td>
 <td>int</td>
 <td>Seed for reproducible intervals. Fewer than two finite participant scores gives no interval; a constant sample gives a point interval.</td>
+<td><code>None</code></td>
+</tr>
+<tr class="even">
+<td>curve_results</td>
+<td>list</td>
+<td>Append participant values, plotted means and interval endpoints for each curve in drawing order. Omit to return only the usual axes.</td>
 <td><code>None</code></td>
 </tr>
 </tbody>

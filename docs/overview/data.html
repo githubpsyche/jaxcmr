@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -316,6 +316,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Library Guide</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../analyses/index.html"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../models/index.html"> 
+<span class="menu-text">Models</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../reference/index.html"> 
 <span class="menu-text">API Reference</span></a>
   </li>  
@@ -418,7 +426,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="1">
     <h2 id="toc-title">On this page</h2>
     <ul>
-    <li><a href="#dataset-structure" id="toc-dataset-structure" class="nav-link active" data-scroll-target="#dataset-structure">Dataset structure</a></li>
+    <li><a href="#loading-matlab-and-hdf5-files" id="toc-loading-matlab-and-hdf5-files" class="nav-link active" data-scroll-target="#loading-matlab-and-hdf5-files">Loading MATLAB and HDF5 files</a></li>
+    <li><a href="#dataset-structure" id="toc-dataset-structure" class="nav-link" data-scroll-target="#dataset-structure">Dataset structure</a></li>
     <li><a href="#load-and-inspect-data" id="toc-load-and-inspect-data" class="nav-link" data-scroll-target="#load-and-inspect-data">Load and inspect data</a></li>
     <li><a href="#understand-the-codes" id="toc-understand-the-codes" class="nav-link" data-scroll-target="#understand-the-codes">Understand the codes</a></li>
     <li><a href="#additional-fields" id="toc-additional-fields" class="nav-link" data-scroll-target="#additional-fields">Additional fields</a></li>
@@ -455,6 +464,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="TOC-body" role="doc-toc" aria-labelledby="toc-title-body">
     <h2 id="toc-title-body">On this page</h2>
     <ul>
+    <li><a href="#loading-matlab-and-hdf5-files" id="toc-loading-matlab-and-hdf5-files-body">Loading MATLAB and HDF5 files</a></li>
     <li><a href="#dataset-structure" id="toc-dataset-structure-body">Dataset structure</a></li>
     <li><a href="#load-and-inspect-data" id="toc-load-and-inspect-data-body">Load and inspect data</a></li>
     <li><a href="#understand-the-codes" id="toc-understand-the-codes-body">Understand the codes</a></li>
@@ -466,41 +476,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </nav>
 </details>
 <p><code>RecallDataset</code> is a dictionary of arrays describing study lists and recall sequences, with one row per trial shared across all fields. Study columns describe presentations and recall columns describe responses; their widths can differ.</p>
+<section id="loading-matlab-and-hdf5-files" class="level2">
+<h2 class="anchored" data-anchor-id="loading-matlab-and-hdf5-files">Loading MATLAB and HDF5 files</h2>
+<p>Use <code>load_data</code> for both formats. It returns the same trial rows for the two <a href="../template-data.html#download-the-shared-inputs">Dupertuys observation files</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="im">from</span> jaxcmr <span class="im">import</span> load_data, load_similarity</span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>path <span class="op">=</span> <span class="st">"data/Dupertuys2026.mat"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>data <span class="op">=</span> load_data(path)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>ratings <span class="op">=</span> load_similarity(path, field<span class="op">=</span><span class="st">"visual"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In MATLAB, the default file contains two structures. Each field of <code>data</code> has one row per study list. The four fields of <code>similarity</code> contain ratings indexed by picture ID. For example, <code>data.recalls(1,:)</code> gives the first list’s recall sequence and <code>similarity.visual(2,6)</code> gives the visual similarity rating for pictures 2 and 6.</p>
+<p>For your own MAT file, save the trial arrays as a scalar <code>data</code> struct or as separate named variables. The reader accepts numeric arrays in conventional MAT files and numeric datasets in MATLAB v7.3 files. Convert tables and cell arrays to numeric arrays before saving. In JAXCMR HDF5 files, the reader reverses the stored dimensions of the trial arrays in <code>/data</code>. In both formats matrix rows and columns keep their vocabulary order, even when you select only a few participants.</p>
+</section>
 <section id="dataset-structure" class="level2">
 <h2 class="anchored" data-anchor-id="dataset-structure">Dataset structure</h2>
 <div id="locate-project-inputs" class="cell">
 <details open="" class="code-fold">
 <summary>0 — Locate the project inputs</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="im">from</span> jaxcmr.helpers <span class="im">import</span> find_project_root, resolve_project_path</span>
-<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a><span class="cf">try</span>:</span>
-<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>    root_path <span class="op">=</span> find_project_root()</span>
-<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a><span class="cf">except</span> <span class="pp">FileNotFoundError</span>:</span>
-<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>    root_path <span class="op">=</span> Path.cwd()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a><span class="im">from</span> jaxcmr.helpers <span class="im">import</span> find_project_root, resolve_project_path</span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a><span class="cf">try</span>:</span>
+<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>    root_path <span class="op">=</span> find_project_root()</span>
+<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a><span class="cf">except</span> <span class="pp">FileNotFoundError</span>:</span>
+<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a>    root_path <span class="op">=</span> Path.cwd()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="bd8d8c65" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T13:29:04.246461Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T13:29:04.246083Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T13:29:06.455906Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T13:29:06.455324Z&quot;}}" data-execution_count="1">
 <details open="" class="code-fold">
 <summary>1 — Import packages</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
-<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a><span class="im">import</span> h5py</span>
-<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
-<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a><span class="im">from</span> nbdev.showdoc <span class="im">import</span> show_doc</span>
-<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a><span class="im">from</span> jaxcmr.helpers <span class="im">import</span> load_data, save_dict_to_hdf5</span>
-<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a><span class="im">from</span> jaxcmr.dataset <span class="im">import</span> make_dataset</span>
-<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a><span class="im">from</span> jaxcmr.typing <span class="im">import</span> RecallDataset</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a><span class="im">import</span> h5py</span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a><span class="im">from</span> nbdev.showdoc <span class="im">import</span> show_doc</span>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a><span class="im">from</span> jaxcmr.helpers <span class="im">import</span> load_data, save_dict_to_hdf5</span>
+<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a><span class="im">from</span> jaxcmr.dataset <span class="im">import</span> make_dataset</span>
+<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a><span class="im">from</span> jaxcmr.typing <span class="im">import</span> RecallDataset</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="79648021" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T13:29:06.457163Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T13:29:06.457035Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T13:29:06.497755Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T13:29:06.497301Z&quot;}}" data-execution_count="2">
 <details open="" class="code-fold">
 <summary>2 — Show the current dataset definition</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a>show_doc(RecallDataset)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>show_doc(RecallDataset)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="2">
 <hr>
@@ -573,11 +594,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="e3c3342c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T13:29:06.499009Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T13:29:06.498938Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T13:29:06.527014Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T13:29:06.526532Z&quot;}}" data-execution_count="3">
 <details open="" class="code-fold">
 <summary>3 — Load the dataset and inspect its fields</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>data_path <span class="op">=</span> <span class="st">"data/Dupertuys2026.h5"</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>data <span class="op">=</span> load_data(<span class="bu">str</span>(resolve_project_path(data_path, root_path)))</span>
-<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a><span class="cf">for</span> name, values <span class="kw">in</span> data.items():</span>
-<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: shape=</span><span class="sc">{</span>values<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">, dtype=</span><span class="sc">{</span>values<span class="sc">.</span>dtype<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>data_path <span class="op">=</span> <span class="st">"data/Dupertuys2026.mat"</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>data <span class="op">=</span> load_data(<span class="bu">str</span>(resolve_project_path(data_path, root_path)))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a><span class="cf">for</span> name, values <span class="kw">in</span> data.items():</span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: shape=</span><span class="sc">{</span>values<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">, dtype=</span><span class="sc">{</span>values<span class="sc">.</span>dtype<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>listLength: shape=(492, 1), dtype=int32
@@ -596,12 +617,12 @@ valence: shape=(492, 12), dtype=int32</code></pre>
 <div id="f88af853" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T13:29:06.528293Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T13:29:06.528212Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T13:29:06.677481Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T13:29:06.677039Z&quot;}}" data-execution_count="4">
 <details open="" class="code-fold">
 <summary>4 — Inspect one trial and count its recorded recalls</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a>trial_idx <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a><span class="bu">print</span>(<span class="st">"Participant:"</span>, <span class="bu">int</span>(data[<span class="st">"subject"</span>][trial_idx, <span class="dv">0</span>]))</span>
-<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a><span class="bu">print</span>(<span class="st">"List length:"</span>, <span class="bu">int</span>(data[<span class="st">"listLength"</span>][trial_idx, <span class="dv">0</span>]))</span>
-<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a><span class="bu">print</span>(<span class="st">"Presented item codes:"</span>, data[<span class="st">"pres_itemnos"</span>][trial_idx])</span>
-<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a><span class="bu">print</span>(<span class="st">"Recalls:"</span>, data[<span class="st">"recalls"</span>][trial_idx])</span>
-<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a><span class="bu">print</span>(<span class="st">"Non-padding recalls:"</span>, <span class="bu">int</span>(np.count_nonzero(data[<span class="st">"recalls"</span>][trial_idx] <span class="op">&gt;</span> <span class="dv">0</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a>trial_idx <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a><span class="bu">print</span>(<span class="st">"Participant:"</span>, <span class="bu">int</span>(data[<span class="st">"subject"</span>][trial_idx, <span class="dv">0</span>]))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a><span class="bu">print</span>(<span class="st">"List length:"</span>, <span class="bu">int</span>(data[<span class="st">"listLength"</span>][trial_idx, <span class="dv">0</span>]))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a><span class="bu">print</span>(<span class="st">"Presented item codes:"</span>, data[<span class="st">"pres_itemnos"</span>][trial_idx])</span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a><span class="bu">print</span>(<span class="st">"Recalls:"</span>, data[<span class="st">"recalls"</span>][trial_idx])</span>
+<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a><span class="bu">print</span>(<span class="st">"Non-padding recalls:"</span>, <span class="bu">int</span>(np.count_nonzero(data[<span class="st">"recalls"</span>][trial_idx] <span class="op">&gt;</span> <span class="dv">0</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Participant: 1
@@ -618,11 +639,11 @@ Non-padding recalls: 6</code></pre>
 <div id="9a537bff" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T13:29:06.678617Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T13:29:06.678537Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T13:29:06.807972Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T13:29:06.807434Z&quot;}}" data-execution_count="5">
 <details open="" class="code-fold">
 <summary>5 — Translate recall positions into within-list and global item IDs</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>positions <span class="op">=</span> data[<span class="st">"recalls"</span>][trial_idx]</span>
-<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>positions <span class="op">=</span> positions[positions <span class="op">&gt;</span> <span class="dv">0</span>]</span>
-<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a><span class="bu">print</span>(<span class="st">"Recall positions:"</span>, positions)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a><span class="bu">print</span>(<span class="st">"Within-list item codes:"</span>, data[<span class="st">"pres_itemnos"</span>][trial_idx, positions <span class="op">-</span> <span class="dv">1</span>])</span>
-<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a><span class="bu">print</span>(<span class="st">"Global item IDs:"</span>, data[<span class="st">"pres_itemids"</span>][trial_idx, positions <span class="op">-</span> <span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a>positions <span class="op">=</span> data[<span class="st">"recalls"</span>][trial_idx]</span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a>positions <span class="op">=</span> positions[positions <span class="op">&gt;</span> <span class="dv">0</span>]</span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a><span class="bu">print</span>(<span class="st">"Recall positions:"</span>, positions)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a><span class="bu">print</span>(<span class="st">"Within-list item codes:"</span>, data[<span class="st">"pres_itemnos"</span>][trial_idx, positions <span class="op">-</span> <span class="dv">1</span>])</span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a><span class="bu">print</span>(<span class="st">"Global item IDs:"</span>, data[<span class="st">"pres_itemids"</span>][trial_idx, positions <span class="op">-</span> <span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Recall positions: [ 2  8  5  6 12  9]
@@ -631,7 +652,7 @@ Global item IDs: [66 23 25 59 41 22]</code></pre>
 </div>
 </div>
 <p>For study codes <code>[7, 2, 7, 0]</code> and <code>listLength=3</code>, positions 1 and 3 contain the same item (code 7); position 4 is unused. A recall code of 3 refers to that item through its third-position presentation. Dataset simulation reports the item’s first-occurrence position, 1. A recall code alone therefore does not tell us which presentation caused remembering.</p>
-<p>Analyses can classify the named position or all presentations of its item. See <a href="../overview/analyses.html#measurements-and-recall-status">Measurements and recall status</a> for the distinction and the existing defaults.</p>
+<p>In an item recall analysis, recalling code 7 credits both presentations. The <a href="../overview/analyses.html#measurements-and-recall-status">measurement example</a> shows how to handle a missing value at one of those positions. <a href="../analyses/lag-crp.html#repeated-items">Lag-CRP</a> uses both study positions when working out possible transitions.</p>
 </section>
 <section id="additional-fields" class="level2">
 <h2 class="anchored" data-anchor-id="additional-fields">Additional fields</h2>
@@ -678,22 +699,22 @@ Global item IDs: [66 23 25 59 41 22]</code></pre>
 <div id="f1ee3da0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T13:29:06.808964Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T13:29:06.808877Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T13:29:06.896352Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T13:29:06.895936Z&quot;}}" data-execution_count="6">
 <details open="" class="code-fold">
 <summary>6 — Construct one trial and save and reload its arrays</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a>one_trial <span class="op">=</span> make_dataset(</span>
-<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>    recalls<span class="op">=</span>data[<span class="st">"recalls"</span>][trial_idx],</span>
-<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>    pres_itemnos<span class="op">=</span>data[<span class="st">"pres_itemnos"</span>][trial_idx],</span>
-<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a>    listLength<span class="op">=</span><span class="bu">int</span>(data[<span class="st">"listLength"</span>][trial_idx, <span class="dv">0</span>]),</span>
-<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a>    subject<span class="op">=</span><span class="bu">int</span>(data[<span class="st">"subject"</span>][trial_idx, <span class="dv">0</span>]),</span>
-<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a>)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a><span class="cf">with</span> TemporaryDirectory() <span class="im">as</span> folder:</span>
-<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a>    path <span class="op">=</span> <span class="bu">str</span>(Path(folder) <span class="op">/</span> <span class="st">"example.h5"</span>)</span>
-<span id="cb10-9"><a href="#cb10-9" aria-label="9"></a>    save_dict_to_hdf5(one_trial, path)</span>
-<span id="cb10-10"><a href="#cb10-10" aria-label="10"></a>    <span class="cf">with</span> h5py.File(path, <span class="st">"r"</span>) <span class="im">as</span> stored:</span>
-<span id="cb10-11"><a href="#cb10-11" aria-label="11"></a>        <span class="bu">print</span>(<span class="st">"Stored recalls:"</span>, stored[<span class="st">"data/recalls"</span>].shape)</span>
-<span id="cb10-12"><a href="#cb10-12" aria-label="12"></a>    reloaded <span class="op">=</span> load_data(path)</span>
-<span id="cb10-13"><a href="#cb10-13" aria-label="13"></a>    <span class="bu">print</span>(<span class="st">"Loaded recalls:"</span>, reloaded[<span class="st">"recalls"</span>].shape)</span>
-<span id="cb10-14"><a href="#cb10-14" aria-label="14"></a>    <span class="bu">print</span>(<span class="st">"Arrays preserved:"</span>, <span class="bu">all</span>(</span>
-<span id="cb10-15"><a href="#cb10-15" aria-label="15"></a>        <span class="bu">bool</span>(jnp.array_equal(one_trial[name], reloaded[name])) <span class="cf">for</span> name <span class="kw">in</span> one_trial</span>
-<span id="cb10-16"><a href="#cb10-16" aria-label="16"></a>    ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a>one_trial <span class="op">=</span> make_dataset(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a>    recalls<span class="op">=</span>data[<span class="st">"recalls"</span>][trial_idx],</span>
+<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a>    pres_itemnos<span class="op">=</span>data[<span class="st">"pres_itemnos"</span>][trial_idx],</span>
+<span id="cb11-4"><a href="#cb11-4" aria-label="4"></a>    listLength<span class="op">=</span><span class="bu">int</span>(data[<span class="st">"listLength"</span>][trial_idx, <span class="dv">0</span>]),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-label="5"></a>    subject<span class="op">=</span><span class="bu">int</span>(data[<span class="st">"subject"</span>][trial_idx, <span class="dv">0</span>]),</span>
+<span id="cb11-6"><a href="#cb11-6" aria-label="6"></a>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-label="7"></a><span class="cf">with</span> TemporaryDirectory() <span class="im">as</span> folder:</span>
+<span id="cb11-8"><a href="#cb11-8" aria-label="8"></a>    path <span class="op">=</span> <span class="bu">str</span>(Path(folder) <span class="op">/</span> <span class="st">"example.h5"</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-label="9"></a>    save_dict_to_hdf5(one_trial, path)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-label="10"></a>    <span class="cf">with</span> h5py.File(path, <span class="st">"r"</span>) <span class="im">as</span> stored:</span>
+<span id="cb11-11"><a href="#cb11-11" aria-label="11"></a>        <span class="bu">print</span>(<span class="st">"Stored recalls:"</span>, stored[<span class="st">"data/recalls"</span>].shape)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-label="12"></a>    reloaded <span class="op">=</span> load_data(path)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-label="13"></a>    <span class="bu">print</span>(<span class="st">"Loaded recalls:"</span>, reloaded[<span class="st">"recalls"</span>].shape)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-label="14"></a>    <span class="bu">print</span>(<span class="st">"Arrays preserved:"</span>, <span class="bu">all</span>(</span>
+<span id="cb11-15"><a href="#cb11-15" aria-label="15"></a>        <span class="bu">bool</span>(jnp.array_equal(one_trial[name], reloaded[name])) <span class="cf">for</span> name <span class="kw">in</span> one_trial</span>
+<span id="cb11-16"><a href="#cb11-16" aria-label="16"></a>    ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Stored recalls: (12, 1)
@@ -707,34 +728,34 @@ Arrays preserved: True</code></pre>
 <section id="project-paths-and-condition-selections" class="level2">
 <h2 class="anchored" data-anchor-id="project-paths-and-condition-selections">Project paths and condition selections</h2>
 <p>These operations can be used in an ordinary Python script. Resolve the project directory once, then keep file loading and example preparation explicit:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a><span class="im">from</span> jaxcmr.helpers <span class="im">import</span> resolve_project_root</span>
-<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a><span class="im">from</span> jaxcmr.helpers <span class="im">import</span> load_data</span>
-<span id="cb12-3"><a href="#cb12-3" aria-label="3"></a><span class="im">from</span> jaxcmr.examples <span class="im">import</span> copy_example_inputs</span>
-<span id="cb12-4"><a href="#cb12-4" aria-label="4"></a><span class="im">from</span> jaxcmr.dataset <span class="im">import</span> select_conditions</span>
-<span id="cb12-5"><a href="#cb12-5" aria-label="5"></a></span>
-<span id="cb12-6"><a href="#cb12-6" aria-label="6"></a>root <span class="op">=</span> resolve_project_root(<span class="st">"~/my-research"</span>)</span>
-<span id="cb12-7"><a href="#cb12-7" aria-label="7"></a>copy_example_inputs([<span class="st">"data/Dupertuys2026.h5"</span>], base_dir<span class="op">=</span>root)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-label="8"></a>data <span class="op">=</span> load_data(<span class="bu">str</span>(root <span class="op">/</span> <span class="st">"data/Dupertuys2026.h5"</span>))</span>
-<span id="cb12-9"><a href="#cb12-9" aria-label="9"></a>conditions <span class="op">=</span> select_conditions(</span>
-<span id="cb12-10"><a href="#cb12-10" aria-label="10"></a>    data,</span>
-<span id="cb12-11"><a href="#cb12-11" aria-label="11"></a>    [data[<span class="st">"list_type"</span>].ravel() <span class="op">==</span> <span class="dv">1</span>, data[<span class="st">"list_type"</span>].ravel() <span class="op">==</span> <span class="dv">2</span>],</span>
-<span id="cb12-12"><a href="#cb12-12" aria-label="12"></a>    complete_lists_only<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb12-13"><a href="#cb12-13" aria-label="13"></a>)</span>
-<span id="cb12-14"><a href="#cb12-14" aria-label="14"></a><span class="cf">for</span> condition <span class="kw">in</span> conditions:</span>
-<span id="cb12-15"><a href="#cb12-15" aria-label="15"></a>    <span class="bu">print</span>(condition.trial_count, condition.subject_ids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a><span class="im">from</span> jaxcmr.helpers <span class="im">import</span> resolve_project_root</span>
+<span id="cb13-2"><a href="#cb13-2" aria-label="2"></a><span class="im">from</span> jaxcmr.helpers <span class="im">import</span> load_data</span>
+<span id="cb13-3"><a href="#cb13-3" aria-label="3"></a><span class="im">from</span> jaxcmr.examples <span class="im">import</span> copy_example_inputs</span>
+<span id="cb13-4"><a href="#cb13-4" aria-label="4"></a><span class="im">from</span> jaxcmr.dataset <span class="im">import</span> select_conditions</span>
+<span id="cb13-5"><a href="#cb13-5" aria-label="5"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-label="6"></a>root <span class="op">=</span> resolve_project_root(<span class="st">"~/my-research"</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-label="7"></a>copy_example_inputs([<span class="st">"data/Dupertuys2026.mat"</span>], base_dir<span class="op">=</span>root)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-label="8"></a>data <span class="op">=</span> load_data(<span class="bu">str</span>(root <span class="op">/</span> <span class="st">"data/Dupertuys2026.mat"</span>))</span>
+<span id="cb13-9"><a href="#cb13-9" aria-label="9"></a>conditions <span class="op">=</span> select_conditions(</span>
+<span id="cb13-10"><a href="#cb13-10" aria-label="10"></a>    data,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-label="11"></a>    [data[<span class="st">"list_type"</span>].ravel() <span class="op">==</span> <span class="dv">1</span>, data[<span class="st">"list_type"</span>].ravel() <span class="op">==</span> <span class="dv">2</span>],</span>
+<span id="cb13-12"><a href="#cb13-12" aria-label="12"></a>    complete_lists_only<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb13-13"><a href="#cb13-13" aria-label="13"></a>)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-label="14"></a><span class="cf">for</span> condition <span class="kw">in</span> conditions:</span>
+<span id="cb13-15"><a href="#cb13-15" aria-label="15"></a>    <span class="bu">print</span>(condition.trial_count, condition.subject_ids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>resolve_project_root(project_root=None)</code> honors an explicit path first. Otherwise, it uses the current directory in Colab, the enclosing Git project elsewhere, or the current directory when no Git project is found. It normalizes paths and applies the existing platform checks; it does not create directories, change the working directory, print, or fetch inputs. An explicit directory is useful for scripts launched outside their research folder.</p>
 <p><code>select_conditions</code> accepts an ordered sequence of boolean trial masks, existing query strings such as <code>"data['list_type'] == 1"</code>, or <code>None</code> for all trials. Each <code>TrialSelection</code> contains a one-dimensional <code>mask</code>, <code>trial_count</code>, sorted unique <code>subject_ids</code>, and a <code>participant_count</code> property. Pass its mask to an analysis; the dataset itself is unchanged. Complete-list filtering excludes any trial with nonpositive padding in <code>pres_itemnos</code>. Supply Boolean masks with one entry per trial. Empty selections raise by default; set <code>require_nonempty=False</code> when empty conditions are expected in your procedure. Query strings execute Python, so use expressions you trust.</p>
 </section>
 <section id="select-and-group-trial-rows" class="level2">
 <h2 class="anchored" data-anchor-id="select-and-group-trial-rows">Select and group trial rows</h2>
 <p><code>select_conditions</code> supplies masks and coverage records. To obtain the selected data, pass integer row indices to <code>select_trials</code>. It applies those indices to every field, including your custom measurements:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
-<span id="cb13-2"><a href="#cb13-2" aria-label="2"></a><span class="im">from</span> jaxcmr.dataset <span class="im">import</span> apply_by_subject, select_trials</span>
-<span id="cb13-3"><a href="#cb13-3" aria-label="3"></a></span>
-<span id="cb13-4"><a href="#cb13-4" aria-label="4"></a>selected_data <span class="op">=</span> select_trials(data, jnp.flatnonzero(conditions[<span class="dv">0</span>].mask))</span>
-<span id="cb13-5"><a href="#cb13-5" aria-label="5"></a>participant_counts <span class="op">=</span> apply_by_subject(</span>
-<span id="cb13-6"><a href="#cb13-6" aria-label="6"></a>    data, conditions[<span class="dv">0</span>].mask, <span class="kw">lambda</span> participant: participant[<span class="st">"recalls"</span>].shape[<span class="dv">0</span>]</span>
-<span id="cb13-7"><a href="#cb13-7" aria-label="7"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
+<span id="cb14-2"><a href="#cb14-2" aria-label="2"></a><span class="im">from</span> jaxcmr.dataset <span class="im">import</span> apply_by_subject, select_trials</span>
+<span id="cb14-3"><a href="#cb14-3" aria-label="3"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-label="4"></a>selected_data <span class="op">=</span> select_trials(data, jnp.flatnonzero(conditions[<span class="dv">0</span>].mask))</span>
+<span id="cb14-5"><a href="#cb14-5" aria-label="5"></a>participant_counts <span class="op">=</span> apply_by_subject(</span>
+<span id="cb14-6"><a href="#cb14-6" aria-label="6"></a>    data, conditions[<span class="dv">0</span>].mask, <span class="kw">lambda</span> participant: participant[<span class="st">"recalls"</span>].shape[<span class="dv">0</span>]</span>
+<span id="cb14-7"><a href="#cb14-7" aria-label="7"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Both preserve the input dataset. Repeated indices repeat complete trial rows; <code>apply_by_subject</code> visits only selected participants, in increasing ID order. Its callback receives each participant’s selected rows. When an operation needs masks into the original dataset, use <code>make_subject_trial_masks</code> instead. <code>limit_to_first_subjects</code> retains the lowest participant IDs without reordering trials. Its zero limit means all participants, as in <code>load_data</code>.</p>
 <p><code>replace_recalls(data, new_recalls, additional_recall_fields=...)</code> returns a new mapping with replacement study-position codes and removes metadata tied to old responses. It drops <code>rec_itemids</code>, <code>irt</code>, <code>cue_clips</code> and <code>_should_tabulate</code> when present; name your own response-dependent fields in <code>additional_recall_fields</code>. It retains study information and does not recalculate response metadata.</p>
 <p>See the <a href="../reference/dataset.html">dataset API reference</a> for the complete interfaces, array conventions and JAX limitations.</p>

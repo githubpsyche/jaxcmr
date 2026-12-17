@@ -160,19 +160,25 @@ class CMR(Pytree):
             lambda: self.retrieve_item(choice - 1),
         )
 
+    def _semantic_evidence(self) -> Float[Array, " items"]:
+        return lax.cond(
+            self.recall_total == 0,
+            lambda: jnp.zeros_like(self.msem[0]),
+            lambda: self.msem[self.recalls[self.recall_total - 1] - 1],
+        )
+
+    def item_evidence(self) -> Float[Array, " items"]:
+        """Return raw support for all items, including those already recalled."""
+        return self.mcf.probe(self.context.state) + self._semantic_evidence()
+
     def candidate_weights(
         self, candidates: Bool[Array, " candidates"], sensitivity: Float_
     ) -> Float[Array, " items"]:
         """Compute item weights for the selected studied candidates."""
         candidates = candidates & self.studied
-        _activations = self.mcf.probe(self.context.state) * candidates
-        semantic_support = lax.cond(
-            self.recall_total == 0,
-            lambda: jnp.zeros_like(self.msem[0]),
-            lambda: self.msem[self.recalls[self.recall_total - 1] - 1],
-        )
+        temporal = self.mcf.probe(self.context.state) * candidates
         merged_support = relative_power_scale(
-            _activations + semantic_support,
+            temporal + self._semantic_evidence(),
             sensitivity,
         )
         return (merged_support + FLOAT32_EPS) * candidates

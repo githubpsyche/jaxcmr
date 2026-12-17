@@ -1,0 +1,29 @@
+---
+title: Distance-CRP
+---
+
+How often does recall move to an item similar to the one just recalled? A distance conditional response probability (distance-CRP) groups the possible next items by their distance from the previous recall. Small distances indicate greater similarity.
+
+[Open the notebook](../templates/distcrp.ipynb) · [Participant probabilities](../templates/results/distcrp/participant_distcrp.csv) · [Group estimates](../templates/results/distcrp/summary_intervals.csv)
+
+## Choose the distance measure
+
+The notebook takes one minus the [similarity ratings](../template-data.qmd#choosing-a-similarity-matrix) in the first data file. The default, `similarity_field = "semantic"`, compares meaning. Switching to `"visual"` asks whether photographs that look alike tend to be recalled together.
+
+A separate `distance_matrix_path` supplies distances directly. If `features_path` is supplied, the notebook takes one minus cosine similarity between the feature vectors, overriding both matrix sources. Keep the same item IDs across files. Each positive ID in `pres_itemids` selects the corresponding row and column, starting at one.
+
+## Group distances into bins
+
+By default the notebook splits distances at the 25th, 50th and 75th percentiles of finite entries above the matrix diagonal. Each pair contributes once to the cut points regardless of how often it occurs on the selected lists. For the supplied semantic ratings, the cut points are approximately 0.458, 0.573 and 0.642. A distance exactly on a boundary enters the higher bin.
+
+You can specify the interior boundaries with `bin_edges` or use `"min_count"`. The latter widens bins in steps of `bin_step` to target a pooled count of available alternatives across participants from the selected lists in `bin_source_index`. The count is a target averaged over participants. Individuals may have no opportunities in a bin. The notebook applies the resulting boundaries to all curves.
+
+The CSV gives each point’s plotted `distance` and the interior boundaries `left` and `right`. The outermost missing boundaries indicate the ends of the range. Keep the cut points when reporting or comparing results. The lower-level [plotting function](../reference/analyses-distcrp.qmd#jaxcmr.analyses.distcrp.plot_dist_crp) chooses different percentiles when called without the notebook’s bins.
+
+## Count transitions and opportunities
+
+Suppose the next items available are at distances 0.2, 0.3 and 0.8, with a boundary at 0.5. The participant recalls the item at 0.3. This transition contributes one opportunity to the nearer bin and one to the farther bin. The nearer bin receives one observed transition even though it contained two alternatives.
+
+For each participant, sum transitions and opportunities across lists and divide within each bin. A bin with more alternatives can attract more choices even under uniform item choice. A high probability in the nearest bin therefore needs to be interpreted alongside the distribution of alternatives. [Distance clustering](clustering.qmd#distance) ranks the chosen item among those alternatives.
+
+The notebook plots the [mean of defined participant probabilities](aggregation.qmd) with [pointwise confidence intervals](intervals.qmd). Its default example uses the 246 mixed lists. See the [distance-CRP reference](../reference/analyses-distcrp.qmd) for the counting and binning functions.

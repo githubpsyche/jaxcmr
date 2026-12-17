@@ -1,0 +1,45 @@
+---
+title: "jaxcmr.specifications"
+---
+
+Use the [model inventory](../models/index.qmd) to compare theories. Use these functions to check the exact settings for a dataset before estimating parameters.
+
+## Preview a fit
+
+For example, how many parameters will broad eCMR estimate if we allow emotional enhancement of temporal associations to vary independently?
+
+```python
+from jaxcmr import load_data, load_similarity
+from jaxcmr.specifications import (
+    configure_model, get_model_spec, list_models, parameter_table,
+)
+
+print(list_models()[["model", "required"]])
+spec = get_model_spec("eCMR_broad")
+print(spec.simulator)
+
+path = "data/Dupertuys2026.mat"
+config = configure_model(
+    spec.name,
+    data=load_data(path),
+    similarity=load_similarity(path, field="semantic"),
+    free={"temporal_emotion_scale": [0, 10]},
+)
+table = parameter_table(config)
+print((table["status"] == "free").sum())
+```
+
+This example estimates 13 parameters. Omitting `free` restores the tie to `emotion_scale`, reducing the count to 12. For a fixed effect instead, replace the `free` argument with `fixed={"temporal_emotion_scale": 0}`.
+
+## Inputs and return values
+
+- `list_models()` returns a pandas table with one row per specification. `required` lists the trial fields. Supplying similarities also requires `pres_itemids`.
+- `get_model_spec(name)` returns the immutable definition. Read `fields` and `parameters` for data requirements and parameter defaults, `factory` and `semantic_factory` for the implementations, and `components`, `loss` and `simulator` for the remaining choices.
+- `configure_model(name, ...)` accepts trial arrays in `data` and a numeric matrix in `similarity`. Leaving out `data` skips trial validation. Leaving out `similarity` makes semantic support inactive by default, even if the original file contains ratings. Pass the [matrix itself](../models/semantics.qmd#supplying-the-matrix). The returned dictionary records the model settings and seed. It keeps the matrix separate.
+- `parameter_table(config)` returns a pandas table. Each row gives the Python name, symbol, meaning and status. Read `value` for fixed parameters, `lower` and `upper` for free parameters, `tied_to` for ties and `reason` for inactive parameters.
+
+Only supply changes to the defaults. Put a parameter in either `fixed` or `free`. Bounds are ordered pairs with the lower value first. The function raises `ValueError` for unknown names, conflicting changes, invalid bounds or missing required inputs. [Configuring a model](../models/configure.qmd) explains which settings define a specification.
+
+[Source code](https://github.com/githubpsyche/jaxcmr/blob/main/jaxcmr/specifications/registry.py) · [Fitting notebook](../templates/fitting.ipynb)
+
+{{< include _generated/specifications/_body.qmd >}}

@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -316,6 +316,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Library Guide</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../analyses/index.html"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../models/index.html"> 
+<span class="menu-text">Models</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../reference/index.html"> 
 <span class="menu-text">API Reference</span></a>
   </li>  
@@ -422,7 +430,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <li><a href="#pooling-and-participant-fits" id="toc-pooling-and-participant-fits" class="nav-link" data-scroll-target="#pooling-and-participant-fits">Pooling and participant fits</a></li>
     <li><a href="#the-returned-record" id="toc-the-returned-record" class="nav-link" data-scroll-target="#the-returned-record">The returned record</a></li>
     <li><a href="#what-the-template-adds" id="toc-what-the-template-adds" class="nav-link" data-scroll-target="#what-the-template-adds">What the template adds</a></li>
-    <li><a href="#selecting-an-optimizer-in-the-template" id="toc-selecting-an-optimizer-in-the-template" class="nav-link" data-scroll-target="#selecting-an-optimizer-in-the-template">Selecting an optimizer in the template</a></li>
+    <li><a href="#how-the-fitting-template-searches-for-estimates" id="toc-how-the-fitting-template-searches-for-estimates" class="nav-link" data-scroll-target="#how-the-fitting-template-searches-for-estimates">How the fitting template searches for estimates</a></li>
     <li><a href="#reusing-fits-and-aligning-participant-parameters" id="toc-reusing-fits-and-aligning-participant-parameters" class="nav-link" data-scroll-target="#reusing-fits-and-aligning-participant-parameters">Reusing fits and aligning participant parameters</a></li>
     <li><a href="#assigning-a-fit-to-the-participants-being-simulated" id="toc-assigning-a-fit-to-the-participants-being-simulated" class="nav-link" data-scroll-target="#assigning-a-fit-to-the-participants-being-simulated">Assigning a fit to the participants being simulated</a></li>
     <li><a href="#explicit-prepared-fitting" id="toc-explicit-prepared-fitting" class="nav-link" data-scroll-target="#explicit-prepared-fitting">Explicit prepared fitting</a></li>
@@ -460,7 +468,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <li><a href="#pooling-and-participant-fits" id="toc-pooling-and-participant-fits-body">Pooling and participant fits</a></li>
     <li><a href="#the-returned-record" id="toc-the-returned-record-body">The returned record</a></li>
     <li><a href="#what-the-template-adds" id="toc-what-the-template-adds-body">What the template adds</a></li>
-    <li><a href="#selecting-an-optimizer-in-the-template" id="toc-selecting-an-optimizer-in-the-template-body">Selecting an optimizer in the template</a></li>
+    <li><a href="#how-the-fitting-template-searches-for-estimates" id="toc-how-the-fitting-template-searches-for-estimates-body">How the fitting template searches for estimates</a></li>
     <li><a href="#reusing-fits-and-aligning-participant-parameters" id="toc-reusing-fits-and-aligning-participant-parameters-body">Reusing fits and aligning participant parameters</a></li>
     <li><a href="#assigning-a-fit-to-the-participants-being-simulated" id="toc-assigning-a-fit-to-the-participants-being-simulated-body">Assigning a fit to the participants being simulated</a></li>
     <li><a href="#explicit-prepared-fitting" id="toc-explicit-prepared-fitting-body">Explicit prepared fitting</a></li>
@@ -545,6 +553,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Entries at the same index in <code>fitness</code>, <code>nit</code>, <code>converged</code> and every <code>fits</code> array refer to the same fit row. <code>fits['subject']</code> contains integer IDs that identify those rows; they are labels, not positional indices. IDs stay integers when a fit is saved as JSON and loaded again. <code>fits</code> includes fixed and fitted parameter values, while <code>fixed</code> and <code>free</code> preserve their roles.</p>
 <p><code>fitness</code> means the selected loss, not necessarily likelihood. <code>converged</code> reports the optimizer’s stopping criterion. It does not establish parameter recovery, a global optimum or an adequate account of the behavior.</p>
 <p>New records store <code>diagnostics</code> as a list aligned with <code>fitness</code> and <code>fits["subject"]</code>, including pooled fits. Each row records <code>subject</code>, <code>selected_restart</code> and every attempted restart, with its best usable <code>fitness</code> and physical <code>parameters</code>. An unusable restart has no candidate. Gradient solver endpoints and statuses remain separate from a better retained evaluation. Fixed Boolean and integer values keep their types. Older records can have different optional diagnostics; they are not rewritten.</p>
+<p>The record below comes from a <a href="../template-data.html#historical-demonstration-files">historical fit</a> with nine free parameters. The current <a href="../models/cmr.html#parameters">CMR specification</a> also estimates the stopping coefficient and, with similarity ratings, the strength of semantic associations.</p>
 <div id="locate-project-inputs" class="cell">
 <details open="" class="code-fold">
 <summary>0 — Locate the project inputs</summary>
@@ -757,58 +766,18 @@ Optimizer criterion met: [True]</code></pre>
 </section>
 <section id="what-the-template-adds" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-template-adds">What the template adds</h2>
-<p>A <code>FitResult</code> is not a complete experiment specification. The fitting template saves additional fields for the observation source and selection, model factory, component creators, loss, package version, numerical precision, input paths and run settings. It also saves the objective recalculated from the returned parameters. These are project conventions added around the fitter’s result.</p>
-<p><a href="../overview/simulation.html">Data Simulation</a> consumes the returned parameter values with an explicit assignment to participant IDs. Applying pooled values to participants requires that assignment; the <code>-1</code> label is not a participant in the observation dataset. <a href="../overview/evaluation.html">Model Evaluation</a> uses the objective and saved settings to establish which comparisons are appropriate.</p>
-<p>The <a href="../templates/fitting.html">fitting template</a> supplies the complete configuration, optimization, saving, objective recalculation and subsequent simulation. This guide explains the interfaces that procedure connects.</p>
-<p>The supplied CMR fit estimates nine continuous parameters with learning before context updating and repeated recalls disabled. Preparation compared seeds 0 and 1, each with three restarts; <code>search_comparison</code> retains both results and the selected seed. These are preparation metadata, not required <code>FitResult</code> fields. Recorded paths and versions describe the run but cannot detect edits in place. Refit after changing observations or model code; matching parameter names do not establish that a model has the same meaning.</p>
+<p>The <a href="../templates/fitting.html">fitting template</a> records the input paths, file checksums, selected trial indices, model configuration, parameter constraints, likelihood, search settings and software versions alongside the <code>FitResult</code>. It recalculates the objective from the returned parameter values before saving the JSON record and two CSV tables.</p>
+<p><a href="../overview/simulation.html">Simulation</a> uses the recorded model and assigns its parameter estimates to the appropriate participants. <a href="../overview/evaluation.html">Model evaluation</a> describes which results can be compared.</p>
 </section>
-<section id="selecting-an-optimizer-in-the-template" class="level2">
-<h2 class="anchored" data-anchor-id="selecting-an-optimizer-in-the-template">Selecting an optimizer in the template</h2>
-<p>Set both <code>fit_alg_path</code> and the complete <code>fit_hyperparams</code> value. These short runs exercise the interface; they are not convergence settings. The notebook adds the model’s free-parameter bounds and seed from <code>model_configs</code>.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th><code>fit_alg_path</code></th>
-<th>Small <code>fit_hyperparams</code> example</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>jaxcmr.fitting.ScipyDE</code></td>
-<td><code>{"num_steps": 2, "pop_size": 4, "best_of": 1, "polish": False, "init": "latinhypercube", "progress_bar": False}</code></td>
-</tr>
-<tr class="even">
-<td><code>jaxcmr.fitting.EvosaxDE</code></td>
-<td><code>{"num_steps": 2, "pop_size": 4, "best_of": 1, "polish": False, "init": "latinhypercube", "progress_bar": False}</code></td>
-</tr>
-<tr class="odd">
-<td><code>jaxcmr.fitting.ScanEvosaxDE</code></td>
-<td><code>{"num_steps": 2, "pop_size": 4, "best_of": 1, "polish": False, "init": "latinhypercube", "progress_bar": False}</code></td>
-</tr>
-<tr class="even">
-<td><code>jaxcmr.fitting.MapEvosaxDE</code></td>
-<td><code>{"num_steps": 2, "pop_size": 4, "best_of": 1, "polish": False, "init": "latinhypercube", "map_batch_size": 1, "progress_bar": False}</code></td>
-</tr>
-<tr class="odd">
-<td><code>jaxcmr.fitting.ScipyLBFGSB</code></td>
-<td><code>{"num_steps": 2, "best_of": 1, "screening_size": 4, "screening_batch_size": 4, "progress_bar": False}</code></td>
-</tr>
-<tr class="even">
-<td><code>jaxcmr.fitting.ScipyTrustConstr</code></td>
-<td><code>{"num_steps": 2, "best_of": 1, "screening_size": 4, "screening_batch_size": 4, "progress_bar": False}</code></td>
-</tr>
-</tbody>
-</table>
-<p>DE’s <code>pop_size</code> multiplies the number of free parameters. <code>MapEvosaxDE</code>’s <code>map_batch_size</code> controls participant batching when <code>pooled=False</code>; <code>subject_indices</code> still selects the work unit. Gradient fitters require a differentiable objective; the template’s likelihood is suitable. Their screening and restart controls replace DE’s population controls. To exercise only fitting, set <code>redo_sims=False</code> and <code>redo_figures=False</code>. One entry in <code>model_configs</code> makes a single-model job.</p>
+<section id="how-the-fitting-template-searches-for-estimates" class="level2">
+<h2 class="anchored" data-anchor-id="how-the-fitting-template-searches-for-estimates">How the fitting template searches for estimates</h2>
+<p>For the <a href="../models/index.html">named models</a>, the default is <code>ScipyTrustConstr</code>. JAX calculates gradients of the negative log likelihood. SciPy uses them to refine four solutions from an initial set of 64 candidates. The <a href="../running-templates.html#search-settings">search settings</a> describe the parameter transformations and tolerances used for this procedure.</p>
+<p>The <a href="../reference/fitting.html">fitting API</a> describes the available optimizers and their settings.</p>
 </section>
 <section id="reusing-fits-and-aligning-participant-parameters" class="level2">
 <h2 class="anchored" data-anchor-id="reusing-fits-and-aligning-participant-parameters">Reusing fits and aligning participant parameters</h2>
-<p>You decide whether a saved fit is suitable for a new request. Establish that its model and components, parameter specification, participant assignments, selected observations, input data and features, and objective conventions match your intended use. JAXCMR does not validate fit compatibility. Refit after relevant data or code changes; a matching filename does not establish matching contents.</p>
-<p>Saved workflows may add model/input descriptions and a <code>fit_configuration</code> to a <code>FitResult</code>. These are optional workflow metadata, not additional required fields of the core result type. Use them to understand the original run; missing metadata cannot establish its settings. Recalculating the objective can help inspect a reused fit, but agreement does not establish compatibility or optimization quality.</p>
+<p>The fitting template checks saved inputs and settings before reusing a fit with <code>fit_action = "fit_if_missing"</code>. It recalculates the objective and reports convergence. An unchanged filename or package version cannot establish that locally edited model code is identical. After changing the implementation, choose <code>"estimate"</code> to run a new search.</p>
+<p>The core <code>FitResult</code> can also come from a program that stores no information about inputs or model settings. Check those details before combining participant estimates.</p>
 <p>Once you have chosen the records, the public operations align their parameter rows in memory:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="im">from</span> jaxcmr.fitting <span class="im">import</span> combine_participant_parameters</span>
 <span id="cb7-2"><a href="#cb7-2" aria-label="2"></a></span>

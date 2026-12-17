@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -280,6 +280,14 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../overview/index.html"> 
 <span class="menu-text">Library Guide</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../analyses/index.html"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../models/index.html"> 
+<span class="menu-text">Models</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../reference/index.html" aria-current="page"> 
@@ -612,6 +620,12 @@ ul.task-list li input[type="checkbox"] {
             </button> 
       </div>
       <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/specifications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Named specifications</span></a>
+  </div>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../reference/models.html" class="sidebar-item-text sidebar-link">
@@ -907,6 +921,7 @@ ul.task-list li input[type="checkbox"] {
     </ul>
   </nav>
 </details>
+<p><a href="../analyses/categories.html#rate">How the notebook calculates this score</a> · <a href="../analyses/intervals.html">Confidence intervals</a></p>
 <p>Proportion of eligible presentations recalled within a category.</p>
 <p>Suppose fruit appeared first on two lists and third on eight. If one of the first-position fruits and three of the third-position fruits were recalled, <code>cat_recall_rate</code> gives 4/10 for fruit. <code>cat_spc</code> keeps the two rates, 1/2 and 3/8, separate by study position.</p>
 <p>Choose the category field and value to select presentations. An optional validity field can restrict them further. Each eligible occurrence of a recalled item earns credit once. A category with no eligible presentations has an undefined rate. <code>subject_cat_recall_rate</code> keeps a row per participant and a column per requested category.</p>
@@ -1246,7 +1261,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="jaxcmr.analyses.cat_recall_rate.plot_category_rates" class="level3 api-entry">
 <h3 class="api-entry anchored" data-anchor-id="jaxcmr.analyses.cat_recall_rate.plot_category_rates">plot_category_rates</h3>
 <div class="api-signature">
-<code>jaxcmr.analyses.cat_recall_rate.plot_category_rates(axis, rates, labels, category_labels, *, color_cycle=None, confidence_level=0.95, n_resamples=9999, bootstrap_seed=None, contrast_name=None)</code>
+<code>jaxcmr.analyses.cat_recall_rate.plot_category_rates(axis, rates, labels, category_labels, *, color_cycle=None, confidence_level=0.95, n_resamples=9999, bootstrap_seed=None, curve_results=None, contrast_name=None)</code>
 </div>
 <p>Plot category means from participant rates already calculated for each group.</p>
 <section id="parameters-3" class="level4 doc-section doc-section-parameters">
@@ -1319,6 +1334,12 @@ ul.task-list li input[type="checkbox"] {
 <td>contrast_name</td>
 <td>str</td>
 <td>Title for the category legend.</td>
+<td><code>None</code></td>
+</tr>
+<tr class="even">
+<td>curve_results</td>
+<td>list</td>
+<td>Append participant values, plotted means and interval endpoints for each curve in drawing order. Omit to return only the usual axes.</td>
 <td><code>None</code></td>
 </tr>
 </tbody>

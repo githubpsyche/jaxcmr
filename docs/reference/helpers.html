@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -49,9 +84,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -280,6 +315,14 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../overview/index.html"> 
 <span class="menu-text">Library Guide</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../analyses/index.html"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../models/index.html"> 
+<span class="menu-text">Models</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../reference/index.html" aria-current="page"> 
@@ -612,6 +655,12 @@ ul.task-list li input[type="checkbox"] {
             </button> 
       </div>
       <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/specifications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Named specifications</span></a>
+  </div>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../reference/models.html" class="sidebar-item-text sidebar-link">
@@ -853,15 +902,17 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
     <ul>
     <li><a href="#project-paths" id="toc-project-paths" class="nav-link active" data-scroll-target="#project-paths">Project paths</a></li>
-    <li><a href="#hdf5-arrays-and-recall-datasets" id="toc-hdf5-arrays-and-recall-datasets" class="nav-link" data-scroll-target="#hdf5-arrays-and-recall-datasets">HDF5 arrays and recall datasets</a></li>
+    <li><a href="#matlab-and-hdf5-data" id="toc-matlab-and-hdf5-data" class="nav-link" data-scroll-target="#matlab-and-hdf5-data">MATLAB and HDF5 data</a></li>
     <li><a href="#imports-and-formatting" id="toc-imports-and-formatting" class="nav-link" data-scroll-target="#imports-and-formatting">Imports and formatting</a></li>
     <li><a href="#api-entries" id="toc-api-entries" class="nav-link" data-scroll-target="#api-entries">API entries</a>
     <ul class="collapse">
     <li><a href="#jaxcmr.helpers.find_project_root" id="toc-jaxcmr.helpers.find_project_root" class="nav-link" data-scroll-target="#jaxcmr.helpers.find_project_root">find_project_root</a></li>
     <li><a href="#jaxcmr.helpers.resolve_project_path" id="toc-jaxcmr.helpers.resolve_project_path" class="nav-link" data-scroll-target="#jaxcmr.helpers.resolve_project_path">resolve_project_path</a></li>
     <li><a href="#jaxcmr.helpers.resolve_project_root" id="toc-jaxcmr.helpers.resolve_project_root" class="nav-link" data-scroll-target="#jaxcmr.helpers.resolve_project_root">resolve_project_root</a></li>
-    <li><a href="#jaxcmr.helpers.load_hdf5_arrays" id="toc-jaxcmr.helpers.load_hdf5_arrays" class="nav-link" data-scroll-target="#jaxcmr.helpers.load_hdf5_arrays">load_hdf5_arrays</a></li>
     <li><a href="#jaxcmr.helpers.load_data" id="toc-jaxcmr.helpers.load_data" class="nav-link" data-scroll-target="#jaxcmr.helpers.load_data">load_data</a></li>
+    <li><a href="#jaxcmr.helpers.load_similarity" id="toc-jaxcmr.helpers.load_similarity" class="nav-link" data-scroll-target="#jaxcmr.helpers.load_similarity">load_similarity</a></li>
+    <li><a href="#jaxcmr.helpers.save_data" id="toc-jaxcmr.helpers.save_data" class="nav-link" data-scroll-target="#jaxcmr.helpers.save_data">save_data</a></li>
+    <li><a href="#jaxcmr.helpers.load_hdf5_arrays" id="toc-jaxcmr.helpers.load_hdf5_arrays" class="nav-link" data-scroll-target="#jaxcmr.helpers.load_hdf5_arrays">load_hdf5_arrays</a></li>
     <li><a href="#jaxcmr.helpers.save_dict_to_hdf5" id="toc-jaxcmr.helpers.save_dict_to_hdf5" class="nav-link" data-scroll-target="#jaxcmr.helpers.save_dict_to_hdf5">save_dict_to_hdf5</a></li>
     <li><a href="#jaxcmr.helpers.import_from_string" id="toc-jaxcmr.helpers.import_from_string" class="nav-link" data-scroll-target="#jaxcmr.helpers.import_from_string">import_from_string</a></li>
     <li><a href="#jaxcmr.helpers.format_floats" id="toc-jaxcmr.helpers.format_floats" class="nav-link" data-scroll-target="#jaxcmr.helpers.format_floats">format_floats</a></li>
@@ -897,15 +948,17 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title-body">On this page</h2>
     <ul>
     <li><a href="#project-paths" id="toc-project-paths-body">Project paths</a></li>
-    <li><a href="#hdf5-arrays-and-recall-datasets" id="toc-hdf5-arrays-and-recall-datasets-body">HDF5 arrays and recall datasets</a></li>
+    <li><a href="#matlab-and-hdf5-data" id="toc-matlab-and-hdf5-data-body">MATLAB and HDF5 data</a></li>
     <li><a href="#imports-and-formatting" id="toc-imports-and-formatting-body">Imports and formatting</a></li>
     <li><a href="#api-entries" id="toc-api-entries-body">API entries</a>
     <ul>
     <li><a href="#jaxcmr.helpers.find_project_root" id="toc-jaxcmr.helpers.find_project_root-body">find_project_root</a></li>
     <li><a href="#jaxcmr.helpers.resolve_project_path" id="toc-jaxcmr.helpers.resolve_project_path-body">resolve_project_path</a></li>
     <li><a href="#jaxcmr.helpers.resolve_project_root" id="toc-jaxcmr.helpers.resolve_project_root-body">resolve_project_root</a></li>
-    <li><a href="#jaxcmr.helpers.load_hdf5_arrays" id="toc-jaxcmr.helpers.load_hdf5_arrays-body">load_hdf5_arrays</a></li>
     <li><a href="#jaxcmr.helpers.load_data" id="toc-jaxcmr.helpers.load_data-body">load_data</a></li>
+    <li><a href="#jaxcmr.helpers.load_similarity" id="toc-jaxcmr.helpers.load_similarity-body">load_similarity</a></li>
+    <li><a href="#jaxcmr.helpers.save_data" id="toc-jaxcmr.helpers.save_data-body">save_data</a></li>
+    <li><a href="#jaxcmr.helpers.load_hdf5_arrays" id="toc-jaxcmr.helpers.load_hdf5_arrays-body">load_hdf5_arrays</a></li>
     <li><a href="#jaxcmr.helpers.save_dict_to_hdf5" id="toc-jaxcmr.helpers.save_dict_to_hdf5-body">save_dict_to_hdf5</a></li>
     <li><a href="#jaxcmr.helpers.import_from_string" id="toc-jaxcmr.helpers.import_from_string-body">import_from_string</a></li>
     <li><a href="#jaxcmr.helpers.format_floats" id="toc-jaxcmr.helpers.format_floats-body">format_floats</a></li>
@@ -914,7 +967,7 @@ ul.task-list li input[type="checkbox"] {
   </nav>
 </details>
 <p>Read and save array files, resolve project paths, and support configured calls.</p>
-<p><code>load_hdf5_arrays</code> reads named arrays from JAXCMR’s HDF5 layout; <code>load_data</code> uses it to load recall datasets and optionally limit participants. <code>save_dict_to_hdf5</code> writes arrays in the same layout. Use the generic reader for observations that do not have the fields of a recall dataset.</p>
+<p><code>load_data</code> reads recall datasets from MATLAB or HDF5 files and can limit the number of participants. <code>save_data</code> writes either format. For arbitrary arrays in the JAXCMR HDF5 layout use <code>load_hdf5_arrays</code> and <code>save_dict_to_hdf5</code>.</p>
 <p><code>find_project_root</code> searches for an enclosing project and fails when none is found. <code>resolve_project_root</code> instead chooses a working directory, using an explicit path, Colab’s current directory, or Git discovery with a current-directory fallback. <code>resolve_project_path</code> resolves filenames against an explicit directory. All three return <code>pathlib.Path</code> objects.</p>
 <p><code>import_from_string</code> resolves dotted Python names for configured calls, and <code>format_floats</code> formats numeric labels. Figure saving lives in <code>jaxcmr.plotting</code>; dataset operations live in <code>jaxcmr.dataset</code>.</p>
 <section id="project-paths" class="level2 api-function-index">
@@ -936,17 +989,25 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
-<section id="hdf5-arrays-and-recall-datasets" class="level2 api-function-index">
-<h2 class="api-function-index anchored" data-anchor-id="hdf5-arrays-and-recall-datasets">HDF5 arrays and recall datasets</h2>
+<section id="matlab-and-hdf5-data" class="level2 api-function-index">
+<h2 class="api-function-index anchored" data-anchor-id="matlab-and-hdf5-data">MATLAB and HDF5 data</h2>
 <table class="caption-top table">
 <tbody>
 <tr class="odd">
-<td><a href="#jaxcmr.helpers.load_hdf5_arrays"><code>load_hdf5_arrays</code></a></td>
-<td>Read named arrays from the transposed /data HDF5 layout.</td>
+<td><a href="#jaxcmr.helpers.load_data"><code>load_data</code></a></td>
+<td>Read study lists and recall sequences from a MAT or HDF5 file.</td>
 </tr>
 <tr class="even">
-<td><a href="#jaxcmr.helpers.load_data"><code>load_data</code></a></td>
-<td>Load a recall dataset, optionally keeping the lowest participant IDs.</td>
+<td><a href="#jaxcmr.helpers.load_similarity"><code>load_similarity</code></a></td>
+<td>Select one vocabulary matrix by name, independently of the trial rows.</td>
+</tr>
+<tr class="odd">
+<td><a href="#jaxcmr.helpers.save_data"><code>save_data</code></a></td>
+<td>Save the trial arrays in either format accepted by load_data.</td>
+</tr>
+<tr class="even">
+<td><a href="#jaxcmr.helpers.load_hdf5_arrays"><code>load_hdf5_arrays</code></a></td>
+<td>Read named arrays from the transposed /data HDF5 layout.</td>
 </tr>
 <tr class="odd">
 <td><a href="#jaxcmr.helpers.save_dict_to_hdf5"><code>save_dict_to_hdf5</code></a></td>
@@ -1176,14 +1237,251 @@ ul.task-list li input[type="checkbox"] {
 </table>
 </section>
 </section>
+<section id="jaxcmr.helpers.load_data" class="level3 api-entry">
+<h3 class="api-entry anchored" data-anchor-id="jaxcmr.helpers.load_data">load_data</h3>
+<div class="api-signature">
+<code>jaxcmr.helpers.load_data(data_path, max_subjects=0)</code>
+</div>
+<p>Read study lists and recall sequences from a MAT or HDF5 file.</p>
+<section id="parameters-3" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-3">Parameters</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 6%">
+<col style="width: 84%">
+<col style="width: 3%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>data_path</td>
+<td>str or pathlib.Path</td>
+<td>In a MATLAB <code>.mat</code> file, supply a scalar struct named <code>data</code> or separate numeric variables with one row per trial. For <code>.h5</code> and <code>.hdf5</code> files, use the transposed arrays under <code>/data</code>. Both formats require subject, listLength, pres_itemnos and recalls.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>max_subjects</td>
+<td>int</td>
+<td>Keep the lowest participant IDs in their original trial order. Zero keeps everyone.</td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="returns-3" class="level4 doc-section doc-section-returns">
+<h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-3">Returns</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 10%">
+<col style="width: 84%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td>RecallDataset</td>
+<td>JAX arrays with one row per trial, including any additional trial fields. A vocabulary similarity matrix is read separately.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="raises-1" class="level4 doc-section doc-section-raises">
+<h4 class="doc-section doc-section-raises anchored" data-anchor-id="raises-1">Raises</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 16%">
+<col style="width: 73%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td>KeyError</td>
+<td>A required recall field or HDF5 data group is absent.</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>TypeError</td>
+<td>The input contains unsupported data types.</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>ValueError</td>
+<td>The MATLAB trial rows or integer codes are invalid.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="examples" class="level4 doc-section doc-section-examples">
+<h4 class="doc-section doc-section-examples anchored" data-anchor-id="examples">Examples</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="op">&gt;&gt;&gt;</span> <span class="im">from</span> jaxcmr <span class="im">import</span> load_data</span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="op">&gt;&gt;&gt;</span> data <span class="op">=</span> load_data(<span class="st">"data/Dupertuys2026.mat"</span>, max_subjects<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="op">&gt;&gt;&gt;</span> data[<span class="st">"recalls"</span>].shape</span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>(<span class="dv">8</span>, <span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="jaxcmr.helpers.load_similarity" class="level3 api-entry">
+<h3 class="api-entry anchored" data-anchor-id="jaxcmr.helpers.load_similarity">load_similarity</h3>
+<div class="api-signature">
+<code>jaxcmr.helpers.load_similarity(data_path, similarity_path=None, *, field='semantic', required=False)</code>
+</div>
+<p>Select one vocabulary matrix by name, independently of the trial rows.</p>
+<section id="parameters-4" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-4">Parameters</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 10%">
+<col style="width: 75%">
+<col style="width: 6%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>data_path</td>
+<td>str or pathlib.Path</td>
+<td>The observations file passed to load_data.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>similarity_path</td>
+<td>str or pathlib.Path</td>
+<td>A separate <code>.npy</code> similarity matrix overrides the embedded field.</td>
+<td><code>None</code></td>
+</tr>
+<tr class="odd">
+<td>field</td>
+<td>str</td>
+<td>Name inside the MATLAB <code>similarity</code> struct or HDF5 <code>/similarity</code> group. The Dupertuys example contains semantic, emotional, visual and overall ratings.</td>
+<td><code>'semantic'</code></td>
+</tr>
+<tr class="even">
+<td>required</td>
+<td>bool</td>
+<td>Raise an error if the file has no similarity matrices. A misspelt field always raises an error when matrices are present.</td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="returns-4" class="level4 doc-section doc-section-returns">
+<h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-4">Returns</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 15%">
+<col style="width: 79%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td>numpy.ndarray or None</td>
+<td>Cue-by-target similarities in vocabulary order. Without a matrix, the default semantic field is optional for fitting.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="examples-1" class="level4 doc-section doc-section-examples">
+<h4 class="doc-section doc-section-examples anchored" data-anchor-id="examples-1">Examples</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="op">&gt;&gt;&gt;</span> visual <span class="op">=</span> load_similarity(<span class="st">"data/Dupertuys2026.mat"</span>, field<span class="op">=</span><span class="st">"visual"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="jaxcmr.helpers.save_data" class="level3 api-entry">
+<h3 class="api-entry anchored" data-anchor-id="jaxcmr.helpers.save_data">save_data</h3>
+<div class="api-signature">
+<code>jaxcmr.helpers.save_data(data, path, *, semantic_similarity=None, similarities=None)</code>
+</div>
+<p>Save the trial arrays in either format accepted by load_data.</p>
+<section id="parameters-5" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-5">Parameters</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 16%">
+<col style="width: 68%">
+<col style="width: 5%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>data</td>
+<td>mapping of str to NumPy or JAX arrays</td>
+<td>Named arrays with one row per trial. Use valid MATLAB field names when writing a MAT file.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>path</td>
+<td>str or pathlib.Path</td>
+<td>Write a MATLAB <code>data</code> struct for <code>.mat</code> or the JAXCMR <code>/data</code> group for <code>.h5</code> or <code>.hdf5</code>. An existing file is overwritten.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="odd">
+<td>semantic_similarity</td>
+<td>array</td>
+<td>Square vocabulary matrix with cues in rows and targets in columns. Stored separately as <code>similarity.semantic</code> in MATLAB or <code>/similarity/semantic</code> in HDF5.</td>
+<td><code>None</code></td>
+</tr>
+<tr class="even">
+<td>similarities</td>
+<td>mapping of str to NumPy arrays</td>
+<td>Name each matrix by the property rated, for example <code>{"semantic": meaning, "visual": appearance}</code>.</td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
 <section id="jaxcmr.helpers.load_hdf5_arrays" class="level3 api-entry">
 <h3 class="api-entry anchored" data-anchor-id="jaxcmr.helpers.load_hdf5_arrays">load_hdf5_arrays</h3>
 <div class="api-signature">
 <code>jaxcmr.helpers.load_hdf5_arrays(path)</code>
 </div>
 <p>Read named arrays from the transposed /data HDF5 layout.</p>
-<section id="parameters-3" class="level4 doc-section doc-section-parameters">
-<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-3">Parameters</h4>
+<section id="parameters-6" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-6">Parameters</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 8%">
@@ -1209,8 +1507,8 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
-<section id="returns-3" class="level4 doc-section doc-section-returns">
-<h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-3">Returns</h4>
+<section id="returns-5" class="level4 doc-section doc-section-returns">
+<h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-5">Returns</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 2%">
@@ -1233,8 +1531,8 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
-<section id="raises-1" class="level4 doc-section doc-section-raises">
-<h4 class="doc-section doc-section-raises anchored" data-anchor-id="raises-1">Raises</h4>
+<section id="raises-2" class="level4 doc-section doc-section-raises">
+<h4 class="doc-section doc-section-raises anchored" data-anchor-id="raises-2">Raises</h4>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1258,113 +1556,20 @@ ul.task-list li input[type="checkbox"] {
 </table>
 </section>
 </section>
-<section id="jaxcmr.helpers.load_data" class="level3 api-entry">
-<h3 class="api-entry anchored" data-anchor-id="jaxcmr.helpers.load_data">load_data</h3>
-<div class="api-signature">
-<code>jaxcmr.helpers.load_data(data_path, max_subjects=0)</code>
-</div>
-<p>Load a recall dataset, optionally keeping the lowest participant IDs.</p>
-<section id="parameters-4" class="level4 doc-section doc-section-parameters">
-<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-4">Parameters</h4>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 5%">
-<col style="width: 8%">
-<col style="width: 81%">
-<col style="width: 4%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Name</th>
-<th>Type</th>
-<th>Description</th>
-<th>Default</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>data_path</td>
-<td>str or pathlib.Path</td>
-<td>HDF5 file in the layout read by load_hdf5_arrays. It must supply subject, listLength, pres_itemnos and recalls with the shapes and dtypes described by RecallDataset. Additional array fields are retained.</td>
-<td><em>required</em></td>
-</tr>
-<tr class="even">
-<td>max_subjects</td>
-<td>int</td>
-<td>Nonnegative participant limit, ordered by ID. Zero keeps everyone.</td>
-<td><code>0</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="returns-4" class="level4 doc-section doc-section-returns">
-<h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-4">Returns</h4>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 5%">
-<col style="width: 9%">
-<col style="width: 85%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Name</th>
-<th>Type</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td></td>
-<td>RecallDataset</td>
-<td>Recall data with stored arrays transposed into trial rows and converted to JAX arrays. Participant selection applies to every field.</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="raises-2" class="level4 doc-section doc-section-raises">
-<h4 class="doc-section doc-section-raises anchored" data-anchor-id="raises-2">Raises</h4>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 10%">
-<col style="width: 14%">
-<col style="width: 74%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Name</th>
-<th>Type</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td></td>
-<td>KeyError</td>
-<td>The /data group or a required recall field is absent.</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>TypeError</td>
-<td>The /data object is not an HDF5 group.</td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
 <section id="jaxcmr.helpers.save_dict_to_hdf5" class="level3 api-entry">
 <h3 class="api-entry anchored" data-anchor-id="jaxcmr.helpers.save_dict_to_hdf5">save_dict_to_hdf5</h3>
 <div class="api-signature">
-<code>jaxcmr.helpers.save_dict_to_hdf5(data, path)</code>
+<code>jaxcmr.helpers.save_dict_to_hdf5(data, path, *, semantic_similarity=None, similarities=None)</code>
 </div>
 <p>Write named arrays in the transposed /data HDF5 layout.</p>
-<section id="parameters-5" class="level4 doc-section doc-section-parameters">
-<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-5">Parameters</h4>
+<section id="parameters-7" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-7">Parameters</h4>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 3%">
-<col style="width: 16%">
-<col style="width: 75%">
-<col style="width: 5%">
+<col style="width: 8%">
+<col style="width: 15%">
+<col style="width: 71%">
+<col style="width: 4%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1387,11 +1592,23 @@ ul.task-list li input[type="checkbox"] {
 <td>Destination file. An existing file is overwritten, including its other groups. The parent directory must already exist.</td>
 <td><em>required</em></td>
 </tr>
+<tr class="odd">
+<td>semantic_similarity</td>
+<td>array</td>
+<td>Square vocabulary matrix, rows as cues and columns as targets. Stored untransposed in /similarity/semantic, separately from the trial arrays.</td>
+<td><code>None</code></td>
+</tr>
+<tr class="even">
+<td>similarities</td>
+<td>mapping of str to NumPy arrays</td>
+<td>Additional named matrices stored under /similarity.</td>
+<td><code>None</code></td>
+</tr>
 </tbody>
 </table>
 </section>
-<section id="returns-5" class="level4 doc-section doc-section-returns">
-<h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-5">Returns</h4>
+<section id="returns-6" class="level4 doc-section doc-section-returns">
+<h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-6">Returns</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 10%">
@@ -1421,8 +1638,8 @@ ul.task-list li input[type="checkbox"] {
 <code>jaxcmr.helpers.import_from_string(import_string)</code>
 </div>
 <p>Import an attribute named by a dotted module path.</p>
-<section id="parameters-6" class="level4 doc-section doc-section-parameters">
-<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-6">Parameters</h4>
+<section id="parameters-8" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-8">Parameters</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 8%">
@@ -1448,8 +1665,8 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
-<section id="returns-6" class="level4 doc-section doc-section-returns">
-<h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-6">Returns</h4>
+<section id="returns-7" class="level4 doc-section doc-section-returns">
+<h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-7">Returns</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 4%">
@@ -1513,8 +1730,8 @@ ul.task-list li input[type="checkbox"] {
 <code>jaxcmr.helpers.format_floats(iterable, precision=2)</code>
 </div>
 <p>Format numeric values with a common number of decimal places.</p>
-<section id="parameters-7" class="level4 doc-section doc-section-parameters">
-<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-7">Parameters</h4>
+<section id="parameters-9" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-9">Parameters</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 10%">
@@ -1546,8 +1763,8 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
-<section id="returns-7" class="level4 doc-section doc-section-returns">
-<h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-7">Returns</h4>
+<section id="returns-8" class="level4 doc-section doc-section-returns">
+<h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-8">Returns</h4>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 8%">

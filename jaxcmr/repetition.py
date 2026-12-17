@@ -103,7 +103,7 @@ def equivalent_study_positions(
     item = lax.cond(
         study_position > 0,
         lambda: presentation[study_position - 1],
-        lambda: 0,
+        lambda: jnp.zeros((), dtype=presentation.dtype),
     )
     return item_to_study_positions(item, presentation, size)
 

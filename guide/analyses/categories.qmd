@@ -1,0 +1,37 @@
+---
+title: Recall by category
+---
+
+Suppose participants study emotional and neutral photographs. We can ask whether emotional photographs are remembered more often, whether the difference varies across study positions and whether one emotional recall tends to lead to another.
+
+## Recall probability by category {#rate}
+
+For each participant and condition, count eligible presentations of a category and divide the number recalled by that count. Suppose a participant recalled 1 of 2 emotional items presented first and 3 of 8 presented elsewhere. Their emotional recall rate is 4/10. Positions with more presentations contribute more to this rate.
+
+The [category recall notebook](../templates/cat_recall_rate.ipynb) uses `category_field = "valence"` and `category_values = [-1, 0]` for emotional and neutral pictures. Padding is excluded, even though it can have the same valence code as a neutral item. A `valid_field` can restrict the eligible observations to those with finite positive flags. A response credits every eligible presentation of that item once. Further recalls of the same item add no credit.
+
+If a category is absent, the rate is undefined. For example, a pure neutral list supplies no estimate of emotional recall. The [participant CSV](../templates/results/cat_recall_rate/participant_category_rates.csv) has a column for each category. The [tutorial](../tutorials/template-tour.ipynb#measure-the-difference-in-recall) compares them on mixed lists.
+
+[Category rate functions](../reference/analyses-cat_recall_rate.qmd) · [Group estimates](../templates/results/cat_recall_rate/summary_intervals.csv)
+
+## Recall probability within study position {#position}
+
+The [category SPC notebook](../templates/cat_spc.ipynb) calculates a separate proportion for each category at each study position. For the example above, the emotional curve starts at 1/2. Its next point uses only the lists on which an emotional picture appeared second.
+
+A participant may contribute to one category but have no observations of the other at that position. Check `n` before comparing the two means. The default figure uses mixed lists. The [participant CSV](../templates/results/cat_spc/participant_cat_spc.csv) includes the category code and study position.
+
+[Category SPC functions](../reference/analyses-cat_spc.qmd) · [Group estimates](../templates/results/cat_spc/summary_intervals.csv)
+
+## Transitions within and between categories {#transitions}
+
+After an emotional recall, suppose two emotional and one neutral photograph remain. The next recall offers one opportunity to stay within category and one to switch. If only emotional items remain, another recall offers one opportunity to stay and none to switch.
+
+The [category-CRP notebook](../templates/catcrp.ipynb) divides the number of observed transitions of each type by the opportunities for that type across a participant’s lists. The two probabilities can sum to more or less than one. On a pure list, the between-category probability is undefined. Even with both categories available, the chance of staying depends on how many remaining items belong to each category.
+
+The notebook uses the same [bin counting rule as distance-CRP](distance-crp.qmd#count-transitions-and-opportunities), grouping by same versus different category. Each vocabulary ID must have a consistent category across the selected lists. Use `category_features_path` to supply a separate lookup, and `feature_column` to select a column when the file has several.
+
+[Category transition function](../reference/analyses-distcrp.qmd#jaxcmr.analyses.distcrp.plot_cat_crp) · [Participant probabilities](../templates/results/catcrp/participant_catcrp.csv) · [Group estimates](../templates/results/catcrp/summary_intervals.csv)
+
+## Compare categories
+
+All three figures give [equal weight to participants](aggregation.qmd) with a defined score at each point. For a within-participant contrast, use the IDs in the participant table to match the observations. The [confidence interval example](intervals.qmd#contrasts) shows how to estimate uncertainty for the difference between the two category rates.

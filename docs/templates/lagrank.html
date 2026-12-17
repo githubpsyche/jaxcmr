@@ -64,7 +64,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -116,6 +116,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 </head>
@@ -319,11 +322,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Library Guide</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link active" href="../analyses/index.html" aria-current="page"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../models/index.html"> 
+<span class="menu-text">Models</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../reference/index.html"> 
 <span class="menu-text">API Reference</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="../templates.html" aria-current="page"> 
+    <a class="nav-link" href="../templates.html"> 
 <span class="menu-text">Templates</span></a>
   </li>  
 </ul>
@@ -494,6 +505,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../analyses/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How the scores are calculated</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analyses/intervals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Confidence intervals</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../template-data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">About the example data</span></a>
   </div>
@@ -513,10 +536,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="1">
     <h2 id="toc-title">On this page</h2>
     <ul>
-    <li><a href="#configure-this-run" id="toc-configure-this-run" class="nav-link active" data-scroll-target="#configure-this-run">Configure this run</a></li>
+    <li><a href="#parameters" id="toc-parameters" class="nav-link active" data-scroll-target="#parameters">Parameters</a></li>
+    <li><a href="#configure-this-run" id="toc-configure-this-run" class="nav-link" data-scroll-target="#configure-this-run">Configure this run</a></li>
     <li><a href="#load-data-and-select-trials" id="toc-load-data-and-select-trials" class="nav-link" data-scroll-target="#load-data-and-select-trials">Load data and select trials</a></li>
     <li><a href="#summarize-participant-ranks" id="toc-summarize-participant-ranks" class="nav-link" data-scroll-target="#summarize-participant-ranks">Summarize participant ranks</a></li>
     <li><a href="#plot-temporal-ranks" id="toc-plot-temporal-ranks" class="nav-link" data-scroll-target="#plot-temporal-ranks">Plot temporal ranks</a></li>
+    <li><a href="#use-the-numbers" id="toc-use-the-numbers" class="nav-link" data-scroll-target="#use-the-numbers">Use the numbers</a></li>
     </ul>
   <div class="quarto-code-links"><h2>Code Links</h2><ul><li><a href="../downloads/lagrank.ipynb"><i class="bi bi-download"></i>Download notebook</a></li><li><a href="https://colab.research.google.com/github/githubpsyche/jaxcmr/blob/main/templates/lagrank.ipynb" rel="noopener" target="_blank"><i class="bi bi-box-arrow-up-right"></i>Open in Colab</a></li></ul></div></nav>
     </div>
@@ -547,90 +572,122 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="TOC-body" role="doc-toc" aria-labelledby="toc-title-body">
     <h2 id="toc-title-body">On this page</h2>
     <ul>
+    <li><a href="#parameters" id="toc-parameters-body">Parameters</a></li>
     <li><a href="#configure-this-run" id="toc-configure-this-run-body">Configure this run</a></li>
     <li><a href="#load-data-and-select-trials" id="toc-load-data-and-select-trials-body">Load data and select trials</a></li>
     <li><a href="#summarize-participant-ranks" id="toc-summarize-participant-ranks-body">Summarize participant ranks</a></li>
     <li><a href="#plot-temporal-ranks" id="toc-plot-temporal-ranks-body">Plot temporal ranks</a></li>
+    <li><a href="#use-the-numbers" id="toc-use-the-numbers-body">Use the numbers</a></li>
     </ul>
   </nav>
 </details>
-<p>How close together were successive recalls in study position, relative to the available alternatives? Higher ranks indicate transitions between nearer study positions.</p>
-<div id="notebook-reference">
+<p>When people recall one item, do they tend to recall another item studied nearby? The temporal clustering score measures how close successive recalls were in study order relative to the other items still available for recall.</p>
+<p>Choose your data files and the conditions to compare in <em>Configure this run</em>. The figure shows the mean score and confidence interval for each condition. Two CSV files give the individual participants’ scores and the group summaries used in the figure.</p>
+<p>You can <a href="https://colab.research.google.com/github/githubpsyche/jaxcmr/blob/main/templates/lagrank.ipynb">open this notebook in Google Colab</a> to run it in your browser, as shown in the <a href="https://githubpsyche.github.io/jaxcmr/colab-setup.html">Colab setup guide</a>.</p>
+<section id="parameters" class="level2">
+<h2 class="anchored" data-anchor-id="parameters">Parameters</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 66%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Parameter</th>
-<th>Meaning</th>
+<th>What it controls</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>data_paths</code>, <code>data_labels</code></td>
-<td>HDF5 response files and their labels, in matching order. Each file can contain observations or simulations.</td>
+<td><code>data_paths</code></td>
+<td>One or more <a href="https://colab.research.google.com/github/githubpsyche/jaxcmr/blob/main/guide/tutorials/data-preparation.ipynb">JAXCMR data files</a> with observed or simulated recalls. You can combine <code>.mat</code> and <code>.h5</code> files.</td>
 </tr>
 <tr class="even">
-<td><code>trial_queries</code>, <code>labels</code></td>
-<td>Trial selections and condition names in matching order. The queries apply to every file. Use <code>[None]</code> and <code>["All lists"]</code> for one unfiltered condition.</td>
+<td><code>data_labels</code></td>
+<td>One name per file in the same order, for example <code>["Observed"]</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>trial_queries</code></td>
+<td>One rule per condition, applied to every file. Use <code>[None]</code> to include all list types.</td>
+</tr>
+<tr class="even">
+<td><code>labels</code></td>
+<td>One name per condition, in the order given in <code>trial_queries</code>. Use <code>["All lists"]</code> with <code>[None]</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>comparison</code></td>
-<td><code>"datasets"</code> compares files separately for each condition. <code>"conditions"</code> compares conditions from one file on the same axes.</td>
+<td>Use <code>"datasets"</code> to compare files within a condition or <code>"conditions"</code> to compare conditions within one file.</td>
 </tr>
 <tr class="even">
 <td><code>complete_lists_only</code></td>
-<td>Exclude lists with a padded study position before applying the analysis.</td>
+<td><code>True</code> excludes lists with unused study positions. Use <code>False</code> to keep shorter lists.</td>
 </tr>
 <tr class="odd">
 <td><code>max_subjects</code></td>
-<td>Maximum participants per file, starting with the lowest IDs. Zero includes everyone.</td>
+<td>Number of participants to include, starting with the lowest IDs. Use <code>0</code> for everyone.</td>
 </tr>
 <tr class="even">
 <td><code>rank_method</code></td>
-<td><code>"lag_bins"</code> ranks distinct absolute lags. <code>"item_midrank"</code> ranks individual available items with tied distances sharing a rank and requires unique study items.</td>
+<td><code>"lag_bins"</code> ranks the distinct distances in study position. <code>"item_midrank"</code> ranks items, averaging ranks for ties. The latter requires each item to appear only once per list.</td>
 </tr>
 <tr class="odd">
 <td><code>size</code></td>
-<td>Maximum number of study positions occupied by one item on a list.</td>
+<td>Maximum number of times a single item can appear on one study list.</td>
 </tr>
 <tr class="even">
-<td><code>confidence_level</code>, <code>bootstrap_method</code>, <code>n_resamples</code>, <code>bootstrap_seed</code></td>
-<td>Coverage, bootstrap method, number of resamples, and starting seed for participant-mean intervals.</td>
+<td><code>confidence_level</code></td>
+<td>Confidence level for the intervals around the means. Use <code>0.95</code> for 95%.</td>
 </tr>
 <tr class="odd">
-<td><code>project_root</code></td>
-<td>Base directory for relative input and output paths.</td>
+<td><code>bootstrap_method</code></td>
+<td>Method for calculating confidence intervals from resampled participants. <code>"BCa"</code> adjusts for bias and skew.</td>
 </tr>
 <tr class="even">
-<td><code>output_dir</code>, <code>figure_dir</code></td>
-<td>Output folder and optional separate folder for figures.</td>
+<td><code>n_resamples</code></td>
+<td>Number of samples of participants to draw when calculating intervals.</td>
+</tr>
+<tr class="odd">
+<td><code>bootstrap_seed</code></td>
+<td>Starting value for resampling participants. Keep it the same to reproduce the intervals.</td>
+</tr>
+<tr class="even">
+<td><code>project_root</code></td>
+<td>Folder for relative paths. With <code>None</code>, use the project folder or the current working folder in Colab.</td>
+</tr>
+<tr class="odd">
+<td><code>output_dir</code></td>
+<td>Folder for the results of this analysis.</td>
+</tr>
+<tr class="even">
+<td><code>figure_dir</code></td>
+<td>Folder for saved figures. With <code>None</code>, use <code>output_dir</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>figure_str</code></td>
-<td>Figure filename stem. Use an empty string to display figures without saving them.</td>
+<td>First part of each figure filename. Use <code>""</code> to display figures without saving them.</td>
 </tr>
 <tr class="even">
 <td><code>figure_formats</code></td>
-<td>File formats to save for each figure.</td>
+<td>File types to save, for example <code>["png", "pdf"]</code>.</td>
 </tr>
 <tr class="odd">
-<td><code>color_cycle</code>, <code>contrast_name</code></td>
-<td>Colors in display order and an optional legend title.</td>
+<td><code>color_cycle</code></td>
+<td>Colours for the curves, in plotting order. Use <code>None</code> for the usual colours.</td>
 </tr>
 <tr class="even">
-<td><code>ylim</code>, <code>yticks</code></td>
-<td>Optional vertical-axis limits and tick locations.</td>
+<td><code>contrast_name</code></td>
+<td>Heading for the figure legend.</td>
+</tr>
+<tr class="odd">
+<td><code>ylim</code></td>
+<td>Lower and upper limits of the vertical axis.</td>
+</tr>
+<tr class="even">
+<td><code>yticks</code></td>
+<td>Values to label on the vertical axis.</td>
 </tr>
 </tbody>
 </table>
-<p>Figures are saved under <code>results/lagrank/</code> by default. A single figure uses the supplied stem (<code>lagrank</code> by default). Multiple figures add a number and the comparison title to each filename. The output folder also receives <code>participant_ranks.csv</code> (one row per participant and selection) and <code>summary_intervals.csv</code> (the means and intervals shown in the figure).</p>
-</div>
-<p><a href="https://githubpsyche.github.io/jaxcmr/reference/analyses-lagrank.html">Analysis reference</a></p>
+</section>
 <section id="configure-this-run" class="level2">
 <h2 class="anchored" data-anchor-id="configure-this-run">Configure this run</h2>
+<p>Use <code>rank_method = "lag_bins"</code> to rank distinct absolute lags or <code>"item_midrank"</code> to rank the available items, averaging ranks tied at the same distance. Only the latter has a chance expectation of 0.5 under uniform item choice.</p>
 <div id="43b33a09" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T01:45:38.914666Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T01:45:38.914587Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T01:45:38.918237Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T01:45:38.917751Z&quot;}}" data-tags="[&quot;parameters&quot;]" data-execution_count="1">
 <details open="" class="code-fold">
 <summary>Input files, selections, and analysis settings</summary>
@@ -638,36 +695,46 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-2"><a href="#cb1-2" aria-label="2"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="bu">type</span> ComparisonMode <span class="op">=</span> Literal[<span class="st">"conditions"</span>, <span class="st">"datasets"</span>]</span>
 <span id="cb1-4"><a href="#cb1-4" aria-label="4"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>data_paths <span class="op">=</span> [<span class="st">"data/Dupertuys2026.h5"</span>]</span>
-<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>data_labels <span class="op">=</span> [<span class="st">"Observed"</span>]</span>
-<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>trial_queries <span class="op">=</span> [<span class="st">"data['list_type'] == 1"</span>, <span class="st">"data['list_type'] == 2"</span>, <span class="st">"data['list_type'] == 3"</span>]</span>
-<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>labels <span class="op">=</span> [<span class="st">"Mixed"</span>, <span class="st">"Pure emotional"</span>, <span class="st">"Pure neutral"</span>]</span>
-<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>comparison: ComparisonMode <span class="op">=</span> <span class="st">"conditions"</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>complete_lists_only <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a>max_subjects <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a>rank_method: Literal[<span class="st">"lag_bins"</span>, <span class="st">"item_midrank"</span>] <span class="op">=</span> <span class="st">"lag_bins"</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a>size <span class="op">=</span> <span class="dv">3</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a>confidence_level <span class="op">=</span> <span class="fl">0.95</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a>bootstrap_method <span class="op">=</span> <span class="st">"BCa"</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-label="17"></a>n_resamples <span class="op">=</span> <span class="dv">9999</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-label="18"></a>bootstrap_seed <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a><span class="co"># Choose the data files and their labels.</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>data_paths <span class="op">=</span> [<span class="st">"data/Dupertuys2026.mat"</span>]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>data_labels <span class="op">=</span> [<span class="st">"Observed"</span>]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a><span class="co"># Select the lists and participants to compare.</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>trial_queries <span class="op">=</span> [<span class="st">"data['list_type'] == 1"</span>, <span class="st">"data['list_type'] == 2"</span>, <span class="st">"data['list_type'] == 3"</span>]</span>
+<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a>labels <span class="op">=</span> [<span class="st">"Mixed"</span>, <span class="st">"Pure emotional"</span>, <span class="st">"Pure neutral"</span>]</span>
+<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a>comparison: ComparisonMode <span class="op">=</span> <span class="st">"conditions"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a>complete_lists_only <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a>max_subjects <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a><span class="co"># Choose how to rank transitions.</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-label="17"></a>rank_method: Literal[<span class="st">"lag_bins"</span>, <span class="st">"item_midrank"</span>] <span class="op">=</span> <span class="st">"lag_bins"</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-label="18"></a>size <span class="op">=</span> <span class="dv">3</span></span>
 <span id="cb1-19"><a href="#cb1-19" aria-label="19"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-label="20"></a>project_root <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-label="21"></a>output_dir <span class="op">=</span> <span class="st">"results/lagrank"</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-label="22"></a>figure_dir <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-label="23"></a>figure_str <span class="op">=</span> <span class="st">"lagrank"</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-label="24"></a>figure_formats <span class="op">=</span> [<span class="st">"png"</span>]</span>
-<span id="cb1-25"><a href="#cb1-25" aria-label="25"></a>color_cycle <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-label="26"></a>contrast_name <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-label="27"></a>ylim <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-label="28"></a>yticks <span class="op">=</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-20"><a href="#cb1-20" aria-label="20"></a><span class="co"># Confidence intervals</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-label="21"></a>confidence_level <span class="op">=</span> <span class="fl">0.95</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-label="22"></a>bootstrap_method <span class="op">=</span> <span class="st">"BCa"</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-label="23"></a>n_resamples <span class="op">=</span> <span class="dv">9999</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-label="24"></a>bootstrap_seed <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-label="25"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-label="26"></a><span class="co"># Where to save the results</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-label="27"></a>project_root <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-label="28"></a>output_dir <span class="op">=</span> <span class="st">"results/lagrank"</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-label="29"></a>figure_dir <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-label="30"></a>figure_str <span class="op">=</span> <span class="st">"lagrank"</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-label="31"></a>figure_formats <span class="op">=</span> [<span class="st">"png"</span>]</span>
+<span id="cb1-32"><a href="#cb1-32" aria-label="32"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-label="33"></a><span class="co"># Optional figure settings</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-label="34"></a>color_cycle <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-label="35"></a>contrast_name <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-label="36"></a>ylim <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-label="37"></a>yticks <span class="op">=</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 <section id="load-data-and-select-trials" class="level2">
 <h2 class="anchored" data-anchor-id="load-data-and-select-trials">Load data and select trials</h2>
-<p>Relative paths use the project directory. The <a href="https://githubpsyche.github.io/jaxcmr/overview/data.html">data guide</a> describes the expected file format.</p>
+<p>Each row of a <a href="https://githubpsyche.github.io/jaxcmr/overview/data.html">JAXCMR data file</a> describes one study list. The fields <code>subject</code> and <code>listLength</code> identify the participant and list length. The field <code>pres_itemnos</code> gives the items in study order and <code>recalls</code> gives their study positions in recall order. For example, <code>[3, 1, 0]</code> means the third item was recalled first, then the first item. The zero fills an unused space.</p>
+<p>The example selects lists by <code>list_type</code>. If your data lack this field, use your own selection rule or set <code>trial_queries = [None]</code> and <code>labels = ["All lists"]</code>.</p>
 <div id="dda0fee4" class="cell" data-execution_count="2">
 <details open="" class="code-fold">
 <summary>Install JAXCMR in Colab</summary>
@@ -706,7 +773,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-6"><a href="#cb4-6" aria-label="6"></a>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>Reusing matching input: data/Dupertuys2026.h5</code></pre>
+<pre><code>Prepared bundled input: data/Dupertuys2026.mat</code></pre>
 </div>
 </div>
 <div id="4bf93e12" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-10T01:45:40.109229Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-10T01:45:40.109120Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-10T01:45:40.301557Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-10T01:45:40.301133Z&quot;}}" data-execution_count="5">
@@ -838,6 +905,91 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><a href="lagrank_files/figure-html/cell-9-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="lagrank_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></a></p>
 </figure>
 </div>
+</div>
+</div>
+</section>
+<section id="use-the-numbers" class="level2">
+<h2 class="anchored" data-anchor-id="use-the-numbers">Use the numbers</h2>
+<p><code>participant_ranks.csv</code> gives individual scores for your own analyses. <code>summary_intervals.csv</code> gives each plotted mean, its confidence limits (<code>low</code> and <code>high</code>) and the number of participants with a defined score (<code>n</code>). Missing scores stay missing. Both files are saved under <code>output_dir</code>.</p>
+<p>The figure filename starts with <code>figure_str</code>. When there are several figures, each filename also includes a number and the comparison title.</p>
+<p><a href="https://githubpsyche.github.io/jaxcmr/reference/analyses-lagrank.html">Analysis reference</a></p>
+<div id="export-scores" class="cell" data-execution_count="9">
+<details open="" class="code-fold">
+<summary>Show and download the participant and interval tables</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="im">from</span> jaxcmr.reporting <span class="im">import</span> display_results</span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>display_results(summary_rows, [destination <span class="op">/</span> <span class="st">"participant_ranks.csv"</span>, destination <span class="op">/</span> <span class="st">"summary_intervals.csv"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Dataset</th>
+<th data-quarto-table-cell-role="th">Condition</th>
+<th data-quarto-table-cell-role="th">mean</th>
+<th data-quarto-table-cell-role="th">low</th>
+<th data-quarto-table-cell-role="th">high</th>
+<th data-quarto-table-cell-role="th">n</th>
+<th data-quarto-table-cell-role="th">confidence_level</th>
+<th data-quarto-table-cell-role="th">method</th>
+<th data-quarto-table-cell-role="th">n_resamples</th>
+<th data-quarto-table-cell-role="th">seed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Observed</td>
+<td>Mixed</td>
+<td>0.6323</td>
+<td>0.6077</td>
+<td>0.6565</td>
+<td>122</td>
+<td>0.95</td>
+<td>BCa</td>
+<td>9999</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Observed</td>
+<td>Pure emotional</td>
+<td>0.6348</td>
+<td>0.6034</td>
+<td>0.6642</td>
+<td>121</td>
+<td>0.95</td>
+<td>BCa</td>
+<td>9999</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Observed</td>
+<td>Pure neutral</td>
+<td>0.6356</td>
+<td>0.6017</td>
+<td>0.6668</td>
+<td>122</td>
+<td>0.95</td>
+<td>BCa</td>
+<td>9999</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<a href="results/lagrank/participant_ranks.csv" target="_blank">results/lagrank/participant_ranks.csv</a><br>
+</div>
+<div class="cell-output cell-output-display">
+<a href="results/lagrank/summary_intervals.csv" target="_blank">results/lagrank/summary_intervals.csv</a><br>
 </div>
 </div>
 

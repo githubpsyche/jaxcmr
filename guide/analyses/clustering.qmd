@@ -1,0 +1,39 @@
+---
+title: Temporal and distance clustering
+---
+
+Suppose someone recalls two words studied three positions apart. That move may be the shortest one available late in recall. A clustering score asks how close the chosen item was compared with the alternatives at that moment. A score near one indicates a tendency to choose near neighbours.
+
+## Temporal clustering {#temporal}
+
+Suppose a participant studies A, B, C, D and recalls B first. The remaining words are A, C and D. A and C are one position away, and D is two positions away. The [temporal clustering notebook](../templates/lagrank.ipynb) offers two ways to rank the next response.
+
+| Next response | Absolute lag | Rank distinct lags | Rank individual items |
+|---|---:|---:|---:|
+| A | 1 | 1 | 0.75 |
+| C | 1 | 1 | 0.75 |
+| D | 2 | 0 | 0 |
+
+With `rank_method = "lag_bins"`, the default, each distinct absolute lag receives a rank. The nearest scores 1, the farthest 0 and intermediate lags are spaced evenly between them. In this example, choosing uniformly among the three items gives an expected score of **2/3**. More items are near than far.
+
+This method needs at least two distinct lags. It accommodates repeated presentations by finding all possible absolute lags between the previous item and each remaining item. If the chosen pair implies several distinct lags, it averages their ranks. Set `size` to cover the largest number of presentations of an item on one list.
+
+With `rank_method = "item_midrank"`, each available item gets a place in the ranking. A and C tie for the first two places, so each receives the average of 1 and 0.5. Uniform choice among available items now has an expected score of **0.5**. This method needs at least two alternatives and distinct items on the study list. A list with repeated study identities has no score under this method.
+
+The default [mixed-list mean](../templates/results/lagrank/summary_intervals.csv) of 0.632 uses distinct lags. Its distance above 0.5 alone cannot establish the extent of temporal clustering relative to uniform item choice. Use the [lag-CRP](lag-crp.qmd) to examine forward and backward moves separately.
+
+[Participant scores](../templates/results/lagrank/participant_ranks.csv) · [Temporal rank functions](../reference/analyses-lagrank.qmd)
+
+## Distance clustering {#distance}
+
+The [distance clustering notebook](../templates/distrank.ipynb) ranks the available study items by their distance from the previous recall. It uses one minus the [selected similarities](../template-data.qmd#choosing-a-similarity-matrix) from the first data file or a separate matrix of distances. Item IDs must correspond across files. Distances between distinct study positions must be finite, including the diagonal if two positions contain the same item.
+
+For remaining distances 0.1, 0.4 and 0.9, the three choices score 1, 0.5 and 0. Ties share the mean of their ranks. Uniform choice among available items has an expected score of 0.5. The calculation omits transitions with fewer than two alternatives. The chosen ratings determine what proximity means, for example similar meaning or similar appearance.
+
+[Participant scores](../templates/results/distrank/participant_ranks.csv) · [Group estimates](../templates/results/distrank/summary_intervals.csv) · [Distance rank functions](../reference/analyses-distrank.qmd)
+
+## From a transition to a group mean
+
+Both notebooks average eligible transitions within each list, then average the defined list scores within each participant and condition. A list with one scored transition and a list with five receive the same weight. A list with none has no score. A participant with no defined list score is omitted from that condition’s [mean and confidence interval](intervals.qmd).
+
+The participant CSV contains `Subject` and `Rank`. Record the temporal ranking method or the chosen distance matrix alongside the interval settings in the summary CSV.

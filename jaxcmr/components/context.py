@@ -74,7 +74,12 @@ def integrate_normalized(
         A zero input scales the state by `sqrt(1 - drift_rate**2)`.
     """
     overlap = jnp.dot(state, context_input)
-    rho = jnp.sqrt(1 + drift_rate**2 * (overlap**2 - 1)) - drift_rate * overlap
+    # With full drift and orthogonal cues, the old context has zero weight.
+    # Avoid differentiating sqrt(0) through a fixed source drift of one.
+    replace = (drift_rate == 1) & (overlap == 0)
+    radicand = 1 + drift_rate**2 * (overlap**2 - 1)
+    root = jnp.sqrt(jnp.where(replace, 1.0, radicand))
+    rho = jnp.where(replace, 0.0, root - drift_rate * overlap)
     return rho * state + drift_rate * context_input
 
 

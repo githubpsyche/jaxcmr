@@ -1,0 +1,37 @@
+---
+title: Combining observations
+---
+
+A participant who recalls ten items makes nine transitions. A participant who recalls two items makes one. Should the first person contribute nine times as much to the group result?
+
+The behavioural notebooks give each participant with a defined score the same weight at a given point. The calculation **within** a participant depends on the measure.
+
+## Combine lists within a participant
+
+| Measure | What is combined within each condition? |
+|---|---|
+| [Serial position and category recall](categories.qmd) | Count recalled presentations and eligible presentations separately, then divide. |
+| [Probability of nth recall](recall.qmd#nth) | For each study position, count responses at the chosen output and lists where that item was still available. |
+| [Conditional stopping](recall.qmd#stopping) | Count stops and lists reaching that output position. |
+| [Lag](lag-crp.qmd), [distance](distance-crp.qmd) and [category](categories.qmd#transitions) CRPs | Sum the number of transitions and the number of opportunities for each lag or bin, then divide. |
+| [Temporal and distance clustering](clustering.qmd) | Average the eligible transition ranks on each list. Then average the defined list scores. |
+
+For example, suppose a participant moves forward one position on 1 of 1 opportunities on the first list and 1 of 4 on the second. Their lag +1 probability is 2/5, or 40%. Averaging the two list probabilities would give 62.5%. The notebook uses 40% because it combines the counts first.
+
+## Combine participant scores
+
+A second participant moves forward on 1 of 1 opportunities. The group mean is now (40% + 100%)/2 = 70%. Pooling both people’s transitions would give 3/6 = 50%. The [photograph example](lag-crp.qmd#average-across-participants) shows the size of this effect in real data.
+
+If someone has no opportunity at a particular lag, their score is missing there. They can still contribute at other lags. The `n` column of `summary_intervals.csv` gives the number of contributing participants at each point. A defined score of zero always counts.
+
+## Compare two conditions
+
+Use the participant CSV. Match the scores by participant ID and, where relevant, by study position, lag or category. Keep people with both scores and calculate each person’s difference. When different people contribute to the two condition means, subtracting the plotted means can give a different answer.
+
+For example, the [category table](../templates/results/cat_recall_rate/participant_category_rates.csv) has one row per participant and condition. Subtract Neutral from Emotional within each Mixed row to reproduce the [worked comparison](../tutorials/template-tour.ipynb#measure-the-difference-in-recall). To estimate uncertainty in a mean difference, [resample the differences](intervals.qmd#contrasts).
+
+## Compare observations with simulations
+
+Each simulated list retains its participant ID. Ten repetitions per list give more observations for estimating that participant’s predicted behaviour. They leave the number of participants unchanged. A participant interval for a simulated curve describes variation across participant summaries for those predictions. It does not quantify the uncertainty in the fitted parameters.
+
+Use the same selection rules, scoring method and bin boundaries for observations and predictions. The [Library Guide](../overview/analyses.ipynb#selecting-and-summarizing-trials) illustrates how the underlying Python functions group trials.

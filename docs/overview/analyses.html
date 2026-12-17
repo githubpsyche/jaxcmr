@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -319,6 +319,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Library Guide</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../analyses/index.html"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../models/index.html"> 
+<span class="menu-text">Models</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../reference/index.html"> 
 <span class="menu-text">API Reference</span></a>
   </li>  
@@ -471,9 +479,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </nav>
 </details>
 <p>Recall analyses connect response data to numerical summaries and figures. JAXCMR exposes several interfaces for this work. The appropriate entry point depends on whether a function receives recall arrays, a dataset, or model simulations to compare with observations.</p>
+<p>For the calculation behind a figure, see <a href="../analyses/index.html">Behavioural analyses</a>. <a href="../analyses/aggregation.html">Combining observations</a> explains whose scores contribute to each point. <a href="../analyses/intervals.html">Confidence intervals</a> explains the error bars and the exported limits.</p>
 <p>The <a href="../reference/analyses.html">analysis API reference</a> groups the operations by measure. <a href="../reference/analyses-statistics.html">Statistical summaries</a> report finite participant means and paired comparisons; they do not calculate the underlying recall scores.</p>
-<p>Item recall probabilities credit all presentations of a recalled item, once per trial. For presentations <code>[7, 2, 7]</code>, response code <code>1</code> or <code>3</code> recalls item <code>7</code>; its presentation-based recall rate is <code>2/3</code>. Duplicate responses do not add hits. Padding and positions beyond <code>listLength</code> are excluded. This rule applies to SPC, category recall, factor analyses and co-recall, where pairs of occurrences of the same item are excluded. Serial-accuracy and transition procedures retain their own ordering and eligibility rules.</p>
-<p>Paired comparisons use the same finite participant pairs for their means and tests. Their DataFrames contain unrounded, two-sided t and Wilcoxon results, without a multiple-comparison correction. Arrange participant rows in the same order before comparing them. Plot intervals use finite participant scores and BCa resampling; <code>n_resamples</code> and <code>bootstrap_seed</code> control repeatability.</p>
+<p>Item recall probabilities credit all presentations of a recalled item, once per trial. For presentations <code>[7, 2, 7]</code>, response code <code>1</code> or <code>3</code> recalls item <code>7</code>; its presentation-based recall rate is <code>2/3</code>. Duplicate responses do not add hits. Padding and positions beyond <code>listLength</code> are excluded. SPC, category recall and factor analyses use this rule. Co-recall also excludes pairs of occurrences of the same item. Serial-accuracy and transition procedures retain their own ordering and eligibility rules.</p>
+<p>Paired comparisons use the same finite participant pairs for their means and tests. Their DataFrames contain unrounded, two-sided t and Wilcoxon results, without a multiple-comparison correction. Arrange participant rows in the same order before comparing them. The default plots show pointwise BCa bootstrap intervals for participant means. In the eight curve and category notebooks, <code>plot_seed</code> sets the random seed. The two clustering notebooks expose <code>bootstrap_seed</code>, <code>n_resamples</code> and <code>bootstrap_method</code>.</p>
 <p>RPL spacing bins are explicit inclusive ranges in intervening-item units. Counts are pooled within each participant before calculating a bin probability; the once-presented-item column stays separate. Slope coordinates must be supplied explicitly and exclude that column.</p>
 <section id="the-analysis-interfaces" class="level2">
 <h2 class="anchored" data-anchor-id="the-analysis-interfaces">The analysis interfaces</h2>
@@ -552,7 +561,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-3"><a href="#cb3-3" aria-label="3"></a><span class="im">from</span> jaxcmr.dataset <span class="im">import</span> generate_trial_mask, apply_by_subject</span>
 <span id="cb3-4"><a href="#cb3-4" aria-label="4"></a><span class="im">from</span> jaxcmr.analyses.spc <span class="im">import</span> spc, plot_spc</span>
 <span id="cb3-5"><a href="#cb3-5" aria-label="5"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>data <span class="op">=</span> load_data(resolve_project_path(<span class="st">"data/Dupertuys2026.h5"</span>, root_path))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>data <span class="op">=</span> load_data(resolve_project_path(<span class="st">"data/Dupertuys2026.mat"</span>, root_path))</span>
 <span id="cb3-7"><a href="#cb3-7" aria-label="7"></a>mixed <span class="op">=</span> generate_trial_mask(data, <span class="st">"data['list_type'] == 1"</span>)</span>
 <span id="cb3-8"><a href="#cb3-8" aria-label="8"></a>selected <span class="op">=</span> {name: values[mixed] <span class="cf">for</span> name, values <span class="kw">in</span> data.items()}</span>
 <span id="cb3-9"><a href="#cb3-9" aria-label="9"></a>pooled <span class="op">=</span> spc(selected)</span>
@@ -614,7 +623,7 @@ Participant summary shape: (123, 12)</code></pre>
 <span id="cb8-7"><a href="#cb8-7" aria-label="7"></a><span class="im">from</span> jaxcmr.components.response <span class="im">import</span> RecallUntilExhausted</span>
 <span id="cb8-8"><a href="#cb8-8" aria-label="8"></a><span class="im">from</span> jaxcmr.models.cmr <span class="im">import</span> make_factory</span>
 <span id="cb8-9"><a href="#cb8-9" aria-label="9"></a></span>
-<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a>data <span class="op">=</span> load_data(resolve_project_path(<span class="st">"data/Dupertuys2026.h5"</span>, root_path))</span>
+<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a>data <span class="op">=</span> load_data(resolve_project_path(<span class="st">"data/Dupertuys2026.mat"</span>, root_path))</span>
 <span id="cb8-11"><a href="#cb8-11" aria-label="11"></a>record <span class="op">=</span> json.loads(Path(resolve_project_path(<span class="st">"data/fits/Dupertuys2026_CMR_demo.json"</span>, root_path)).read_text())</span>
 <span id="cb8-12"><a href="#cb8-12" aria-label="12"></a>parameters <span class="op">=</span> {name: values[<span class="dv">0</span>] <span class="cf">for</span> name, values <span class="kw">in</span> record[<span class="st">"fits"</span>].items()</span>
 <span id="cb8-13"><a href="#cb8-13" aria-label="13"></a>              <span class="cf">if</span> name <span class="op">!=</span> <span class="st">"subject"</span>}</span>
@@ -673,43 +682,50 @@ Participant summary shape: (123, 12)</code></pre>
 </tbody>
 </table>
 <p>These functions pool eligible observations. Their <code>subject_...</code> counterparts return a leading participant axis; averaging available participant results weights participants equally. The plotting wrappers use that equal weighting. Padding, positions beyond <code>listLength</code>, nonfinite measurements and failed quality flags are excluded from averages or bin counts. Empty groups are NaN. When supplied, <code>valid_field</code> names finite, positive flags for included observations.</p>
-<p>For repeated items, <strong>position-based and item-based recall classification differ</strong>:</p>
+<p>Suppose the study list is A, B, A and the participant recalls A. Both presentations of A count as recalled in <code>cat_factor_by_recall</code> and <code>cat_recall_by_factor</code>. We cannot tell which presentation helped the participant remember A. A second response of A adds no credit.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>For presentations <code>[7, 2, 7, 0]</code>, length 3, recalls <code>[1, 1, 0]</code></th>
-<th>Position 1</th>
-<th>Position 2</th>
-<th>Position 3</th>
-<th>Padding</th>
+<th>Study position</th>
+<th>Item</th>
+<th>Recall status</th>
+<th>Measurement included in the example</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Default position-based classification</td>
+<td>1</td>
+<td>A</td>
 <td>Recalled</td>
-<td>Not recalled</td>
-<td>Not recalled</td>
-<td>Excluded</td>
+<td>Missing, so excluded</td>
 </tr>
 <tr class="even">
-<td><code>expand_repetitions=True</code></td>
+<td>2</td>
+<td>B</td>
+<td>Unrecalled</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>A</td>
 <td>Recalled</td>
-<td>Not recalled</td>
-<td>Recalled</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Padding</td>
 <td>Excluded</td>
+<td>None</td>
 </tr>
 </tbody>
 </table>
-<p><code>cat_factor_by_recall</code> and the LPP recall-status plot default to position-based classification. Simulation reports first-occurrence positions, so a later presentation can be labelled “Not recalled” even though its item was recalled. Expansion applies the item’s status to every valid occurrence; it does not identify which presentation caused remembering. The plot labels stay “Recalled” and “Not recalled” in both modes. <code>cat_recall_by_factor</code> uses direct positions and has no expansion option. Duplicate responses count once in these analyses.</p>
-<p>Measurement availability stays separate from recall classification. Here the first occurrence’s measurement is missing and fails quality screening, but the item was recalled. Expansion still puts its third-position measurement in the recalled group:</p>
+<p>A quality check can exclude a measurement without changing the item’s recall status. Here the measurement at position 3 still contributes to the recalled group even though the first presentation failed the check.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
 <span id="cb10-2"><a href="#cb10-2" aria-label="2"></a><span class="im">from</span> jaxcmr.analyses.factors <span class="im">import</span> cat_factor_by_recall</span>
 <span id="cb10-3"><a href="#cb10-3" aria-label="3"></a></span>
@@ -724,7 +740,7 @@ Participant summary shape: (123, 12)</code></pre>
 <span id="cb10-12"><a href="#cb10-12" aria-label="12"></a>}</span>
 <span id="cb10-13"><a href="#cb10-13" aria-label="13"></a>means <span class="op">=</span> cat_factor_by_recall(</span>
 <span id="cb10-14"><a href="#cb10-14" aria-label="14"></a>    example, <span class="st">"category"</span>, <span class="dv">1</span>, <span class="st">"LateLPP"</span>,</span>
-<span id="cb10-15"><a href="#cb10-15" aria-label="15"></a>    valid_field<span class="op">=</span><span class="st">"quality"</span>, expand_repetitions<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb10-15"><a href="#cb10-15" aria-label="15"></a>    valid_field<span class="op">=</span><span class="st">"quality"</span>,</span>
 <span id="cb10-16"><a href="#cb10-16" aria-label="16"></a>)</span>
 <span id="cb10-17"><a href="#cb10-17" aria-label="17"></a><span class="co"># Rows: recalled, not recalled; columns: the four stored study positions.</span></span>
 <span id="cb10-18"><a href="#cb10-18" aria-label="18"></a><span class="co"># [[nan, nan, 6., nan],</span></span>
@@ -744,6 +760,14 @@ Participant summary shape: (123, 12)</code></pre>
 </tr>
 </thead>
 <tbody>
+<tr class="odd">
+<td><code>similarity_field</code></td>
+<td>Fitting uses the selected ratings. Both distance analyses take one minus the ratings in the first response file and apply those distances to every file.</td>
+</tr>
+<tr class="even">
+<td><code>distance_matrix_path</code></td>
+<td>Supply a separate distance matrix to override embedded ratings.</td>
+</tr>
 <tr class="odd">
 <td>Distance matrix</td>
 <td>Square array indexed by global item identifier minus one; use the same matrix and bins for comparisons.</td>
@@ -766,7 +790,7 @@ Participant summary shape: (123, 12)</code></pre>
 </tr>
 </tbody>
 </table>
-<p>Category contrasts pair the participant IDs with defined values in every required cell. Missing cells remain unavailable, not zero. Category denominators exclude padded study slots. PNR divides by selected trials, including trials that end before the queried response. Conditional stopping uses the sequences still at risk; the terminal recording bin need not be an observed stop. The supplied simulations impose recorded recall counts, so matching lengths and pure-list category totals are not predictions.</p>
+<p>Category contrasts pair the participant IDs with defined values in every required cell. Missing cells remain unavailable, not zero. Category denominators exclude padded study slots. The PNR plot uses the lists on which the item was still available before the queried response, including lists that ended earlier. The lower-level <code>pnr</code> function divides by all selected lists. See <a href="../analyses/recall.html#nth">Recall by output position</a>. Conditional stopping uses the sequences still at risk; the terminal recording bin need not be an observed stop. The <a href="../template-data.html#historical-demonstration-files">archived simulations</a> impose recorded recall counts. <a href="../models/index.html">Current named specifications</a> generate the number of recalls, so the stopping curve can be compared with observed behaviour.</p>
 <p>Temporal and semantic transition measures compare actual transitions with eligible unrecalled alternatives. Their undefined bins remain undefined. Rank summaries and their statistical output use the configured participant-level scores; simulation repetitions retain their participant identifiers. The template’s rank method and uncertainty settings determine the reference and interval calculation.</p>
 <p>Numerical analyses assume aligned trial and study-position arrays. Field names, array shapes and item-code conventions are input requirements, not exhaustive runtime checks. Category and factor fields must match <code>pres_itemnos</code>; recalls and list lengths must share its trial rows. These contracts apply in ordinary calls as well as JAX transformations.</p>
 </section>

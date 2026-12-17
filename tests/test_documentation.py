@@ -23,7 +23,10 @@ def staging(tmp_path, monkeypatch):
     (tmp_path / "data/fits").mkdir(parents=True)
     (guide / "examples").mkdir()
     raw = json.dumps({"cells": [
-        {"cell_type": "raw", "source": ["---\n", "title: Example\n", "format:\n", "  html:\n", "    code-links:\n", "---\n"]},
+        {"cell_type": "raw", "source": ["---\n", "title: Example\n", "format:\n", "  html:\n", "    code-links:\n",
+                                        "      - text: Open in Colab\n",
+                                        "        href: https://colab.research.google.com/github/githubpsyche/jaxcmr/blob/main/templates/example.ipynb\n",
+                                        "---\n"]},
         {"cell_type": "code", "id": "parameters", "metadata": {"tags": ["parameters"]}, "source": ["x = 3"], "outputs": []},
     ]}).encode()
     (tmp_path / "templates/example.ipynb").write_bytes(raw)
@@ -43,7 +46,7 @@ def test_staging_preserves_download_and_executable_content(staging):
     prepare.stage()
     assert (guide / "downloads/example.ipynb").read_bytes() == raw
     staged = json.loads((guide / "templates/example.ipynb").read_bytes())
-    assert staged["cells"][1:] == json.loads(raw)["cells"][1:]
+    assert (guide / "templates/example.ipynb").read_bytes() == raw
     assert "blob/main/templates/example.ipynb" in ''.join(staged["cells"][0]["source"])
     assert (root / "templates/example.ipynb").read_bytes() == raw
     assert (guide / "templates/data/example.txt").read_bytes() == (root / "data/example.txt").read_bytes()

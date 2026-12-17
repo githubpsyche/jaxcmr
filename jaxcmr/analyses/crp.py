@@ -298,6 +298,7 @@ def plot_crp(
     *,
     n_resamples: int = 9999,
     bootstrap_seed: int | None = None,
+    curve_results: list[dict] | None = None,
 ) -> Axes:
     """Plot subject-wise Lag-CRP with confidence intervals.
 
@@ -327,6 +328,10 @@ def plot_crp(
     bootstrap_seed : int, optional
         Seed for reproducible intervals. Fewer than two finite participant scores
         gives no interval; a constant sample gives a point interval.
+
+    curve_results : list, optional
+        Append participant values, plotted means and interval endpoints for
+        each curve in drawing order. Omit to return only the usual axes.
 
     Returns
     -------
@@ -363,6 +368,7 @@ def plot_crp(
             confidence_level=confidence_level,
             n_resamples=n_resamples,
             bootstrap_seed=bootstrap_seed,
+            curve_results=curve_results,
         )
 
     format_analysis_axes(axis, "Lag", "Conditional Resp. Prob.", contrast_name)

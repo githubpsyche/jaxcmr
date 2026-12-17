@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -316,6 +316,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Library Guide</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../analyses/index.html"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../models/index.html"> 
+<span class="menu-text">Models</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../reference/index.html"> 
 <span class="menu-text">API Reference</span></a>
   </li>  
@@ -464,6 +472,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </nav>
 </details>
 <p>A memory-search model exposes study and retrieval operations that losses and simulators can use. The model determines how its internal state changes and how that state supports possible responses. <code>MemorySearch</code> describes the shared interface, while a <strong>model factory</strong> connects an experiment and its parameters to fresh model instances.</p>
+<p>To choose a model for a fit, start with <a href="../models/index.html">Choosing a model</a>. The <a href="../reference/specifications.html">specification functions</a> select the components described here and resolve their parameter settings.</p>
 <section id="the-model-interface" class="level2">
 <h2 class="anchored" data-anchor-id="the-model-interface">The model interface</h2>
 <p>A compatible model supplies the attributes and methods in <code>MemorySearch</code>. The declaration below shows the event lifecycle and probabilities. Internal state such as item eligibility and retrieval support belongs to the concrete model; specialized consumers state any additional requirements separately.</p>
@@ -540,6 +549,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="im">from</span> jaxcmr.experimental.optimized_cmr_fitting <span class="im">import</span> ScipyLBFGSB</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The experimental fitters take <code>(dataset, base_params, hyperparams=None)</code>; they fix the model to OptimizedCMR and accept the corresponding ordinary optimizer settings. <code>ScipyTrustConstr</code>, <code>EvosaxDE</code>, and <code>ScipyDE</code> are also available there. Their optional <code>prepare_selections(masks)</code> method prepares compatible participant selections together for compilation reuse. It is not needed for ordinary fitting. By default, experimental fitting excludes STOP events from the likelihood; the keyword <code>mask_likelihoods</code> selects another scoring mask without removing observed events from the conditioning history.</p>
 <p>The experimental import paths and preparation interfaces may change as the model is evaluated. They are not re-exported by <code>jaxcmr.models</code> or <code>jaxcmr.fitting</code>.</p>
+<p>The next example uses the <a href="../template-data.html#historical-demonstration-files">historical CMR fit</a> to show how a single response changes the model. That fit only describes recall order.</p>
 <div id="locate-project-inputs" class="cell">
 <details open="" class="code-fold">
 <summary>0 — Locate the project inputs</summary>
@@ -567,7 +577,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-9"><a href="#cb5-9" aria-label="9"></a><span class="im">from</span> jaxcmr.models.cmr <span class="im">import</span> make_factory</span>
 <span id="cb5-10"><a href="#cb5-10" aria-label="10"></a></span>
 <span id="cb5-11"><a href="#cb5-11" aria-label="11"></a>jax.config.update(<span class="st">"jax_enable_x64"</span>, <span class="va">True</span>)</span>
-<span id="cb5-12"><a href="#cb5-12" aria-label="12"></a>data <span class="op">=</span> load_data(resolve_project_path(<span class="st">"data/Dupertuys2026.h5"</span>, root_path))</span>
+<span id="cb5-12"><a href="#cb5-12" aria-label="12"></a>data <span class="op">=</span> load_data(resolve_project_path(<span class="st">"data/Dupertuys2026.mat"</span>, root_path))</span>
 <span id="cb5-13"><a href="#cb5-13" aria-label="13"></a>record <span class="op">=</span> json.loads(Path(resolve_project_path(<span class="st">"data/fits/Dupertuys2026_CMR_demo.json"</span>, root_path)).read_text())</span>
 <span id="cb5-14"><a href="#cb5-14" aria-label="14"></a>parameters <span class="op">=</span> {name: values[<span class="dv">0</span>] <span class="cf">for</span> name, values <span class="kw">in</span> record[<span class="st">"fits"</span>].items()</span>
 <span id="cb5-15"><a href="#cb5-15" aria-label="15"></a>              <span class="cf">if</span> name <span class="op">!=</span> <span class="st">"subject"</span>}</span>
@@ -630,7 +640,7 @@ Next-response vector shape: (13,)</code></pre>
 </div>
 </div>
 <p>The original model remains unstudied. The updated model has processed a complete list and one response. With repeated recalls disabled, the recalled item is no longer eligible; the remaining response distribution reflects the changed state. A no-stop policy contributes no voluntary stopping mechanism while candidates remain available.</p>
-<p>The <a href="../templates/fitting.html">fitting template</a> uses this factory configuration in a complete procedure. This page’s event illustration establishes the interface used by that procedure, not a test of CMR theory.</p>
+<p>The <a href="../templates/fitting.html">fitting template</a> uses a different policy for the named <code>CMR</code> model. It compares the summed support for items still available with support for items already recalled to <a href="../models/cmr.html#stopping">predict when recall ends</a>. With a similarity matrix, the model also uses the last recalled item as a cue.</p>
 
 
 </section>

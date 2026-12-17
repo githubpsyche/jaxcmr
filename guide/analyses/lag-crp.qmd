@@ -1,0 +1,53 @@
+---
+title: Lag-CRP
+---
+
+After recalling a word, how likely is someone to recall the word that followed it at study? Sometimes that word has already been recalled. Sometimes the person has just recalled the last word on the list. In both cases a move forward by one position is impossible.
+
+The lag conditional response probability (lag-CRP) asks how often people make a transition **when that transition is possible**. The sign tells us the direction. A move from study position 2 to 3 has lag +1. A move from 3 to 1 has lag −2. See [Kahana (1996)](https://memory.psych.upenn.edu/files/pubs/Kaha96.pdf#page=1) for the use of lag to study free recall.
+
+[Open the notebook](../templates/crp.ipynb) · [Participant probabilities](../templates/results/crp/participant_crp.csv) · [Group estimates](../templates/results/crp/summary_intervals.csv)
+
+## Count the opportunities
+
+Suppose a participant studies A, B, C, D and recalls **B, C, A**, then stops. Take the study position of the next recall and subtract the position of the preceding recall.
+
+| Transition | Items still available before the transition | Possible lags | Observed lag |
+|---|---|---|---|
+| B → C | A, C, D | −1, +1, +2 | +1 |
+| C → A | A, D | −2, +1 | −2 |
+
+There were two opportunities to go forward one position, from B to C and from C to D. The participant did so once. The lag +1 probability for this list is therefore 1/2. The participant could have moved backwards one position only from B to A. They did not, giving 0/1 at lag −1.
+
+D was still available after A. Because the participant stopped, there was no next recall to score. Counting A → D as a missed opportunity would mix the decision to continue with the choice of the next item. [Termination probability](recall.qmd#stopping) measures the decision to continue separately.
+
+## Calculate each participant’s probability
+
+For each lag, add up the observed transitions across the participant’s selected lists in a condition. Divide by the total number of opportunities for that lag on those lists. A list with fewer than two valid recalls contributes no transitions.
+
+An opportunity with no transition at that lag contributes to the denominator. **No opportunities at all** means the participant’s probability is undefined. This is why lag zero is blank and why the number of contributors can differ between lags. The probabilities need not sum to one because the denominators differ.
+
+## Average across participants
+
+The notebook averages the defined participant probabilities at each lag. Consider lag +1 on the pure neutral lists in the [photograph study](../template-data.qmd).
+
+| Calculation | Result | Interpretation |
+|---|---:|---|
+| Average the probabilities of the 122 participants with an opportunity | 24.1% | Each contributing participant receives equal weight. This is the plotted point. |
+| Pool 163 transitions across 560 opportunities | 29.1% | Each opportunity receives equal weight. Participants with more opportunities contribute more. |
+
+The [95% confidence interval](intervals.qmd#reproduce) for the plotted mean runs from 20.0% to 28.7%. The pooled calculation answers a different question. The gap between the two estimates comes from weighting the same observations differently.
+
+In Python, [`crp`](../reference/analyses-crp.qmd#jaxcmr.analyses.crp.crp) pools the lists you pass to it. [`plot_crp`](../reference/analyses-crp.qmd#jaxcmr.analyses.crp.plot_crp) performs that calculation separately for each participant before averaging.
+
+## Repeated items and repeated responses {#repeated-items}
+
+Suppose the study list is A, B, A, C. Recalling A removes both presentations from the available set. The transition A → B is consistent with a move of +1 from the first A and −1 from the second. The calculation credits each distinct lag once, even if several pairs of positions imply the same lag. Set `size` at least as high as the largest number of presentations of any item on one list.
+
+A second recall of an item already recalled contributes no transition and leaves the last eligible recall in place. For example, A, B, A, C gives A → B then B → C. Supply [scored responses](../tutorials/data-preparation.ipynb) with intrusions removed and zeros reserved for padding. Removing an intrusion joins the valid recalls on either side. Report that decision when it matters for the interpretation.
+
+## Settings to report
+
+The [example notebook](../templates/crp.ipynb#plot-transition-probability-by-lag) selects 491 complete twelve-item lists, separates the three list conditions and displays lags −5 to +5. `max_lag` changes the displayed range. A longer transition can still contribute an opportunity at a displayed lag. Changing the list selection, in contrast, changes the underlying counts.
+
+For a methods section, describe the included lists, the treatment of repetitions and intrusions, the definition of an opportunity, the order of aggregation and the [interval method](intervals.qmd#report).

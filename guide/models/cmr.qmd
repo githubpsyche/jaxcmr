@@ -1,0 +1,31 @@
+---
+title: CMR
+---
+
+Why does recalling one word often lead us to recall another word studied nearby? In the Context Maintenance and Retrieval model (CMR), nearby words become associated with similar states of temporal context. Recalling one of the words partly reinstates the context in which it was studied. This makes the other words better matches to the cue for the next recall.
+
+The `CMR` specification represents the order of events through temporal context. It also allows [semantic associations](semantics.qmd) between items to influence recall. The following account describes the assumptions shared with the two eCMR specifications.
+
+## Parameters
+
+The default fit estimates ten parameters without a similarity matrix and eleven with one.
+
+{{< include _cmr.md >}}
+
+{{< include _study.md >}}
+
+{{< include _choice.md >}}
+
+## Changing the retrieval cue
+
+[Changing a parameter](configure.qmd) affects only that parameter and any others tied to it. For example, setting `recall_drift_rate` to zero leaves temporal context unchanged after each recall. The cue at the outset of recall is preserved. Which items remain available and which item was just recalled can still affect subsequent responses.
+
+## Relationship to published models {#relationship-to-published-models}
+
+[Polyn, Norman and Kahana (2009)](https://memory.psy.vanderbilt.edu/files/pubs/PolyEtal09.pdf#page=1) included both temporal and source information in context. This specification retains the temporal component. It omits changes in temporal context associated with switching study tasks and replaces the original timed competition among items with probabilities of stopping and of recalling each item.
+
+{{< include _departures.md >}}
+
+## Implementation
+
+[Model factory](../reference/models-cmr.qmd#jaxcmr.models.cmr.make_factory) · [CMR source](https://github.com/githubpsyche/jaxcmr/blob/main/jaxcmr/models/cmr.py) · [Factory for a similarity matrix](../reference/models-factories.qmd#jaxcmr.models.additive_semantic_matrix_cmr.make_factory) · [CMR with semantic associations](https://github.com/githubpsyche/jaxcmr/blob/main/jaxcmr/models/additive_semantic_cmr.py) · [Stopping rule](../reference/components-support-ratio.qmd) · [Likelihood](../reference/loss-sequence.qmd) · [Simulation](../reference/simulation.qmd)

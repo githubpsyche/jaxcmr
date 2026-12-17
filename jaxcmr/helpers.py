@@ -1,9 +1,8 @@
 """Read and save array files, resolve project paths, and support configured calls.
 
-``load_hdf5_arrays`` reads named arrays from JAXCMR's HDF5 layout; ``load_data``
-uses it to load recall datasets and optionally limit participants.
-``save_dict_to_hdf5`` writes arrays in the same layout. Use the generic reader
-for observations that do not have the fields of a recall dataset.
+``load_data`` reads recall datasets from MATLAB or HDF5 files and can limit
+the number of participants. ``save_data`` writes either format. For arbitrary
+arrays in the JAXCMR HDF5 layout use ``load_hdf5_arrays`` and ``save_dict_to_hdf5``.
 
 ``find_project_root`` searches for an enclosing project and fails when none is
 found. ``resolve_project_root`` instead chooses a working directory, using an
@@ -26,6 +25,7 @@ import h5py
 import jax.numpy as jnp
 import numpy as np
 
+from jaxcmr._mat import check_field_name, mat_similarities, read_mat_trials, write_mat
 from jaxcmr.dataset import limit_to_first_subjects
 from jaxcmr.typing import Array, RecallDataset, Shaped
 
@@ -35,8 +35,10 @@ __all__ = [
     "import_from_string",
     "load_data",
     "load_hdf5_arrays",
+    "load_similarity",
     "resolve_project_path",
     "resolve_project_root",
+    "save_data",
     "save_dict_to_hdf5",
 ]
 
@@ -149,31 +151,46 @@ def load_hdf5_arrays(path: str | Path) -> dict[str, Array]:
 
 
 def load_data(data_path: str | Path, max_subjects: int = 0) -> RecallDataset:
-    """Load a recall dataset, optionally keeping the lowest participant IDs.
+    """Read study lists and recall sequences from a MAT or HDF5 file.
 
     Parameters
     ----------
     data_path : str or pathlib.Path
-        HDF5 file in the layout read by load_hdf5_arrays. It must supply subject,
-        listLength, pres_itemnos and recalls with the shapes and dtypes described
-        by RecallDataset. Additional array fields are retained.
+        In a MATLAB ``.mat`` file, supply a scalar struct named ``data``
+        or separate numeric variables with one row per trial. For ``.h5``
+        and ``.hdf5`` files, use the transposed arrays under ``/data``.
+        Both formats require subject, listLength, pres_itemnos and recalls.
     max_subjects : int, optional
-        Nonnegative participant limit, ordered by ID. Zero keeps everyone.
+        Keep the lowest participant IDs in their original trial order.
+        Zero keeps everyone.
 
     Returns
     -------
     RecallDataset
-        Recall data with stored arrays transposed into trial rows and converted
-        to JAX arrays. Participant selection applies to every field.
+        JAX arrays with one row per trial, including any additional trial
+        fields. A vocabulary similarity matrix is read separately.
 
     Raises
     ------
     KeyError
-        The /data group or a required recall field is absent.
+        A required recall field or HDF5 data group is absent.
     TypeError
-        The /data object is not an HDF5 group.
+        The input contains unsupported data types.
+    ValueError
+        The MATLAB trial rows or integer codes are invalid.
+
+    Examples
+    --------
+    >>> from jaxcmr import load_data
+    >>> data = load_data("data/Dupertuys2026.mat", max_subjects=2)
+    >>> data["recalls"].shape
+    (8, 12)
     """
-    data_arrays = load_hdf5_arrays(data_path)
+    path = Path(data_path)
+    if path.suffix.lower() == ".mat":
+        data_arrays = {key: jnp.asarray(value) for key, value in read_mat_trials(path).items()}
+    else:
+        data_arrays = load_hdf5_arrays(path)
     if max_subjects != 0:
         data_arrays = limit_to_first_subjects(data_arrays, max_subjects)
     dataset: RecallDataset = {
@@ -187,9 +204,133 @@ def load_data(data_path: str | Path, max_subjects: int = 0) -> RecallDataset:
     return dataset
 
 
+def load_similarity(
+    data_path: str | Path,
+    similarity_path: str | Path | None = None,
+    *,
+    field: str = "semantic",
+    required: bool = False,
+) -> np.ndarray | None:
+    """Select one vocabulary matrix by name, independently of the trial rows.
+
+    Parameters
+    ----------
+    data_path : str or pathlib.Path
+        The observations file passed to load_data.
+    similarity_path : str or pathlib.Path, optional
+        A separate ``.npy`` similarity matrix overrides the embedded field.
+    field : str, optional
+        Name inside the MATLAB ``similarity`` struct or HDF5 ``/similarity``
+        group. The Dupertuys example contains semantic, emotional, visual
+        and overall ratings.
+    required : bool, optional
+        Raise an error if the file has no similarity matrices. A misspelt
+        field always raises an error when matrices are present.
+
+    Returns
+    -------
+    numpy.ndarray or None
+        Cue-by-target similarities in vocabulary order. Without a matrix,
+        the default semantic field is optional for fitting.
+
+    Examples
+    --------
+    >>> visual = load_similarity("data/Dupertuys2026.mat", field="visual")
+    """
+    if similarity_path is not None:
+        path = Path(similarity_path)
+        if path.suffix.lower() != ".npy":
+            raise ValueError("Choose a .npy similarity matrix.")
+        if path.name == "Dupertuys2026_semantic_distances.npy":
+            raise ValueError(
+                "Use Dupertuys2026_semantic_similarity.npy for fitting, not distances."
+            )
+        return np.load(path, allow_pickle=False)
+    check_field_name(field)
+    path = Path(data_path)
+    if path.suffix.lower() == ".mat":
+        matrices = mat_similarities(path)
+        if field in matrices:
+            return np.asarray(matrices[field])
+        available = sorted(matrices)
+    else:
+        with h5py.File(path, "r") as file:
+            group = file.get("similarity")
+            if group is not None and not isinstance(group, h5py.Group):
+                raise TypeError("Expected /similarity to be an HDF5 group.")
+            if group is not None and field in group:
+                ratings = group[field]
+                if not isinstance(ratings, h5py.Dataset):
+                    raise TypeError(f"Expected a matrix at /similarity/{field}.")
+                return np.asarray(ratings[()])
+            available = sorted(group.keys()) if group is not None else []
+    if available or required or field != "semantic":
+        choices = ", ".join(available) or "none"
+        raise ValueError(
+            f"{path.name} has no similarity field {field!r}. Available fields: {choices}."
+        )
+    return None
+
+
+def _checked_matrices(data, similarities, semantic_similarity) -> dict[str, np.ndarray]:
+    matrices = dict(similarities or {})
+    if semantic_similarity is not None:
+        if "semantic" in matrices:
+            raise ValueError("Supply the semantic matrix only once.")
+        matrices["semantic"] = semantic_similarity
+    if matrices:
+        from jaxcmr.specifications.inputs import validate_similarity
+
+        for field, values in matrices.items():
+            check_field_name(field)
+            matrices[field] = validate_similarity(values, data)
+    return matrices
+
+
+def save_data(
+    data: Mapping[str, Shaped[Array | np.ndarray, "..."]],
+    path: str | Path,
+    *,
+    semantic_similarity: np.ndarray | None = None,
+    similarities: Mapping[str, np.ndarray] | None = None,
+) -> None:
+    """Save the trial arrays in either format accepted by load_data.
+
+    Parameters
+    ----------
+    data : mapping of str to NumPy or JAX arrays
+        Named arrays with one row per trial. Use valid MATLAB field names
+        when writing a MAT file.
+    path : str or pathlib.Path
+        Write a MATLAB ``data`` struct for ``.mat`` or the JAXCMR ``/data``
+        group for ``.h5`` or ``.hdf5``. An existing file is overwritten.
+    semantic_similarity : array, optional
+        Square vocabulary matrix with cues in rows and targets in columns.
+        Stored separately as ``similarity.semantic`` in MATLAB or
+        ``/similarity/semantic`` in HDF5.
+    similarities : mapping of str to NumPy arrays, optional
+        Name each matrix by the property rated, for example
+        ``{"semantic": meaning, "visual": appearance}``.
+    """
+    destination = Path(path)
+    suffix = destination.suffix.lower()
+    if suffix in {".h5", ".hdf5"}:
+        save_dict_to_hdf5(
+            data, destination, semantic_similarity=semantic_similarity, similarities=similarities
+        )
+        return
+    if suffix != ".mat":
+        raise ValueError("Choose a .mat, .h5 or .hdf5 file for the recall data.")
+
+    write_mat(data, destination, _checked_matrices(data, similarities, semantic_similarity))
+
+
 def save_dict_to_hdf5(
     data: Mapping[str, Shaped[Array | np.ndarray, "..."]],
     path: str | Path,
+    *,
+    semantic_similarity: np.ndarray | None = None,
+    similarities: Mapping[str, np.ndarray] | None = None,
 ) -> None:
     """Write named arrays in the transposed /data HDF5 layout.
 
@@ -202,13 +343,21 @@ def save_dict_to_hdf5(
     path : str or pathlib.Path
         Destination file. An existing file is overwritten, including its other
         groups. The parent directory must already exist.
+    semantic_similarity : array, optional
+        Square vocabulary matrix, rows as cues and columns as targets. Stored
+        untransposed in /similarity/semantic, separately from the trial arrays.
+    similarities : mapping of str to NumPy arrays, optional
+        Additional named matrices stored under /similarity.
 
     Returns
     -------
     None
         The file is written and closed; input arrays remain unchanged.
     """
+    matrices = _checked_matrices(data, similarities, semantic_similarity)
     with h5py.File(path, "w") as data_file:
+        for field, matrix in matrices.items():
+            data_file.create_dataset(f"similarity/{field}", data=matrix)
         data_group = data_file.create_group("data")
         for name, values in data.items():
             data_group.create_dataset(name, data=values.T)

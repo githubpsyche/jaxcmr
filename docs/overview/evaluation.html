@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -347,6 +347,14 @@ window.Quarto = {
 <span class="menu-text">Library Guide</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../analyses/index.html"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../models/index.html"> 
+<span class="menu-text">Models</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../reference/index.html"> 
 <span class="menu-text">API Reference</span></a>
   </li>  
@@ -525,8 +533,8 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="fit-record-conventions-at-the-comparison-boundary">Fit-record conventions at the comparison boundary</h2>
 <p><code>FitResult</code> provides parameter roles, objective values and row identifiers. Comparison helpers additionally use a <code>name</code>. The templates record the data selection, model configuration and objective needed to establish comparability.</p>
 <p>Before comparing likelihood scores, establish that the records concern the same observations, included events and likelihood definition. Check whether parameters were pooled or independently fitted and how many values were estimated. A lower discrepancy loss cannot be substituted for NLL merely because both appear in a field named <code>fitness</code>.</p>
-<p>The supplied source-only and broader eCMR records are pooled fits to the same all-condition selection with the same termination-excluded objective and stopping policy. Their emotional modulation differs in whether it also acts on temporal context. Each has ten free parameters and one pooled fit row.</p>
-<p>Both supplied eCMR fits learn before context updating, fix emotional encoding drift at 1 and tie emotional recall drift to temporal recall drift. They omit the legacy <code>emotion_drift_rate</code>. Historical fits also require their original context equations and parameter interpretations; a shared import path alone does not identify that behavior.</p>
+<p>The <a href="../template-data.html#historical-demonstration-files">historical examples</a> excluded termination from the likelihood and imposed observed recall counts in simulation. The <a href="../models/index.html">current specifications</a> include the probability of stopping and predict recall counts. The two likelihoods describe different events. AIC values from those two procedures cannot be compared directly.</p>
+<p>The calculation below reads scores saved with the <a href="../template-data.html#historical-demonstration-files">historical observations</a>. The observations have since been corrected. For the current data and stopping rule, follow <a href="../tutorials/template-tour.html">From data to model comparison</a>.</p>
 <div id="locate-project-inputs" class="cell">
 <details open="" class="code-fold">
 <summary>0 — Locate the project inputs</summary>

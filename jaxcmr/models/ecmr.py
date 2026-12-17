@@ -122,7 +122,7 @@ class eCMR(Pytree):
         # --- Item representations ---
         self.item_count = list_length
         self.items = jnp.eye(self.item_count)
-        self.is_emotional = jnp.array(is_emotional, dtype=jnp.float32)
+        self.is_emotional = jnp.asarray(is_emotional, dtype=self.items.dtype)
 
         # --- Primacy ---
         self.primacy_scale = parameters["primacy_scale"]

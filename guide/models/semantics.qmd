@@ -1,0 +1,47 @@
+---
+title: Semantic associations
+---
+
+Suppose a person studies *dog*, *cat* and *window* at different points in a list. Having recalled *dog*, they may be particularly likely to recall *cat* next. How much of this tendency can be attributed to the similarity in meaning of the two words?
+
+## How similarity influences recall
+
+The [named models](index.qmd) use the item-based semantic cue proposed by [Morton and Polyn (2016, equation 21)](https://memory.psy.vanderbilt.edu/files/pubs/MortPoly16.pdf#page=12). Temporal context cues items associated with the recent past. The word just recalled also cues words related to it in meaning.
+
+Suppose the person recalls *dog* and then *window*. At the next attempt, the direct semantic cue comes from *window*. Recalling *dog* may still influence the next response through its effect on temporal context.
+
+In the original [CMR](https://memory.psy.vanderbilt.edu/files/pubs/PolyEtal09.pdf#page=1), [eCMR](https://www.princeton.edu/~ndaw/tld19.pdf#page=10) and [CMR3](https://memory.psych.upenn.edu/files/pubs/CoheKaha22.pdf#page=6) accounts, semantic associations contribute through context-to-item memory. Because context retains information about several events, more than one recently experienced item can contribute to the semantic cue.
+
+## Calculating semantic support
+
+After recall of item $j$, the support for item $i$ increases by $s S_{ji}$. Here $S_{ji}$ is the similarity of the two items and $s$ is `semantic_scale`. If *dog* and *cat* have a similarity of 0.8 and the scale is 0.5, recalling *dog* adds 0.4 to the support for *cat*. The resulting probability of recalling *cat* also depends on the support for the other studied items.
+
+With all other parameters held constant, semantic associations cannot influence the first recall. Thereafter they can influence both [which item comes next and whether recall continues](cmr.qmd#stopping). The stopping rule includes support for items already recalled.
+
+## Preparing a similarity matrix
+
+Use the same vocabulary on both axes. A row represents the item just recalled and a column represents the item it can cue. Higher values indicate greater similarity. Check the direction of any distance measure before using it for this purpose.
+
+For example, if *dog* has vocabulary ID 3 and *cat* has ID 8, the similarity from *dog* to *cat* is in row 3, column 8. In Python this is `similarity[2, 7]` because indexing starts at zero. Use the vocabulary IDs in `pres_itemids` throughout, even when the same word appears at different positions on different lists.
+
+Supply a finite value in both directions for every pair of distinct items studied together. Self-similarity and padding contribute zero. For distinct items the matrix implementation sets a lower bound of $2^{-23}$ on similarity. This treatment cannot represent inhibition between items with negative similarity.
+
+## Supplying the matrix
+
+In *Configure this run*, `similarity_field = "semantic"` selects the ratings of similarity in meaning. The [Dupertuys data](../template-data.qmd#choosing-a-similarity-matrix) also contain `"emotional"`, `"visual"` and `"overall"` ratings. The model applies `semantic_scale` to whichever matrix you choose. State which ratings you used when reporting the model.
+
+For your own data, name each matrix when you save it. The same calls work with `"lists.mat"` or `"lists.h5"`.
+
+```python
+from jaxcmr import load_data, load_similarity, save_data
+
+save_data(data, "lists.mat", similarities={"semantic": meaning, "visual": appearance})
+trials = load_data("lists.mat")
+ratings = load_similarity("lists.mat", field="visual")
+```
+
+The writer replaces any existing file at that path. The selected matrix is `similarity.visual` in MATLAB or `/similarity/visual` in HDF5. Its indices are vocabulary IDs. Selecting participants leaves the matrix intact. A separate NumPy `.npy` file supplied as `similarity_path` takes precedence.
+
+## Estimating the contribution of similarity
+
+With a matrix, the model estimates `semantic_scale` unless you [fix its value](configure.qmd). Without one, the parameter is inactive. An explicit file must be readable, and estimating the scale or fixing it above zero requires a matrix. To omit semantic associations while retaining the same input files, set `fixed = {"semantic_scale": 0}`.

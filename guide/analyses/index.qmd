@@ -1,0 +1,27 @@
+---
+title: Behavioural analyses
+toc: false
+---
+
+What does a point on a recall curve represent? The answer depends on what counts as an opportunity, how lists are combined and which participants contribute. Choose a measure below to follow an example from the recall sequence to the plotted value.
+
+| Research question | Method | Notebook |
+|:---|:---|:---|
+| Are the first and last items remembered more often? | [Serial position curve](recall.qmd#spc) | [SPC](../templates/spc.ipynb) |
+| Which item comes to mind first, second or later? | [Probability of nth recall](recall.qmd#nth) | [PNR](../templates/pnr.ipynb) |
+| How likely is recall to end after each response? | [Termination probability](recall.qmd#stopping) | [Stopping](../templates/termination_probability.ipynb) |
+| Does one recall lead to a nearby study position? | [Lag-CRP](lag-crp.qmd) | [Lag-CRP](../templates/crp.ipynb) |
+| How close in study order are successive recalls? | [Temporal clustering](clustering.qmd#temporal) | [Temporal ranks](../templates/lagrank.ipynb) |
+| Does recall move between similar items? | [Distance-CRP](distance-crp.qmd) | [Distance-CRP](../templates/distcrp.ipynb) |
+| How similar is each successive recall relative to the alternatives? | [Distance clustering](clustering.qmd#distance) | [Distance ranks](../templates/distrank.ipynb) |
+| Are some categories remembered better than others? | [Recall by category](categories.qmd#rate) | [Category rates](../templates/cat_recall_rate.ipynb) |
+| Does the category difference depend on study position? | [Serial position within category](categories.qmd#position) | [Category SPC](../templates/cat_spc.ipynb) |
+| Do successive recalls tend to come from the same category? | [Category-CRP](categories.qmd#transitions) | [Category-CRP](../templates/catcrp.ipynb) |
+
+## From participant scores to a figure
+
+[Combining observations](aggregation.qmd) shows why the same responses can give different group estimates. [Confidence intervals](intervals.qmd) explains what the error bars describe and how to reproduce them from a participant table.
+
+Each notebook writes a participant table and `summary_intervals.csv`. Look under `output_dir` for the results of your own run. The [example data](../template-data.qmd#which-lists-enter-each-analysis) page lists the trials included in the published figures.
+
+For instructions on coding study lists and responses, see [Preparing data](../tutorials/data-preparation.ipynb). For the Python functions underlying each calculation, see [Recall analyses in the API reference](../reference/analyses.qmd).

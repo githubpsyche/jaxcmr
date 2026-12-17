@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../reference/models-cmr.html" rel="next">
-<link href="../reference/index.html#memory-models" rel="prev">
+<link href="../reference/specifications.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -280,6 +280,14 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../overview/index.html"> 
 <span class="menu-text">Library Guide</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../analyses/index.html"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../models/index.html"> 
+<span class="menu-text">Models</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../reference/index.html" aria-current="page"> 
@@ -612,6 +620,12 @@ ul.task-list li input[type="checkbox"] {
             </button> 
       </div>
       <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/specifications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Named specifications</span></a>
+  </div>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../reference/models.html" class="sidebar-item-text sidebar-link active">
@@ -854,7 +868,10 @@ ul.task-list li input[type="checkbox"] {
     <ul>
     <li><a href="#context-maintenance-and-retrieval" id="toc-context-maintenance-and-retrieval" class="nav-link active" data-scroll-target="#context-maintenance-and-retrieval">Context Maintenance and Retrieval</a></li>
     <li><a href="#semantic-associations" id="toc-semantic-associations" class="nav-link" data-scroll-target="#semantic-associations">Semantic associations</a></li>
-    <li><a href="#emotional-source-context" id="toc-emotional-source-context" class="nav-link" data-scroll-target="#emotional-source-context">Emotional source context</a></li>
+    <li><a href="#emotional-source-context" id="toc-emotional-source-context" class="nav-link" data-scroll-target="#emotional-source-context">Emotional source context</a>
+    <ul class="collapse">
+    <li><a href="#cmr3" id="toc-cmr3" class="nav-link" data-scroll-target="#cmr3">CMR3 in JAXCMR</a></li>
+    </ul></li>
     <li><a href="#repeated-presentations" id="toc-repeated-presentations" class="nav-link" data-scroll-target="#repeated-presentations">Repeated presentations</a></li>
     </ul>
   </nav>
@@ -888,18 +905,23 @@ ul.task-list li input[type="checkbox"] {
     <ul>
     <li><a href="#context-maintenance-and-retrieval" id="toc-context-maintenance-and-retrieval-body">Context Maintenance and Retrieval</a></li>
     <li><a href="#semantic-associations" id="toc-semantic-associations-body">Semantic associations</a></li>
-    <li><a href="#emotional-source-context" id="toc-emotional-source-context-body">Emotional source context</a></li>
+    <li><a href="#emotional-source-context" id="toc-emotional-source-context-body">Emotional source context</a>
+    <ul>
+    <li><a href="#cmr3" id="toc-cmr3-body">CMR3 in JAXCMR</a></li>
+    </ul></li>
     <li><a href="#repeated-presentations" id="toc-repeated-presentations-body">Repeated presentations</a></li>
     </ul>
   </nav>
 </details>
+<p>Choose a <a href="../models/index.html">named specification</a> for fitting. The modules below are the building blocks of these and other models.</p>
+<p>The <a href="../reference/specifications.html">specifications API</a> lists the named models and shows how to inspect or change their parameters before fitting.</p>
 <section id="context-maintenance-and-retrieval" class="level2">
 <h2 class="anchored" data-anchor-id="context-maintenance-and-retrieval">Context Maintenance and Retrieval</h2>
 <p><a href="../reference/models-cmr.html">Ordinary CMR</a> learns associations between items and temporal context. Its factory combines two associative memories, a context, and a <a href="../reference/components-response.html">response policy</a>. The <a href="../reference/typing.html#jaxcmr.typing.MemorySearch">model interface</a> describes the events that simulators and losses use.</p>
 </section>
 <section id="semantic-associations" class="level2">
 <h2 class="anchored" data-anchor-id="semantic-associations">Semantic associations</h2>
-<p>The first recall uses temporal support. After that, the last recalled item cues semantic support for the next response. Two choices determine which factory to use.</p>
+<p>For CMR the first recall uses temporal support. The additive semantic eCMR factory also includes source support from the first response. After that, the last recalled item cues semantic support for the next response. Two choices determine which factory to use.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -955,6 +977,13 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>The <a href="../reference/components-factory.html">trial-input reference</a> shows how valence and vocabulary IDs are matched to the model’s item codes.</p>
+<section id="cmr3" class="level3">
+<h3 class="anchored" data-anchor-id="cmr3">CMR3 in JAXCMR</h3>
+<p>Suppose someone recalls a negative word. Does that make another negative word more likely to come to mind than a positive word? In <a href="https://memory.psych.upenn.edu/files/pubs/CoheKaha22.pdf#page=4">Cohen and Kahana’s CMR3 (2022)</a>, positive and negative experiences contribute separately to emotional context. Recalling a negative word can reinstate the negative context associated with it. A neutral word has no valence feature of its own, although it can become associated with the emotional context present during study.</p>
+<p>Valence and arousal play different roles in the published model. Valence determines which emotional features are active. Arousal can strengthen associations from both temporal and emotional context to an item. In their <a href="https://memory.psych.upenn.edu/files/pubs/CoheKaha22.pdf#page=9">word-list study</a>, Cohen and Kahana set the arousal multiplier to one to examine clustering by valence alone. <a href="../models/broad.html#relationship-to-published-models">Broad eCMR</a> also allows enhancement of both types of association, while retaining binary emotional categories.</p>
+<p>The JAXCMR <a href="../reference/models-factories.html#jaxcmr.models.cmr3.make_factory">CMR3 factory</a> implements the valence representation for individual lists. It reads the sign of <code>valence</code>, uses nonzero valence to identify items eligible for enhanced learning and takes no independent arousal measure. The <a href="../reference/models-factories.html#jaxcmr.models.cmr3_source_switch.make_factory">source-switch variant</a> also allows temporal context to change when the valence category changes during study.</p>
+<p>These variants are available through custom configurations. Neither factory uses a supplied semantic matrix. Both default to <a href="../reference/components-response.html">stopping by output position</a>. In the published model, context cues semantic associates, memories carry over across lists and items compete for recall over time. A retrieved item must also pass a context match criterion before it is reported. These features are outside the scope of the two factories.</p>
+</section>
 </section>
 <section id="repeated-presentations" class="level2">
 <h2 class="anchored" data-anchor-id="repeated-presentations">Repeated presentations</h2>
@@ -1542,8 +1571,8 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../reference/index.html#memory-models" class="pagination-link" aria-label="Memory models">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Memory models</span>
+      <a href="../reference/specifications.html" class="pagination-link" aria-label="Named specifications">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Named specifications</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

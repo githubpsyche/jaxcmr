@@ -188,6 +188,7 @@ def plot_mean_curve(
     confidence_level: float = 0.95,
     n_resamples: int = 9999,
     bootstrap_seed: int | None = None,
+    curve_results: list[dict] | None = None,
 ) -> Axes:
     """Draw the mean across observation rows, optionally with bootstrap intervals.
 
@@ -217,6 +218,10 @@ def plot_mean_curve(
         Seed for reproducible intervals. Fewer than two finite participant scores
         gives no interval; a constant sample gives a point interval.
 
+    curve_results : list, optional
+        Append participant values, plotted means and interval endpoints for
+        each curve in drawing order. Omit to return only the usual axes.
+
     Returns
     -------
     Axes
@@ -235,6 +240,7 @@ def plot_mean_curve(
         where=counts > 0,
     )
 
+    errors = None
     if len(y_values) > 1 and draw_ci:
         errors = bootstrap_mean_errors(
             y_values,
@@ -264,6 +270,13 @@ def plot_mean_curve(
             markersize=5,
             linewidth=1.5,
         )
+
+    if curve_results is not None:
+        lower, upper = np.asarray(errors) if errors is not None else (np.nan, np.nan)
+        curve_results.append(dict(
+            x=np.asarray(x_values), values=values, mean=y_mean, n=counts,
+            low=y_mean - lower, high=y_mean + upper,
+        ))
 
     finite_positions = jnp.asarray(x_values)
     finite_positions = finite_positions[jnp.isfinite(finite_positions)]

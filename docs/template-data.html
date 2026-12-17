@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./running-templates.html" rel="next">
-<link href="./templates/model_comparison.html" rel="prev">
+<link href="./analyses/intervals.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -281,11 +281,19 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Library Guide</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link active" href="./analyses/index.html" aria-current="page"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./models/index.html"> 
+<span class="menu-text">Models</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./reference/index.html"> 
 <span class="menu-text">API Reference</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./templates.html" aria-current="page"> 
+    <a class="nav-link" href="./templates.html"> 
 <span class="menu-text">Templates</span></a>
   </li>  
 </ul>
@@ -456,6 +464,18 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./analyses/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How the scores are calculated</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analyses/intervals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Confidence intervals</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./template-data.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">About the example data</span></a>
   </div>
@@ -477,8 +497,11 @@ ul.task-list li input[type="checkbox"] {
     <ul>
     <li><a href="#the-experiment" id="toc-the-experiment" class="nav-link active" data-scroll-target="#the-experiment">The experiment</a></li>
     <li><a href="#the-data-used-in-the-templates" id="toc-the-data-used-in-the-templates" class="nav-link" data-scroll-target="#the-data-used-in-the-templates">What the observation file contains</a></li>
+    <li><a href="#choosing-a-similarity-matrix" id="toc-choosing-a-similarity-matrix" class="nav-link" data-scroll-target="#choosing-a-similarity-matrix">Choosing a similarity matrix</a></li>
+    <li><a href="#which-lists-enter-each-analysis" id="toc-which-lists-enter-each-analysis" class="nav-link" data-scroll-target="#which-lists-enter-each-analysis">Which lists enter each analysis?</a></li>
+    <li><a href="#archived-practice-fits" id="toc-archived-practice-fits" class="nav-link" data-scroll-target="#archived-practice-fits">Archived practice fits</a></li>
     <li><a href="#download-the-shared-inputs" id="toc-download-the-shared-inputs" class="nav-link" data-scroll-target="#download-the-shared-inputs">Download the shared inputs</a></li>
-    <li><a href="#the-example-models" id="toc-the-example-models" class="nav-link" data-scroll-target="#the-example-models">The example models</a></li>
+    <li><a href="#historical-demonstration-files" id="toc-historical-demonstration-files" class="nav-link" data-scroll-target="#historical-demonstration-files">Historical demonstration files</a></li>
     </ul>
   </nav>
     </div>
@@ -511,8 +534,11 @@ ul.task-list li input[type="checkbox"] {
     <ul>
     <li><a href="#the-experiment" id="toc-the-experiment-body">The experiment</a></li>
     <li><a href="#the-data-used-in-the-templates" id="toc-the-data-used-in-the-templates-body">What the observation file contains</a></li>
+    <li><a href="#choosing-a-similarity-matrix" id="toc-choosing-a-similarity-matrix-body">Choosing a similarity matrix</a></li>
+    <li><a href="#which-lists-enter-each-analysis" id="toc-which-lists-enter-each-analysis-body">Which lists enter each analysis?</a></li>
+    <li><a href="#archived-practice-fits" id="toc-archived-practice-fits-body">Archived practice fits</a></li>
     <li><a href="#download-the-shared-inputs" id="toc-download-the-shared-inputs-body">Download the shared inputs</a></li>
-    <li><a href="#the-example-models" id="toc-the-example-models-body">The example models</a></li>
+    <li><a href="#historical-demonstration-files" id="toc-historical-demonstration-files-body">Historical demonstration files</a></li>
     </ul>
   </nav>
 </details>
@@ -601,17 +627,97 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Study positions and item identities are different: a recall code of 3 points to the third study slot, whose global picture identifier is found in <code>pres_itemids</code>. The supplied distance matrix is indexed by global identifier minus one. Its missing entries are outside the within-list comparisons used here; every within-list pair required by the semantic examples has a finite distance.</p>
+<p>Study positions and item identities are different: a recall code of 3 points to the third study slot, whose global picture identifier is found in <code>pres_itemids</code>.</p>
+</section>
+<section id="choosing-a-similarity-matrix" class="level2">
+<h2 class="anchored" data-anchor-id="choosing-a-similarity-matrix">Choosing a similarity matrix</h2>
+<p><a href="templates/data/Dupertuys2026.mat">Dupertuys2026.mat</a> contains the observations and four sets of ratings. Choose one in the fitting, distance clustering or distance-CRP notebook by changing <code>similarity_field</code>. The default is <code>"semantic"</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>What the judges compared</th>
+<th>MATLAB variable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>"semantic"</code></td>
+<td>The meaning of the photographs</td>
+<td><code>similarity.semantic</code></td>
+</tr>
+<tr class="even">
+<td><code>"emotional"</code></td>
+<td>The feelings they evoked</td>
+<td><code>similarity.emotional</code></td>
+</tr>
+<tr class="odd">
+<td><code>"visual"</code></td>
+<td>Their appearance</td>
+<td><code>similarity.visual</code></td>
+</tr>
+<tr class="even">
+<td><code>"overall"</code></td>
+<td>Their overall similarity</td>
+<td><code>similarity.overall</code></td>
+</tr>
+</tbody>
+</table>
+<p>The original exports contained the same ratings in each of eight list folders. Each matrix preserves the original picture IDs, so it has 73 rows and columns for the 48 pictures. All 408 distinct pairs of photographs studied together have ratings in every matrix. Unrated pairs and unused IDs remain missing (<code>NaN</code>).</p>
+<p>The model uses the selected similarities directly. The distance analyses use one minus similarity, so smaller distances indicate more similar pictures. When comparing several files, the distance notebooks use the ratings from the first file throughout. The picture IDs must have the same meaning across files.</p>
+</section>
+<section id="which-lists-enter-each-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="which-lists-enter-each-analysis">Which lists enter each analysis?</h2>
 <p>Selections are made in notebook cells and leave the source file unchanged:</p>
 <ul>
-<li><strong>Fitting and pooled model comparison:</strong> all 492 lists and all conditions.</li>
+<li>Fitting uses all 492 lists by default. Pooled comparison uses the observations recorded in the supplied fits.</li>
 <li><strong>SPC, PNR, stopping and temporal organization:</strong> the 491 complete twelve-item lists.</li>
 <li><strong>Conditional response probability by item distance:</strong> the 246 mixed lists, using the supplied distance matrix.</li>
 <li><strong>Distance rank:</strong> mixed, pure emotional, and pure neutral lists, scored separately using the same distance matrix.</li>
 <li><strong>Category recall rate:</strong> all conditions, with valid-item denominators.</li>
 <li><strong>Category SPC and category-CRP:</strong> mixed lists by default.</li>
 </ul>
-<p>Plots summarize each participant’s selected lists before averaging across participants. Error bars describe bootstrap intervals for those participant summaries. Some bins have no variation or no defined values, so the current plotters can report that a bootstrap interval is undefined; this does not turn an unavailable category or transition into a zero-valued observation.</p>
+<p>Each participant with a defined score at a given point receives <a href="./analyses/aggregation.html">equal weight</a>. When fewer than two people contribute, the <a href="./analyses/intervals.html">confidence limits</a> are blank. When two or more people contribute identical scores, both limits equal the mean. For example, the first point on the mixed-list stopping curve is zero for all 123 participants.</p>
+</section>
+<section id="archived-practice-fits" class="level2">
+<h2 class="anchored" data-anchor-id="archived-practice-fits">Archived practice fits</h2>
+<p>For these records, choose <code>data_path = "data/Dupertuys2026.h5"</code>. The saved fits record that file and its checksum.</p>
+<p>These older records used the corrected observations and semantic ratings. They imposed the observed recall count, ran just two generations of differential evolution and did not converge. The saved responses contain one simulation per list. Use these files only to inspect the earlier procedure. They do not represent the <a href="./models/index.html">current named specifications</a>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Fit</th>
+<th>Responses</th>
+<th>Simulation settings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CMR</code></td>
+<td><a href="templates/data/practice/CMR.json">JSON</a></td>
+<td><a href="templates/data/practice/CMR_responses.h5">HDF5</a></td>
+<td><a href="templates/data/practice/CMR_responses.json">JSON</a></td>
+</tr>
+<tr class="even">
+<td><code>eCMR_source_only</code></td>
+<td><a href="templates/data/practice/eCMR_source_only.json">JSON</a></td>
+<td><a href="templates/data/practice/eCMR_source_only_responses.h5">HDF5</a></td>
+<td><a href="templates/data/practice/eCMR_source_only_responses.json">JSON</a></td>
+</tr>
+<tr class="odd">
+<td><code>eCMR_broad</code></td>
+<td><a href="templates/data/practice/eCMR_broad.json">JSON</a></td>
+<td><a href="templates/data/practice/eCMR_broad_responses.h5">HDF5</a></td>
+<td><a href="templates/data/practice/eCMR_broad_responses.json">JSON</a></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="download-the-shared-inputs" class="level2">
 <h2 class="anchored" data-anchor-id="download-the-shared-inputs">Download the shared inputs</h2>
@@ -626,8 +732,16 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="templates/data/Dupertuys2026.h5">Observations</a></td>
+<td><a href="templates/data/Dupertuys2026.mat">Observations and all four similarity matrices (default)</a></td>
+<td><code>data/Dupertuys2026.mat</code></td>
+</tr>
+<tr class="even">
+<td><a href="templates/data/Dupertuys2026.h5">Original HDF5 observations for archived fits</a></td>
 <td><code>data/Dupertuys2026.h5</code></td>
+</tr>
+<tr class="odd">
+<td><a href="templates/data/Dupertuys2026_semantic_similarity.npy">Semantic similarities for fitting</a></td>
+<td><code>data/Dupertuys2026_semantic_similarity.npy</code></td>
 </tr>
 <tr class="even">
 <td><a href="templates/data/Dupertuys2026_semantic_distances.npy">Semantic distances</a></td>
@@ -671,12 +785,13 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>The observations and distance matrix describe the war-photo-recall experiment. The <a href="templates/data/fits/README.md">example-fit methods</a> identify the models, searches and assumptions behind the three supplied fit records. Response examples were generated with ten repetitions per selected list and seed 1. Their JSON files record the parameters, selections and simulation settings. These are saved inputs to analysis: analysis notebooks do not fit or simulate when an input is missing.</p>
+<p>The observations and distance matrix describe the war-photo-recall experiment. The <a href="templates/data/fits/README.md">example-fit methods</a> identify the models, searches and assumptions behind the three historical fit records. Response examples were generated with ten repetitions per selected list and seed 1. Their JSON files record the parameters, selections and simulation settings. These are saved inputs to analysis: analysis notebooks do not fit or simulate when an input is missing.</p>
 </section>
-<section id="the-example-models" class="level2">
-<h2 class="anchored" data-anchor-id="the-example-models">The example models</h2>
-<p>The example collection estimates nine continuous CMR parameters and ten for each eCMR variant, using the same observations and termination-excluded likelihood. The two eCMR specifications differ in whether emotional modulation also affects temporal association learning. The default simulator conditions on observed recall counts. Recall length, stopping distributions and pure-list category totals therefore are imposed; mixed-list category allocation and recall organization can vary.</p>
-<p>Simulation and parameter shifting start from the supplied fits without optimization. The latter includes encoding-drift sweeps and a separate controlled temporal-emotional-modulation switch. Model comparison consumes the saved fits and responses. Its results describe pooled solutions, not independent participant estimates. Each procedure remains configurable for other inputs, models and scientific questions.</p>
+<section id="historical-demonstration-files" class="level2">
+<h2 class="anchored" data-anchor-id="historical-demonstration-files">Historical demonstration files</h2>
+<p>The files under <code>data/fits</code> and <code>data/simulations</code> are <strong>historical examples</strong>. They predate a valence alignment correction and the correction to participant 80’s seventh response. They omit the semantic cue. Fit the <a href="./models/index.html">named models</a> on the corrected observations and regenerate predictions for a new comparison.</p>
+<p>These earlier fits estimated nine parameters for CMR and ten for each eCMR specification. The likelihood omitted termination and the simulator reproduced the observed number of recalls on each list. Measures of recall order could vary across simulations, but the total number of recalls could not.</p>
+<p>Current <a href="./models/index.html">named specifications</a> estimate a stopping parameter, include termination in the likelihood and generate recall counts during simulation. Keep each saved fit with the observations and simulation settings used to produce it.</p>
 <p>Open the <a href="./templates.html">template catalog</a> to choose an analysis or model.</p>
 
 
@@ -1260,8 +1375,8 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./templates/model_comparison.html" class="pagination-link" aria-label="Comparing pooled model fits">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Comparing pooled model fits</span>
+      <a href="./analyses/intervals.html" class="pagination-link" aria-label="Confidence intervals">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Confidence intervals</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

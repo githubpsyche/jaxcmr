@@ -1,0 +1,5 @@
+The present specification follows the item-based variant of [Morton and Polyn (2016)](https://memory.psy.vanderbilt.edu/files/pubs/MortPoly16.pdf#page=10) in several respects. The model estimates separate initial strengths for matching and nonmatching item units (equation 8) and reinstates part of the start-of-list context before recall (equation 16). It uses their [power rule for item choice and their item-based semantic cue](https://memory.psy.vanderbilt.edu/files/pubs/MortPoly16.pdf#page=12) (equations 19 and 21).
+
+Two differences matter for interpreting a fit. First, Morton and Polyn associated a studied item with context after the item had changed it. Here, by default, the item becomes associated with the preceding state of context.
+
+Second, Morton and Polyn made stopping depend on how many items had been recalled (equation 18). Here it depends on the relative support for unrecalled and recalled items, following [Kragel, Morton and Polyn (2015, equations 8–10)](https://nealwmorton.com/wp-content/uploads/2019/06/kragetal15.pdf#page=4). Choice sensitivity affects which item is recalled if search continues.

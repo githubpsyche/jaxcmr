@@ -3,8 +3,6 @@ import csv
 import json
 from pathlib import Path
 
-import jax
-import jax.numpy as jnp
 import matplotlib.pyplot as plt
 import numpy as np
 import pytest
@@ -208,3 +206,104 @@ def test_simultaneous_intervention_preserves_baseline(tmp_path, response_setting
         "Fitted baseline": "baseline.h5", "off": "intervention.h5"}
     saved = json.loads(Path(paths["off"]).with_suffix(".json").read_text())
     assert saved["parameter_overrides"] == settings["parameter_interventions"]["off"]["overrides"]
+
+
+def test_two_separate_fits_share_a_dataset_but_keep_distinct_records(tmp_path):
+    from jaxcmr.helpers import load_data
+
+    data = load_data(ROOT / "data/Dupertuys2026.h5")
+    ratings = np.load(ROOT / "data/Dupertuys2026_semantic_similarity.npy")
+    save_dict_to_hdf5(
+        {k: v[:8] for k, v in data.items()},
+        tmp_path / "observations.h5",
+        semantic_similarity=ratings,
+    )
+    legacy = json.loads(
+        (ROOT / "data/fits/Dupertuys2026_eCMR_source_only.json").read_text()
+    )
+    fixed = {
+        k: legacy["fits"][k][0] for k in legacy["free"] if k != "recall_drift_rate"
+    }
+    options = {
+        "project_root": str(tmp_path),
+        "data_path": "observations.h5",
+        "similarity_path": None,
+        "model": "eCMR_source_only",
+        "fit_alg_path": "jaxcmr.fitting.ScipyDE",
+        "fit_action": "fit_if_missing",
+        "fit_hyperparams": {"num_steps": 1, "pop_size": 2, "best_of": 1},
+    }
+    paths = {}
+    for label, changes in [("ratings", fixed), ("zero", fixed | {"semantic_scale": 0})]:
+        run = run_analysis("fitting", options | {"fixed": changes})
+        assert run["models_to_fit"] == ["eCMR_source_only"]
+        paths[label] = str(run["fit_paths"]["eCMR_source_only"])
+        assert (
+            Path(paths[label])
+            .with_name(Path(paths[label]).stem + "_parameters.csv")
+            .exists()
+        )
+    assert paths["ratings"] != paths["zero"]
+    repeat = run_analysis("fitting", options | {"fixed": fixed})
+    assert not repeat["models_to_fit"]
+    compared = run_analysis(
+        "model_comparison",
+        {
+            "project_root": str(tmp_path),
+            "data_path": "observations.h5",
+            "fit_paths": paths,
+            "redo_figures": False,
+        },
+    )
+    assert [row["Free parameters"] for row in compared["comparison"]] == [3, 2]
+    assert np.isfinite([row["AIC"] for row in compared["comparison"]]).all()
+
+
+def test_named_search_and_simulation_use_same_policy(tmp_path, response_settings):
+    from jaxcmr.helpers import load_data
+
+    data = load_data(response_settings["data_paths"][0])
+    data["recalls"] = data["recalls"].at[0].set(0)
+    save_dict_to_hdf5(data, tmp_path / "lists.h5")
+    job = {
+        "project_root": str(tmp_path),
+        "data_path": "lists.h5",
+        "similarity_path": None,
+    }
+    settings = job | {
+        "fit_hyperparams": {"num_steps": 2},
+        "fixed": {"primacy_decay": 0.2},
+    }
+    run = run_analysis("fitting", settings)
+    path = run["fit_paths"]["CMR"]
+    saved = json.loads(path.read_text())
+    assert saved["loss_function"].endswith(".MemorySearchLikelihoodLoss")
+    assert saved["simulation_function"].endswith(".simulate_study_and_free_recall")
+    assert saved["components"]["response_policy_create_fn"].endswith(
+        ".RawSupportRatioRelativeChoice"
+    )
+    assert saved["fit_algorithm"].endswith(".ScipyTrustConstr")
+    search = saved["search_settings"]
+    assert search["screening_size"] == 64 and search["best_of"] == 4
+    assert search["transforms"] == {}
+    assert search["sampling_transforms"]["item_support"] == "log1p"
+    assert "primacy_decay" not in search["sampling_transforms"]
+    assert len(saved["diagnostics"][0]["restarts"]) == 4
+    assert np.isfinite(saved["fitness"]).all()
+    assert not run_analysis("fitting", settings)["models_to_fit"]
+    fit_paths = {"CMR": str(path)}
+    inspected = run_analysis(
+        "fitting", job | {"fit_action": "inspect", "saved_fit_paths": fit_paths}
+    )
+    assert not inspected["models_to_fit"]
+    result = run_analysis(
+        "simulation",
+        job | {"fit_paths": fit_paths, "experiment_count": 3, "redo_figures": False},
+    )
+    responses = np.asarray(result["simulations"]["CMR"]["recalls"])
+    assert responses.shape == (24, 4)
+    assert np.any(responses.sum(axis=1) > 0)
+    assert not np.array_equal(
+        np.sort((responses > 0).sum(axis=1)),
+        np.sort(np.repeat((data["recalls"] > 0).sum(axis=1), 3)),
+    )

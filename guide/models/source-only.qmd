@@ -1,0 +1,39 @@
+---
+title: "eCMR — source only"
+---
+
+What makes an emotional photograph easier to recall than a neutral one? In emotional Context Maintenance and Retrieval (eCMR), two aspects of the study experience can bring a photograph to mind. *Temporal context* reflects what happened around the time the photograph appeared. *Source context* reflects whether the preceding photographs were emotional or neutral.
+
+*Source only* describes which associations emotion strengthens during study. In `eCMR_source_only`, an emotional photograph forms a stronger association from source context to the photograph. At the same point in a list, an emotional and a neutral photograph form equally strong associations from temporal context. [Broad eCMR](broad.qmd) gives the emotional photograph an advantage in both associations.
+
+## Parameters
+
+The default fit estimates eleven parameters without a similarity matrix and twelve with one.
+
+{{< include _source-only.md >}}
+
+{{< include _emotion.md >}}
+
+In `eCMR_source_only`, early items receive an advantage in learning from temporal context regardless of their emotionality. Only emotional items acquire associations from source context to items. A neutral item can therefore change the source cue for subsequent recalls even though it receives no support from that cue itself.
+
+For an item at study position $t$, counting from zero, let $p_t=1+A\exp(-kt)$ describe the primacy effect. Let $z_i$ equal one for an emotional item and zero for a neutral item. The strengths of learning from temporal and source context are
+
+$$
+w_t^T=p_t,\qquad w_t^S=p_t E z_i.
+$$
+
+The parameter $E$ scales learning from source context. Any advantage due to this learning depends on the match between source context at recall and source context when the item was studied.
+
+{{< include _ecmr-recall.md >}}
+
+## Changing how emotion affects learning
+
+To let neutral items acquire associations from source context, set `modulate_emotion_by_primacy` to `False`. The source weight becomes $p_t+E z_i$. This also changes how primacy affects learning for emotional items. See [Configuring a model](configure.qmd) for changes to the drift rates.
+
+## Relationship to published models
+
+{{< include _ecmr-differences.md >}}
+
+## Implementation
+
+[Model factory](../reference/models-factories.qmd#jaxcmr.models.ecmr.make_factory) · [eCMR source](https://github.com/githubpsyche/jaxcmr/blob/main/jaxcmr/models/ecmr.py) · [eCMR with semantic associations](https://github.com/githubpsyche/jaxcmr/blob/main/jaxcmr/models/additive_semantic_ecmr.py) · [Stopping rule](../reference/components-support-ratio.qmd)

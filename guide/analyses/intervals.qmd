@@ -1,0 +1,91 @@
+---
+title: Confidence intervals
+---
+
+What do the error bars tell us? On pure neutral lists, the [lag-CRP](lag-crp.qmd) at +1 is 24.1%, with a 95% confidence interval from 20.0% to 28.7%. The interval describes uncertainty in the **mean probability** of moving forward one position. Individual participants can have probabilities well outside these limits.
+
+Each point has its own interval. A 95% interval at each lag gives no joint guarantee about the whole curve. The interval for a difference between conditions also requires a [separate calculation](#contrasts).
+
+## Resample participants
+
+For each point in a figure, JAXCMR first calculates [one score per participant](aggregation.qmd) in the condition. It leaves out anyone whose score at that point is undefined. For the lag +1 example, 122 of the 123 participants contribute.
+
+1. Draw 122 scores at random **with replacement** from those 122 participants. Some participants appear more than once and others are absent.
+2. Average those scores. Repeat the draw and calculation 9,999 times to obtain a distribution of means.
+3. Use that distribution to estimate the lower and upper confidence limits.
+
+The default is a two-sided, bias-corrected and accelerated (BCa) bootstrap interval. A simple percentile interval would take the 2.5th and 97.5th percentiles for 95% coverage. BCa adjusts those percentiles to account for bias and for how much individual participants influence the estimate. The two limits can therefore be different distances from the mean. See [Efron (1987)](https://www.tandfonline.com/doi/abs/10.1080/01621459.1987.10478410) and [SciPy’s bootstrap calculation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html).
+
+## Read the exported numbers
+
+In `summary_intervals.csv`, `mean` is the average of the observed participant scores. `n` counts the participants with finite scores, `low` and `high` are the interval endpoints and `confidence_level` records the requested coverage. Multiply the mean and both endpoints by 100 to express a probability as a percentage.
+
+| Contributing scores | Mean | Confidence limits |
+|---|---|---|
+| None | Missing | Both missing |
+| One | That score | Both missing |
+| Two or more, all identical | Their common value | Both equal that value |
+| Two or more, with variation | Arithmetic mean | Bootstrap limits |
+
+A blank means the quantity is unavailable. A zero means a defined result of zero. In the [stopping example](../templates/results/termination_probability/summary_intervals.csv), all 123 participants have a mixed-list score of zero before the first response. Both limits are zero because every resample has the same mean. This tells us about the observed sample, and leaves open the possibility of empty lists in another sample.
+
+## Reproduce a plotted interval {#reproduce}
+
+Download [`participant_crp.csv`](../templates/results/crp/participant_crp.csv) and [`summary_intervals.csv`](../templates/results/crp/summary_intervals.csv) to the same directory. Run the following code from that directory. It uses one random number generator per curve, working through the displayed lags from left to right, just as the plot does.
+
+```python
+import numpy as np
+import pandas as pd
+from jaxcmr.analyses.statistics import mean_interval
+
+scores = pd.read_csv("participant_crp.csv", float_precision="round_trip")
+neutral = scores.query("Dataset == 'Observed' and Condition == 'Pure neutral'")
+rng = np.random.default_rng(0)
+intervals = {}
+for lag, group in neutral.groupby("lag", sort=True):
+    intervals[lag] = mean_interval(
+        group["value"].to_numpy(), confidence_level=0.95,
+        method="BCa", n_resamples=9999, seed=rng,
+    )
+
+point = intervals[1]
+print(point["n"], [round(point[key], 4) for key in ("mean", "low", "high")])
+```
+
+You should obtain 122 participants, a mean of 0.2405 and limits of 0.1998 and 0.2867. The exported limits can differ slightly in the last decimal places because the figure stores error lengths at plotting precision.
+
+### Which settings affect the result?
+
+All ten behavioural notebooks use `confidence_level = 0.95` by default. Changing the seed can change the simulated limits slightly while leaving the observed mean unchanged.
+
+| Notebook | Settings for reproducing the draw |
+|---|---|
+| Temporal and distance clustering | `bootstrap_method = "BCa"`, `n_resamples = 9999` and `bootstrap_seed = 0`. The summary CSV records the method, draw count and actual seed for each dataset and condition. |
+| Category recall rate | `plot_seed = 0`. Each category summary starts from this seed. |
+| Other seven curves | `plot_seed = 0`. The plotting function starts a generator for each curve and advances it across points. Keep the same displayed range and point order. |
+
+The eight notebooks with `plot_seed` use 9,999 BCa resamples by default. Keep the executed notebook alongside the CSV files to retain these settings. The [statistical reference](../reference/analyses-statistics.qmd#jaxcmr.analyses.statistics.mean_interval) and [plotting reference](../reference/plotting.qmd#jaxcmr.plotting.bootstrap_mean_errors) give the function arguments.
+
+## Compare two conditions {#contrasts}
+
+For a comparison within participants, keep each person’s scores together. Match IDs, keep people with both scores and calculate their differences. To estimate an interval for the mean difference, resample those differences. Overlap between two separate intervals cannot tell you the uncertainty in the difference.
+
+For example, use the Mixed rows of [`participant_category_rates.csv`](../templates/results/cat_recall_rate/participant_category_rates.csv). Each row pairs a participant’s two category rates.
+
+```python
+rates = pd.read_csv("participant_category_rates.csv")
+mixed = rates.query("Dataset == 'Observed' and Condition == 'Mixed'")
+difference = mixed["Emotional"] - mixed["Neutral"]
+paired = mean_interval(difference.to_numpy(), seed=0)
+print([round(100 * paired[key], 1) for key in ("mean", "low", "high")])
+```
+
+The result is in percentage points. This example calculates a new interval for a paired difference. The default summary CSV gives the intervals for the individual means.
+
+## What to report {#report}
+
+For the default lag-CRP example, a description for a Methods section could read as follows.
+
+> At each lag we averaged the probabilities of participants who had at least one opportunity to make a transition at that lag. We calculated pointwise 95% bias-corrected and accelerated bootstrap confidence intervals for the mean using 9,999 resamples of participants with replacement.
+
+Adapt the score, inclusion rule, confidence level, method and number of draws to the analysis you ran.

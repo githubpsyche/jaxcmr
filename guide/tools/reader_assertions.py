@@ -36,13 +36,13 @@ def verify_outputs(project, profile):
             assert len(pd.read_csv(path)) > 0, path
         elif path.suffix == ".json":
             assert isinstance(json.loads(path.read_text(encoding="utf-8")), (dict, list)), path
-        elif path.suffix == ".h5":
+        elif path.suffix in (".mat", ".h5"):
             data = load_data(str(path))
             assert len(data["recalls"]) > 0 and np.isfinite(data["recalls"]).all(), path
         elif path.suffix == ".npy":
             assert np.isfinite(np.load(path)).all(), path
     if profile == "preparation":
-        assert len(load_data(str(root / "teaching_recall.h5"))["subject"]) == 3
+        assert len(load_data(str(root / "teaching_recall.mat"))["subject"]) == 3
     elif profile == "spreadsheet":
         data = load_data(str(root / "Dupertuys2026.h5"))
         assert len(data["subject"]) == 492
@@ -51,6 +51,12 @@ def verify_outputs(project, profile):
         assert len(list((root / "responses").glob("*.h5"))) == 3
     elif profile == "fitting":
         assert any("fits" in json.loads(p.read_text(encoding="utf-8")) for p in (root / "fits").glob("*.json"))
+        assert list(root.rglob("*_parameters.csv")) and list(root.rglob("*_summary.csv"))
+    if profile == "analysis":
+        participants, = root.rglob("participant_*.csv")
+        summary, = root.rglob("summary_intervals.csv")
+        assert {"mean", "low", "high", "n"} <= set(pd.read_csv(summary).columns)
+        assert "Subject" in pd.read_csv(participants)
     if profile in {"analysis", "simulation", "shifting", "comparison"}:
         assert any(p.suffix == ".png" for p in files), "Missing figure"
 

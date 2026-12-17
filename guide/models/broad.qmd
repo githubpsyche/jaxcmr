@@ -1,0 +1,45 @@
+---
+title: "eCMR — broad"
+---
+
+Suppose you remember when you saw a photograph but have little sense of whether the pictures around it were emotional or neutral. Could remembering *when* still favour recall of an emotional photograph? In the broad version of emotional Context Maintenance and Retrieval (eCMR), it can.
+
+*Broad* describes the extent of the effect of emotion on learning. In `eCMR_broad`, emotion strengthens associations to the photograph from both *temporal context* (what happened around the time it appeared) and *source context* (whether preceding photographs were emotional or neutral). In [source-only eCMR](source-only.qmd), emotion strengthens only the association from source context. Both models use both cues at recall.
+
+## Parameters
+
+The default fit estimates eleven parameters without a similarity matrix and twelve with one.
+
+{{< include _broad.md >}}
+
+{{< include _emotion.md >}}
+
+In `eCMR_broad`, the advantage for emotional items has two components. The additional learning from temporal context is the same at every study position. Learning from source context is strongest for the earliest emotional items. For neutral items, only temporal context acquires an association to the item.
+
+For an item at study position $t$, counting from zero, let $p_t=1+A\exp(-kt)$ describe the primacy effect. Let $z_i$ equal one for an emotional item and zero for a neutral item. The strengths of learning from temporal and source context are
+
+$$
+w_t^T=p_t+T z_i,\qquad w_t^S=p_t E z_i.
+$$
+
+By default $T=E$. The same parameter therefore determines the size of the increment in temporal learning and scales learning from source context. The two associations can still differ in strength because primacy affects them differently.
+
+{{< include _ecmr-recall.md >}}
+
+## Changing how emotion affects learning
+
+[Estimate `temporal_emotion_scale` separately](configure.qmd#separate) to let $T$ differ from $E$. Fixing $T$ at zero recovers [source-only eCMR](source-only.qmd) with the same remaining settings. With `modulate_temporal_emotion_by_primacy=True`, the temporal weight becomes $p_t(1+Tz_i)$. With `modulate_emotion_by_primacy=False`, the source weight becomes $p_t+Ez_i$, giving neutral items a baseline association from source context.
+
+## Relationship to published models
+
+[Talmi et al. (2019, Simulation 2)](https://www.princeton.edu/~ndaw/tld19.pdf#page=11) considered whether preferential attention to emotional items might strengthen associations from temporal context as well as source context. Their attention–category simulation enhanced only the associations from source context.
+
+[Cohen and Kahana’s CMR3 (2022, equations 6–9)](https://memory.psych.upenn.edu/files/pubs/CoheKaha22.pdf#page=6) provides a precedent for the broader assumption. In CMR3, arousal can multiply the strength of learning from both temporal and emotional context. In `eCMR_broad` the temporal increment is additive and the two effects share a parameter by default.
+
+The word *broad* refers to which associations emotion strengthens. The representation of emotion is a separate assumption. [CMR3](../reference/models.qmd#cmr3) distinguishes positive and negative valence. Broad eCMR retains the distinction between emotional and neutral items.
+
+{{< include _ecmr-differences.md >}}
+
+## Implementation
+
+[Model factory](../reference/models-factories.qmd#jaxcmr.models.ecmr.make_factory) · [eCMR source](https://github.com/githubpsyche/jaxcmr/blob/main/jaxcmr/models/ecmr.py) · [eCMR with semantic associations](https://github.com/githubpsyche/jaxcmr/blob/main/jaxcmr/models/additive_semantic_ecmr.py) · [Stopping rule](../reference/components-support-ratio.qmd)

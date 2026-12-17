@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -314,6 +314,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li class="nav-item">
     <a class="nav-link active" href="../overview/index.html" aria-current="page"> 
 <span class="menu-text">Library Guide</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../analyses/index.html"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../models/index.html"> 
+<span class="menu-text">Models</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../reference/index.html"> 
@@ -548,6 +556,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Participant IDs are integers and need not be consecutive or equal row indices. The wrapper matches each trial’s ID to <code>parameters['subject']</code>, then uses the same entry from every parameter array. Supply nonempty, equally sized parameter vectors and unique integer IDs covering every selected participant. Floating-point IDs, Boolean IDs and pooled rows are outside this interface. Use <code>parameters_for_subjects</code> to broadcast a pooled fit explicitly.</p>
 <p>The legacy mapping without <code>subject</code> treats dataset IDs as zero-based row indices into every parameter column, so each ID must be a valid index. These are caller preconditions; simulation does not validate assignments or interpret a short column as a pooled fit.</p>
 <p>Dataset selection and participant identities are prepared on the host. Numerical parameter columns remain JAX arrays, so you can <code>vmap</code> over parameter sets with a fixed dataset and fixed participant assignments. This does not make the whole data-selection wrapper JIT-compatible or discrete sampling differentiable.</p>
+<p>The <a href="../models/index.html">current named models</a> use <code>simulate_study_and_free_recall</code>. The worked example below uses the <a href="../template-data.html#historical-demonstration-files">historical CMR fit</a> and imposes the observed number of recalls to illustrate the alternative procedure.</p>
 <div id="locate-project-inputs" class="cell">
 <details open="" class="code-fold">
 <summary>0 — Locate the project inputs</summary>
@@ -575,7 +584,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-9"><a href="#cb3-9" aria-label="9"></a><span class="im">from</span> jaxcmr.models.cmr <span class="im">import</span> make_factory</span>
 <span id="cb3-10"><a href="#cb3-10" aria-label="10"></a></span>
 <span id="cb3-11"><a href="#cb3-11" aria-label="11"></a>jax.config.update(<span class="st">"jax_enable_x64"</span>, <span class="va">True</span>)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-label="12"></a>data <span class="op">=</span> load_data(resolve_project_path(<span class="st">"data/Dupertuys2026.h5"</span>, root_path))</span>
+<span id="cb3-12"><a href="#cb3-12" aria-label="12"></a>data <span class="op">=</span> load_data(resolve_project_path(<span class="st">"data/Dupertuys2026.mat"</span>, root_path))</span>
 <span id="cb3-13"><a href="#cb3-13" aria-label="13"></a>record <span class="op">=</span> json.loads(Path(resolve_project_path(<span class="st">"data/fits/Dupertuys2026_CMR_demo.json"</span>, root_path)).read_text())</span>
 <span id="cb3-14"><a href="#cb3-14" aria-label="14"></a>parameters <span class="op">=</span> {name: values[<span class="dv">0</span>] <span class="cf">for</span> name, values <span class="kw">in</span> record[<span class="st">"fits"</span>].items()</span>
 <span id="cb3-15"><a href="#cb3-15" aria-label="15"></a>              <span class="cf">if</span> name <span class="op">!=</span> <span class="st">"subject"</span>}</span>
@@ -646,7 +655,8 @@ Omitted response fields: ['rec_itemids']</code></pre>
 </div>
 </div>
 <p>Original response measurements cannot describe new responses. The wrapper omits <code>rec_itemids</code>, <code>irt</code>, <code>cue_clips</code> and <code>_should_tabulate</code> when present. Supply additional response-dependent field names through <code>recall_dependent_fields</code>. Study-aligned fields remain attached to their lists.</p>
-<p>Use <a href="../overview/data.html">Data</a> for coding and storage conventions. The <a href="../templates/simulation.html">simulation template</a> handles a complete run, saved outputs and behavioral comparisons; the <a href="../templates/parameter_shifting.html">parameter exploration template</a> repeats that procedure under deliberately changed parameters.</p>
+<p>Use <a href="../overview/data.html">Data</a> for coding and storage conventions. The <a href="../templates/simulation.html">simulation template</a> handles a complete run, including saving predictions and plotting them alongside observations. The <a href="../templates/parameter_shifting.html">parameter shifting template</a> repeats that procedure under deliberately changed parameters.</p>
+<p>Use the procedure recorded with the fit when reproducing results.</p>
 </section>
 <section id="reuse-a-prepared-simulator" class="level2">
 <h2 class="anchored" data-anchor-id="reuse-a-prepared-simulator">Reuse a prepared simulator</h2>
@@ -661,7 +671,6 @@ Omitted response fields: ['rec_itemids']</code></pre>
 <span id="cb7-8"><a href="#cb7-8" aria-label="8"></a>first_run <span class="op">=</span> simulator.simulate(simulation_parameters, random.PRNGKey(<span class="dv">1</span>))</span>
 <span id="cb7-9"><a href="#cb7-9" aria-label="9"></a>second_run <span class="op">=</span> simulator.simulate(simulation_parameters, random.PRNGKey(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Each result contains study-position recall codes and the prepared dataset’s trial metadata. Calls preserve the prepared observations and do not accumulate model state. <code>simulate_parameter_sweep</code> uses this same operation: it prepares once, sets the chosen parameter for each value, and supplies a separate key per run.</p>
-<p>The previous names <code>simulate_dataset</code>, <code>simulate_parameter_sweep</code>, and <code>replicate_trials</code> remain direct aliases of <code>simulate_dataset</code>, <code>simulate_parameter_sweep</code>, and <code>replicate_trials</code>, respectively.</p>
 </section>
 <section id="loading-matching-saved-responses" class="level2">
 <h2 class="anchored" data-anchor-id="loading-matching-saved-responses">Loading matching saved responses</h2>
@@ -674,7 +683,7 @@ Omitted response fields: ['rec_itemids']</code></pre>
 <span id="cb8-6"><a href="#cb8-6" aria-label="6"></a></span>
 <span id="cb8-7"><a href="#cb8-7" aria-label="7"></a><span class="co"># When responses is None, run the simulation and save its responses and settings.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For <code>responses.h5</code>, settings are read from <code>responses.json</code>. The function returns <code>None</code> if either file is absent or a requested setting differs. Every requested field must be present, even when its expected value is <code>None</code>; extra saved fields are allowed. Older records may place <code>jaxcmr_version</code> and <code>jax_enable_x64</code> inside <code>implementation</code>. Top-level values take precedence.</p>
-<p>The helper does not modify the files or requested settings. Malformed JSON and errors reading matching response files propagate. Forced regeneration skips the loader, so broken old files do not prevent a fresh simulation. The fitting template also regenerates responses after a new fit. Model construction, simulation, output paths, saving and post-processing remain in the caller.</p>
+<p>The helper does not modify the files or requested settings. Malformed JSON and errors reading matching response files propagate. Forced regeneration skips the loader, so broken old files do not prevent a fresh simulation. After fitting, pass the saved fit to the simulation template to generate responses.</p>
 <p>Matching settings do not detect edits to data or model code at the same location. After those changes, request regeneration explicitly.</p>
 
 

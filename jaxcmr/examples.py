@@ -20,8 +20,19 @@ from jaxcmr.helpers import resolve_project_path
 
 # These selected repository files are also bundled with the installed package.
 _EXAMPLE_FILES = (
+    'data/Dupertuys2026.mat',
     'data/Dupertuys2026.h5',
+    'data/practice/CMR.json',
+    'data/practice/CMR_responses.h5',
+    'data/practice/CMR_responses.json',
+    'data/practice/eCMR_broad.json',
+    'data/practice/eCMR_broad_responses.h5',
+    'data/practice/eCMR_broad_responses.json',
+    'data/practice/eCMR_source_only.json',
+    'data/practice/eCMR_source_only_responses.h5',
+    'data/practice/eCMR_source_only_responses.json',
     'data/Dupertuys2026_semantic_distances.npy',
+    'data/Dupertuys2026_semantic_similarity.npy',
     'data/fits/Dupertuys2026_CMR_demo.json',
     'data/fits/Dupertuys2026_eCMR_source_only.json',
     'data/fits/Dupertuys2026_eCMR_broad.json',
@@ -75,7 +86,7 @@ def copy_example_inputs(
     Examples
     --------
     >>> from jaxcmr.examples import copy_example_inputs
-    >>> copy_example_inputs(["data/Dupertuys2026.h5"], base_dir="my-project")
+    >>> copy_example_inputs(["data/Dupertuys2026.mat"], base_dir="my-project")
     """
     base_path = (
         resolve_project_path(base_dir, Path.cwd())

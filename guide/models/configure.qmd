@@ -1,0 +1,88 @@
+---
+title: Configuring a model
+---
+
+A [model specification](index.qmd) determines how the model represents, learns and retrieves items. Its parameter settings determine which quantities to estimate from your observations. You only need to specify the settings you want to change.
+
+## Data requirements
+
+Each row of the [recall data](../overview/data.ipynb) describes one study list and the responses to that list.
+
+| Field | Contents |
+|---|---|
+| `subject`, `listLength` | Participant identifier and list length. |
+| `pres_itemnos` | Item codes within the list, beginning at one. Repeated presentations share a code. Use zero for padding. |
+| `recalls` | Study positions of correct, unrepeated recalls in output order, beginning at one. After the last recall fill unused positions with zeros. |
+| `pres_itemids` | Vocabulary identifiers in study order. Required for eCMR and whenever you supply [semantic similarities](semantics.qmd). |
+| `valence` | Required for eCMR. Use zero for neutral items and a nonzero value for emotional items. |
+
+Keep lists with no correct recalls. Their response rows contain only zeros. The first zero records termination, so there must be room for it whenever some items remain unrecalled.
+
+## Reading the parameter table
+
+Start with the default settings for a named model. The same three settings appear in [Fitting models](../templates/fitting.ipynb).
+
+```python
+model = "CMR"
+fixed = {}
+free = {}
+```
+
+A free parameter is estimated between its lower and upper bounds. A fixed parameter retains a specified value. A tied parameter takes its value from another parameter. An inactive parameter plays no part in this specification. Only free parameters count towards the number of estimates.
+
+## Fixing a parameter
+
+To examine recall without temporal context reinstatement after each response, set
+
+```python
+fixed = {"recall_drift_rate": 0}
+```
+
+For CMR this preserves the temporal cue present at the outset of recall. For eCMR it also prevents source context reinstatement because the two rates are tied by default. To keep source reinstatement free, add `free = {"emotion_recall_drift_rate": [0.01, 0.99]}`.
+
+## Estimating the probability of no recall {#initial-stopping}
+
+The default probability of stopping before the first recall is 0.001. If the proportion of lists with no correct responses is of interest, you can estimate that probability. It also sets the baseline for stopping after each recall.
+
+```python
+free = {"stop_probability_scale": [0.0001, 0.99]}
+```
+
+The [stopping rule](cmr.qmd#stopping) still estimates how strongly the relative support for recalled and unrecalled items affects the decision to continue. Increasing `stop_probability_growth` makes continuation more likely for a given support ratio.
+
+## Estimating two effects separately {#separate}
+
+In broad eCMR, the same parameter ordinarily governs the effects of emotion on learning from temporal context and from source context. To estimate the temporal effect independently, give it its own bounds.
+
+```python
+model = "eCMR_broad"
+fixed = {}
+free = {"temporal_emotion_scale": [0, 10]}
+```
+
+Each example is a separate configuration. A parameter can appear in only one of `fixed` and `free`. Removing the entry restores the model default. The named models always exclude repeated recalls. Whether emotion can enhance temporal learning distinguishes the two eCMR specifications.
+
+## Checking the specification
+
+The fitting procedure shows the effective settings before estimation. You can also inspect them in Python without starting a fit.
+
+```python
+from jaxcmr.specifications import configure_model, parameter_table
+
+config = configure_model(model, fixed=fixed, free=free)
+parameter_table(config)
+```
+
+This preview omits the matrix, so `semantic_scale` appears as inactive. To reproduce the fitting notebook’s parameter table, load the [ratings](semantics.qmd#supplying-the-matrix) and pass them to [`configure_model`](../reference/specifications.qmd) with the trial data.
+
+```python
+from jaxcmr import load_data, load_similarity
+
+path = "data/Dupertuys2026.mat"
+trials = load_data(path)
+ratings = load_similarity(path, field="semantic")
+config = configure_model(model, data=trials, similarity=ratings, fixed=fixed, free=free)
+parameter_table(config)
+```
+
+See [Running and adapting a template](../running-templates.qmd#search-settings) for search settings and saved results.

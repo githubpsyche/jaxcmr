@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-783a6b840786ce46c98f19c2221b36a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-2717f5f6840cf2555d580ba773d6015b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -280,6 +280,14 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Library Guide</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./analyses/index.html"> 
+<span class="menu-text">Analyses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./models/index.html"> 
+<span class="menu-text">Models</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./reference/index.html"> 
 <span class="menu-text">API Reference</span></a>
   </li>  
@@ -331,41 +339,42 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Computational models of memory describe how people learn and retrieve information. Implementing these models and comparing their predictions with experimental data can require substantial programming.</p>
-<p>jaxcmr is a Python package for computational memory research. It leverages a <a href="https://refactoring.guru/design-patterns/bridge">compositional design</a> and <a href="https://docs.jax.dev/en/latest/">JAX</a>’s support for just-in-time compilation, vectorization, and automatic differentiation to streamline data analysis and model development so researchers can explore more ideas in less time.</p>
-<p>If you use jaxcmr, please cite the paper [citation to be added].</p>
-<p>See the code repository for version <a href="https://github.com/githubpsyche/jaxcmr/releases">release notes</a>.</p>
-<!-- Proposed guide pages remain plain text until their content and URLs exist. -->
+<p>JAXCMR is a Python library for studying memory search. Use it to analyse what people recall and in what order, fit models of free recall and compare their predictions with observations.</p>
+<p>The <a href="./tutorials/data-preparation.html">data preparation tutorial</a> starts with three short lists. <a href="./tutorials/template-tour.html">From data to model comparison</a> follows a study from the first behavioural result to the choice of a model and the evaluation of its predictions.</p>
 <div class="homepage-contents" role="navigation" aria-label="Documentation contents">
 <ul>
 <li><a href="./installation.html" id="installation">Setup</a>
 <ul>
 <li><a href="./developer-setup.html">Local setup with VS Code</a></li>
-<li><a href="./colab-setup.html">Remote setup in your browser with Google Colab</a></li>
-<li><a href="./slurm-setup.html">Remote setup with VS Code on a Slurm cluster</a></li>
+<li><a href="./colab-setup.html">Google Colab</a></li>
+<li><a href="./slurm-setup.html">Slurm clusters</a></li>
 </ul></li>
-<li>Analyzing free-recall data
+<li><a href="./analyses/index.html">Behavioural analyses</a>
 <ul>
-<li>Preparing data</li>
-<li>Recall performance</li>
-<li>Recall order</li>
-<li>Comparing conditions</li>
+<li><a href="./analyses/recall.html">Recall by study and output position</a></li>
+<li><a href="./analyses/lag-crp.html">Lag-CRP</a> and <a href="./analyses/distance-crp.html">distance-CRP</a></li>
+<li><a href="./analyses/clustering.html">Temporal and distance clustering</a></li>
+<li><a href="./analyses/categories.html">Recall by category</a></li>
+<li><a href="./analyses/aggregation.html">Combining observations</a> and <a href="./analyses/intervals.html">confidence intervals</a></li>
 </ul></li>
-<li>Evaluating memory models
+<li><a href="./models/index.html">Models</a>
 <ul>
-<li>Configuring a model</li>
-<li>Fitting parameters</li>
-<li>Simulating recall</li>
-<li>Assessing predictions and comparing models</li>
+<li><a href="./models/configure.html">Configuring a model</a></li>
+<li><a href="./models/semantics.html">Semantic associations</a></li>
+<li><a href="./templates/fitting.html">Fitting</a> and <a href="./templates/simulation.html">simulation</a></li>
+<li><a href="./templates/parameter_shifting.html">Changing a parameter</a> and <a href="./templates/model_comparison.html">comparing models</a></li>
 </ul></li>
-<li>Developing memory models
+<li><a href="./templates.html">Templates</a>
 <ul>
-<li>Model structure</li>
-<li>Modifying model components</li>
-<li>Implementing new models</li>
-<li>Testing and validating models</li>
+<li><a href="./template-data.html">Example data and similarity ratings</a></li>
+<li><a href="./running-templates.html">Running and adapting a template</a></li>
 </ul></li>
-<li><a href="./templates.html">Examples and templates</a></li>
+<li><a href="./overview/index.html">Library Guide</a>
+<ul>
+<li><a href="./overview/data.html">Data</a> and <a href="./overview/analyses.html">recall analyses</a></li>
+<li><a href="./overview/models.html">Model structure</a> and <a href="./overview/components.html">components</a></li>
+<li><a href="./overview/losses.html">Likelihood</a>, <a href="./overview/fitting.html">fitting</a> and <a href="./overview/evaluation.html">evaluation</a></li>
+</ul></li>
 <li><a href="./reference/index.html">API Reference</a>
 <ul>
 <li><a href="reference/index.html#recall-data">Recall data</a></li>
@@ -375,7 +384,7 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="./reference/experimental.html">Experimental operations</a></li>
 </ul></li>
 <li><a href="./development.html">Contributing to JAXCMR</a></li>
-<li><a href="./references.html">References</a></li>
+<li><a href="./references.html">References</a> and <a href="https://github.com/githubpsyche/jaxcmr/releases">release notes</a></li>
 </ul>
 </div>
 

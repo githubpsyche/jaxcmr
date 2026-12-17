@@ -1,6 +1,6 @@
 from jaxcmr.dataset import make_dataset
 from jaxcmr.fitting import EvosaxDE, ScipyDE
-from jaxcmr.helpers import load_data
+from jaxcmr.helpers import load_data, load_similarity, save_data
 from jaxcmr.simulation import simulate_free_recall
 from jaxcmr.typing import (
     Array,
@@ -30,7 +30,9 @@ __all__ = [
     "ScipyDE",
     "__version__",
     "load_data",
+    "load_similarity",
     "make_dataset",
+    "save_data",
     "simulate_free_recall",
 ]
 

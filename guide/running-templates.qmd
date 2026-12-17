@@ -11,7 +11,7 @@ For your own study, supply the input files and give each run its own output fold
 
 ## Run in Colab
 
-Use **Open in Colab** on a template page, then save your own copy before editing.
+Use **Open in Colab** on a template page. You can save a copy to keep your edits.
 The [Colab setup guide](colab-setup.qmd) explains running cells, using your own
 files and keeping outputs between sessions.
 
@@ -41,7 +41,7 @@ root belongs to your research project; it is not the installed JAXCMR package di
 Absolute paths remain absolute, and `~` expands to your home directory. On Windows,
 `"C:/Users/Alex/my-study"` or `r"C:\Users\Alex\my-study"` works; avoid a partially
 specified drive path such as `"C:my-study"`. UNC paths are supported on Windows.
-Relative defaults such as `"data/Dupertuys2026.h5"` work on both platforms. An absolute
+Relative defaults such as `"data/Dupertuys2026.mat"` work on both platforms. An absolute
 path from another computer must be updated there.
 
 The input helper copies recognized relative example names into this same base on every platform. Custom files
@@ -49,15 +49,50 @@ remain your responsibility; selecting an absolute custom path does not download 
 example over it. Path resolution happens after parameter injection and does not
 change the process's working directory.
 
+## Choose the data and similarity ratings
+
+Use `data_path` for a modelling notebook or `data_paths` for a behavioural analysis. Both accept `.mat` and `.h5` files. You can compare observed responses in a MAT file with simulated responses in an HDF5 file.
+
+The default [Dupertuys file](template-data.qmd#choosing-a-similarity-matrix) includes four similarity matrices. Choose `similarity_field = "semantic"`, `"visual"`, `"emotional"` or `"overall"`. Fitting uses the ratings directly. The two distance analyses subtract each rating from one. To use your own file, enter the name of a field in its `similarity` structure or HDF5 group.
+
+For a separate NumPy file, set `similarity_path` in the fitting notebook or `distance_matrix_path` in a distance analysis. These inputs override the embedded ratings. For saved fits, keep the observation file originally used for estimation.
+
+## Fit one model
+
+Open [Fitting models](templates/fitting.ipynb) and [choose a specification](models/index.qmd). Set `data_path` and `model`. Use `similarity_path = None` if ratings are stored in the observation file or unavailable. The notebook tells you whether similarity will be used. Leave `fixed` and `free` empty to use all other defaults.
+
+With `fit_action = "fit_if_missing"` the notebook reuses a matching result if the inputs and settings agree. Check its convergence before using it. Choose `"estimate"` for a new search, changing `seed` for an independent run. The notebook keeps earlier fits under their original filenames. Choose `"inspect"` and supply `saved_fit_paths` to review a result without estimating parameters.
+
+### Choosing search settings {#search-settings}
+
+The named models use 64-bit calculations. The default search uses JAX to calculate gradients and SciPy to refine the parameter estimates. You can choose either procedure in the parameters cell.
+
+| `fit_alg_path` | Search with `fit_hyperparams = {}` |
+|---|---|
+| `"jaxcmr.fitting.ScipyTrustConstr"` (default for named models) | Screen 64 candidates in batches of 16. Select four starting points with a target separation of 0.1 in scaled coordinates. Allow up to 1,000 iterations per start. |
+| `"jaxcmr.fitting.ScipyDE"` | Run differential evolution three times with a population multiplier of 15, up to 1,000 generations per run and relative tolerance 0.0001. |
+
+The trust-region procedure uses BFGS curvature updates. Its gradient, step and barrier tolerances are $10^{-7}$, $10^{-12}$ and $10^{-10}$. It searches over $\exp(-k)$ for primacy decay. For initial sampling only, it uses $\log(1+x)$ for shared support, item support, primacy scale and choice sensitivity. Other free parameters use linear coordinates. Fixed and tied parameters are excluded from the search.
+
+These settings follow the regular CMR fitting investigation on individual participants with observed recall counts imposed. The template omits the benchmark time limits. The reliability of the search with other specifications, including the raw support ratio stopping rule, needs to be assessed for the data being analysed.
+
+Both procedures keep the best solution. Inspect convergence, the objectives across restarts and estimates near their bounds. The fit JSON records the search settings and diagnostics. The [fitting reference](reference/fitting.qmd) describes additional optimizer options. Custom model configurations default to differential evolution unless an algorithm is supplied.
+
+## Use the numeric results
+
+Each behavioural notebook displays the plotted summaries and saves two CSV files to `output_dir`. The participant table lets you calculate your own contrasts. Match participant identifiers across conditions before taking a difference. The summary table gives equal weight to finite participant scores. `n` counts those scores, and `low` and `high` are the confidence limits. An undefined measure stays missing. The two bounds for separate conditions do not give a confidence interval for their difference.
+
+See [Behavioural analyses](analyses/index.qmd) for the calculation behind each score and [Confidence intervals](analyses/intervals.qmd) for the resampling procedure.
+
+To rehearse the workflow, open [Temporal clustering](templates/lagrank.ipynb), run the default conditions and open `participant_ranks.csv`. Filter to Mixed and take the mean of the finite ranks. Match that value and its count to the Mixed row in `summary_intervals.csv` and to the plotted point. Choose another output directory when retaining a second analysis.
+
 ## Reuse fits and simulated responses {#saved-products-and-regeneration}
 
-Pass the fit JSON paths displayed by fitting to simulation, then supply the printed
-`simulation_paths` to model comparison or their values as analysis `data_paths`.
-The defaults continue to use the supplied examples until you replace them. For example,
-a one-model simulation job can use:
+For a pooled likelihood comparison, pass at least two compatible JSON records as `fit_paths` to [Model comparison](templates/model_comparison.ipynb). To include figures, run [Simulation](templates/simulation.ipynb) on those fits, supply the printed `simulation_paths` to model comparison and set `redo_figures = True`. The behavioural notebooks accept the response files as `data_paths`.
+The first default CMR fit gives the following input for simulation. Use the path printed by your own run if the name differs.
 
 ```python
-fit_paths = {"CMR": "results/fits/Dupertuys2026_CMR_demo_best_of_3.json"}
+fit_paths = {"CMR": "results/fits/Dupertuys2026_CMR_fit_best_of_4.json"}
 ```
 
 `output_dir` supplies default locations, but explicit directory settings take precedence:
@@ -69,7 +104,7 @@ fit_paths = {"CMR": "results/fits/Dupertuys2026_CMR_demo_best_of_3.json"}
 | Parameter shifting, model comparison and analyses | Explicit `figure_dir` overrides its default; summary tables use `output_dir`. |
 
 Give independent jobs distinct names or directories for every product they write.
-Choose `fit_action="inspect"` to read named records, or `"estimate"` to run the optimizer. To resume batch jobs, `"fit_if_missing"` estimates a model only when its destination file is missing. Give changed models or selections new destinations. Simulation can reuse matching responses with `redo_sims=False`. An empty `figure_str` displays plots without saving them.
+Keep each JSON with its input files. Simulation can reuse matching responses with `redo_sims=False`. An empty `figure_str` displays plots without saving them.
 
 The fitting notebook recalculates the objective at the saved parameters so you
 can compare it with the recorded value. If you edit data or model code in place,
@@ -77,8 +112,7 @@ give the run a new output location or regenerate the affected fits and simulatio
 
 You can also supply settings externally. [Quarto](https://quarto.org/docs/computations/parameters.html)
 and [Papermill](https://papermill.readthedocs.io/en/latest/usage-parameterize.html)
-use the same tagged cell. An override replaces a whole top-level value: to
-change one model, supply the complete `model_configs` dictionary for that work unit.
+use the same tagged cell. Change `model`, `fixed` and `free` for named specifications. For a custom factory, supply the full `model_configs` dictionary for that work unit. Named settings and `similarity_path` then have no effect.
 Use `fit_alg_path` and `fit_hyperparams` to select and configure the optimizer. Analysis
 templates accept a list of response files (`data_paths`) and a matching list of
 names (`data_labels`). Each trial query applies to every file.
@@ -107,17 +141,14 @@ In the bundled Dupertuys example, the `list_type` field codes mixed lists as 1,
 pure emotional lists as 2, and pure neutral lists as 3. The [SPC notebook](templates/spc.ipynb)
 starts with observed recall for each of those conditions. To overlay model
 predictions, supply the simulated response files alongside the observations.
-These settings include all three bundled models. For one model, keep its entry
-and the observed entry in both lists.
+For the first default CMR fit and its simulation, use
 
 ```python
 data_paths = [
-    "data/Dupertuys2026.h5",
-    "data/simulations/Dupertuys2026_CMR_demo_best_of_3.h5",
-    "data/simulations/Dupertuys2026_eCMR_source_only_demo_best_of_3.h5",
-    "data/simulations/Dupertuys2026_eCMR_broad_demo_best_of_3.h5",
+    "data/Dupertuys2026.mat",
+    "results/simulations/Dupertuys2026_CMR_fit_best_of_4.h5",
 ]
-data_labels = ["Observed", "CMR", "Source-only eCMR", "Broader eCMR"]
+data_labels = ["Observed", "CMR"]
 comparison = "datasets"
 ```
 
@@ -177,27 +208,16 @@ fitting runs that differ only in optimization seed and output folder:
 #| code-summary: "Prepare two fitting jobs without running them"
 
 from pathlib import Path
-from copy import deepcopy
 import nbformat
 import papermill as pm
-
-source = nbformat.read("templates/fitting.ipynb", as_version=4)
-defaults = {}
-parameter_cell = next(cell for cell in source.cells
-                      if "parameters" in cell.metadata.get("tags", []))
-# Evaluate only the parameter assignments, not the fitting procedure.
-exec(parameter_cell.source, defaults)
 
 jobs = Path("analyses/rendered")
 jobs.mkdir(parents=True, exist_ok=True)
 for seed in [0, 1]:
-    configs = deepcopy(defaults["model_configs"])
-    for config in configs.values():
-        config["seed"] = seed
     path = jobs / f"fitting_seed_{seed}.ipynb"
     prepared = pm.execute_notebook(
         "templates/fitting.ipynb", str(path),
-        parameters={"fit_action": "estimate", "model_configs": configs, "output_dir": f"results/fitting-seed-{seed}"},
+        parameters={"fit_action": "estimate", "model": "eCMR_source_only", "seed": seed, "fit_hyperparams": {}, "output_dir": f"results/fitting-seed-{seed}"},
         prepare_only=True,
     )
     # Stored example results are not results from this new job.
@@ -208,7 +228,7 @@ for seed in [0, 1]:
     nbformat.write(prepared, path)
 ```
 
-To prepare one model per job, pass a one-entry `model_configs` dictionary. Preserve the
+For another named model, change `model`. Custom jobs may pass a one-entry `model_configs` dictionary. Preserve the
 project's chosen job boundaries: a model collection does not require running every model in
 each scheduled job. Inspect the injected settings in each notebook. Execute one from the working
 folder with:
@@ -229,4 +249,4 @@ For participant jobs, the fitting template uses `pooled=False` and
 `subject_indices=[i]`, where `i` indexes the sorted participant IDs. Simulation
 and parameter exploration can instead vary seeds or parameter values. Choose
 the work unit around the scientific question and keep its inputs and outputs
-explicit. Fitting ends at the JSON record. Pass that file to the simulation template to generate responses.
+explicit. Each new fit produces a JSON record and two CSV files. Pass the JSON file to the simulation template to generate responses.

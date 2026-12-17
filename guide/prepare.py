@@ -2,10 +2,10 @@
 
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import sys
+from pathlib import Path
 
 GUIDE = Path(__file__).resolve().parent
 ROOT = GUIDE.parent
@@ -30,7 +30,7 @@ def notebook_code_options(*, update=False):
     project = (GUIDE / "_quarto.yml").read_text()
     defaults = yaml.safe_load(project)["format"]["html"]
     commands = yaml.safe_load((GUIDE / "_commands.yml").read_text())["format"]["html"]
-    names = re.findall(r"^\s*- ((?:templates|overview|tutorials)/[\w-]+\.ipynb)\s*$", project, re.M)
+    names = re.findall(r"^\s*- ((?:templates|overview|tutorials)/[\w-]+\.ipynb)\s*$", project, re.MULTILINE)
     for name in ["developer-setup.ipynb", *names]:
         path = (ROOT if name.startswith("templates/") else GUIDE) / name
         notebook = json.loads(path.read_bytes())
@@ -47,7 +47,7 @@ def notebook_code_options(*, update=False):
             block = yaml.safe_dump({key: expected[key]}, sort_keys=False)
             front, replaced = re.subn(
                 rf"^    {key}:[^\n]*\n(?:^      [^\n]*\n)*",
-                lambda _: indent(block, "    "), front, flags=re.M,
+                lambda _, block=block: indent(block, "    "), front, flags=re.MULTILINE,
             )
             if replaced != 1:
                 raise ValueError(f"Could not update {key} in {path}")
@@ -60,7 +60,7 @@ def stage():
     from jaxcmr.examples import _EXAMPLE_FILES
 
     guide = (GUIDE / "_quarto.yml").read_text(encoding="utf-8")
-    names = re.findall(r"^\s*- (templates/\w+\.ipynb)\s*$", guide, re.M)
+    names = re.findall(r"^\s*- (templates/\w+\.ipynb)\s*$", guide, re.MULTILINE)
     if not names:
         raise ValueError("No template pages found in guide/_quarto.yml.")
 
@@ -70,21 +70,15 @@ def stage():
     for name in names:
         raw = (ROOT / name).read_bytes()
         prepared[downloads / Path(name).name] = raw
-        notebook = json.loads(raw)
-        front = notebook["cells"][0]
-        source = "".join(front["source"])
-        link = ("      - text: Open in Colab\n"
-                "        icon: box-arrow-up-right\n"
-                f"        href: https://colab.research.google.com/github/githubpsyche/jaxcmr/blob/main/{name}\n"
-                "        target: _blank\n        rel: noopener\n")
-        source = source.rstrip().removesuffix("---") + link + "---\n"
-        front["source"] = source.splitlines(keepends=True)
-        prepared[GUIDE / name] = (json.dumps(notebook, ensure_ascii=False, indent=1) + "\n").encode()
+        prepared[GUIDE / name] = raw
 
-    for name in ["developer-setup.ipynb", *re.findall(r"^\s*- ((?:overview|tutorials)/[\w-]+\.ipynb)\s*$", guide, re.M)]:
+    for name in ["developer-setup.ipynb", *re.findall(r"^\s*- ((?:overview|tutorials)/[\w-]+\.ipynb)\s*$", guide, re.MULTILINE)]:
         prepared[downloads / name] = (GUIDE / name).read_bytes()
     for source in (GUIDE / "examples").glob("*.ipynb"):
         prepared[downloads / "examples" / source.name] = source.read_bytes()
+    for result in (GUIDE / "examples/results").glob("*/*"):
+        if result.suffix in (".csv", ".json"):
+            prepared[GUIDE / "templates" / result.relative_to(GUIDE / "examples")] = result.read_bytes()
     for name in _EXAMPLE_FILES:
         raw = (ROOT / name).read_bytes()
         prepared[GUIDE / "templates" / name] = raw
@@ -247,11 +241,59 @@ def prepare_references(inputs: set[str] | None = None) -> None:
         print(f"Prepared API reference: {page.relative_to(GUIDE)}")
 
 
+def prepare_models():
+    """Generate both the selection table and each parameter reference."""
+    from jaxcmr.specifications import get_model_spec, list_models
+    from jaxcmr.specifications.registry import EPS
+
+    output = GUIDE / "models"
+    catalog = ["| Specification | Assumption about memory search |", "|---|---|"]
+    for name in list_models().model:
+        spec = get_model_spec(name)
+        key = (
+            "A free parameter is estimated within the range shown. "
+            "A fixed parameter keeps its stated value."
+        )
+        if any(isinstance(p.default, str) for p in spec.parameters):
+            key += " A tied parameter takes the value of another parameter."
+        key += " An inactive parameter has no effect on recall."
+        rows = [
+            key,
+            "",
+            (
+                "In the table, ε (epsilon) is 2⁻⁵², about 2.22 × 10⁻¹⁶. "
+                "The range ε to 1 − ε keeps estimates strictly between zero and one."
+            ),
+            "",
+            "| Parameter | Symbol | Default | Interpretation |",
+            "|----------------|-----|-----------|------------------|",
+        ]
+        for p in spec.parameters:
+            default = p.default
+            if isinstance(default, tuple):
+                lower = "ε" if default[0] == EPS else f"{default[0]:g}"
+                upper = "1 − ε" if default[1] == 1 - EPS else f"{default[1]:g}"
+                status = f"Free, {lower} to {upper}"
+                if p.name == "semantic_scale":
+                    status += " with a matrix, inactive otherwise"
+            elif isinstance(default, str):
+                status = f"Tied to `{default}`"
+            elif default is None:
+                status = "Inactive"
+            else:
+                status = f"Fixed at `{default}`"
+            rows.append(f"| `{p.name}` | {p.symbol} | {status} | {p.meaning} |")
+        catalog.append(f"| [`{name}`]({spec.page}.qmd) | {spec.description} |")
+        (output / f"_{spec.page}.md").write_text("\n".join(rows) + "\n")
+    (output / "_inventory.md").write_text("\n".join(catalog) + "\n")
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--sync-notebook-format"]:
         notebook_code_options(update=True)
         sys.exit()
     os.chdir(GUIDE)
+    prepare_models()
     inputs = set(os.environ.get("QUARTO_PROJECT_INPUT_FILES", "").splitlines())
     full_render = os.environ.get("QUARTO_PROJECT_RENDER_ALL") == "1"
     if full_render or not inputs or inputs & {"index.ipynb", "reference/index.qmd"}:

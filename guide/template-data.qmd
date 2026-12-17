@@ -63,13 +63,27 @@ the fixed-length analyses identify and exclude that record.
 
 Study positions and item identities are different: a recall code of 3 points to
 the third study slot, whose global picture identifier is found in `pres_itemids`.
-The supplied distance matrix is indexed by global identifier minus one. Its
-missing entries are outside the within-list comparisons used here; every
-within-list pair required by the semantic examples has a finite distance.
+
+## Choosing a similarity matrix
+
+[Dupertuys2026.mat](templates/data/Dupertuys2026.mat) contains the observations and four sets of ratings. Choose one in the fitting, distance clustering or distance-CRP notebook by changing `similarity_field`. The default is `"semantic"`.
+
+| Field | What the judges compared | MATLAB variable |
+| --- | --- | --- |
+| `"semantic"` | The meaning of the photographs | `similarity.semantic` |
+| `"emotional"` | The feelings they evoked | `similarity.emotional` |
+| `"visual"` | Their appearance | `similarity.visual` |
+| `"overall"` | Their overall similarity | `similarity.overall` |
+
+The original exports contained the same ratings in each of eight list folders. Each matrix preserves the original picture IDs, so it has 73 rows and columns for the 48 pictures. All 408 distinct pairs of photographs studied together have ratings in every matrix. Unrated pairs and unused IDs remain missing (`NaN`).
+
+The model uses the selected similarities directly. The distance analyses use one minus similarity, so smaller distances indicate more similar pictures. When comparing several files, the distance notebooks use the ratings from the first file throughout. The picture IDs must have the same meaning across files.
+
+## Which lists enter each analysis?
 
 Selections are made in notebook cells and leave the source file unchanged:
 
-- **Fitting and pooled model comparison:** all 492 lists and all conditions.
+- Fitting uses all 492 lists by default. Pooled comparison uses the observations recorded in the supplied fits.
 - **SPC, PNR, stopping and temporal organization:** the 491 complete twelve-item
   lists.
 - **Conditional response probability by item distance:** the 246 mixed lists, using the supplied distance matrix.
@@ -77,11 +91,19 @@ Selections are made in notebook cells and leave the source file unchanged:
 - **Category recall rate:** all conditions, with valid-item denominators.
 - **Category SPC and category-CRP:** mixed lists by default.
 
-Plots summarize each participant's selected lists before averaging across
-participants. Error bars describe bootstrap intervals for those participant
-summaries. Some bins have no variation or no defined values, so the current
-plotters can report that a bootstrap interval is undefined; this does not turn
-an unavailable category or transition into a zero-valued observation.
+Each participant with a defined score at a given point receives [equal weight](analyses/aggregation.qmd). When fewer than two people contribute, the [confidence limits](analyses/intervals.qmd) are blank. When two or more people contribute identical scores, both limits equal the mean. For example, the first point on the mixed-list stopping curve is zero for all 123 participants.
+
+## Archived practice fits
+
+For these records, choose `data_path = "data/Dupertuys2026.h5"`. The saved fits record that file and its checksum.
+
+These older records used the corrected observations and semantic ratings. They imposed the observed recall count, ran just two generations of differential evolution and did not converge. The saved responses contain one simulation per list. Use these files only to inspect the earlier procedure. They do not represent the [current named specifications](models/index.qmd).
+
+| Model | Fit | Responses | Simulation settings |
+|---|---|---|---|
+| `CMR` | [JSON](templates/data/practice/CMR.json) | [HDF5](templates/data/practice/CMR_responses.h5) | [JSON](templates/data/practice/CMR_responses.json) |
+| `eCMR_source_only` | [JSON](templates/data/practice/eCMR_source_only.json) | [HDF5](templates/data/practice/eCMR_source_only_responses.h5) | [JSON](templates/data/practice/eCMR_source_only_responses.json) |
+| `eCMR_broad` | [JSON](templates/data/practice/eCMR_broad.json) | [HDF5](templates/data/practice/eCMR_broad_responses.h5) | [JSON](templates/data/practice/eCMR_broad_responses.json) |
 
 ## Download the shared inputs
 
@@ -91,7 +113,9 @@ The links below are available if you want to inspect or download individual file
 
 | Input | Save inside your working folder as |
 |---|---|
-| [Observations](templates/data/Dupertuys2026.h5) | `data/Dupertuys2026.h5` |
+| [Observations and all four similarity matrices (default)](templates/data/Dupertuys2026.mat) | `data/Dupertuys2026.mat` |
+| [Original HDF5 observations for archived fits](templates/data/Dupertuys2026.h5) | `data/Dupertuys2026.h5` |
+| [Semantic similarities for fitting](templates/data/Dupertuys2026_semantic_similarity.npy) | `data/Dupertuys2026_semantic_similarity.npy` |
 | [Semantic distances](templates/data/Dupertuys2026_semantic_distances.npy) | `data/Dupertuys2026_semantic_distances.npy` |
 | [CMR demonstration fit](templates/data/fits/Dupertuys2026_CMR_demo.json) | `data/fits/Dupertuys2026_CMR_demo.json` |
 | [Source-only eCMR fit](templates/data/fits/Dupertuys2026_eCMR_source_only.json) | `data/fits/Dupertuys2026_eCMR_source_only.json` |
@@ -105,24 +129,17 @@ The links below are available if you want to inspect or download individual file
 
 The observations and distance matrix describe the war-photo-recall experiment.
 The [example-fit methods](templates/data/fits/README.md) identify the models,
-searches and assumptions behind the three supplied fit records. Response examples
+searches and assumptions behind the three historical fit records. Response examples
 were generated with ten repetitions per selected list and seed 1. Their JSON
 files record the parameters, selections and simulation settings. These are saved
 inputs to analysis: analysis notebooks do not fit or simulate when an input is missing.
 
-## The example models
+## Historical demonstration files
 
-The example collection estimates nine continuous CMR parameters and ten for each eCMR
-variant, using the same observations and termination-excluded likelihood. The two eCMR
-specifications differ in whether emotional modulation also affects temporal association learning.
-The default simulator conditions on observed recall counts. Recall length, stopping distributions
-and pure-list category totals therefore are imposed; mixed-list category allocation and recall
-organization can vary.
+The files under `data/fits` and `data/simulations` are **historical examples**. They predate a valence alignment correction and the correction to participant 80’s seventh response. They omit the semantic cue. Fit the [named models](models/index.qmd) on the corrected observations and regenerate predictions for a new comparison.
 
-Simulation and parameter shifting start from the supplied fits without optimization. The latter
-includes encoding-drift sweeps and a separate controlled temporal-emotional-modulation switch.
-Model comparison consumes the saved fits and responses. Its results describe pooled solutions,
-not independent participant estimates. Each procedure remains configurable for other inputs,
-models and scientific questions.
+These earlier fits estimated nine parameters for CMR and ten for each eCMR specification. The likelihood omitted termination and the simulator reproduced the observed number of recalls on each list. Measures of recall order could vary across simulations, but the total number of recalls could not.
+
+Current [named specifications](models/index.qmd) estimate a stopping parameter, include termination in the likelihood and generate recall counts during simulation. Keep each saved fit with the observations and simulation settings used to produce it.
 
 Open the [template catalog](templates.qmd) to choose an analysis or model.
