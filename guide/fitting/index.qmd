@@ -1,0 +1,47 @@
+---
+title: Estimating parameters
+---
+
+How much of the context of a word comes back to mind when someone recalls it? In CMR the parameter `recall_drift_rate` controls how much that context changes the cue for the next recall. We can estimate it by trying different values and asking how well the model accounts for the observations.
+
+A fit specifies which observations to explain, which parameters can vary and how to measure agreement. The [fitting notebook](../templates/fitting.ipynb) shows the resulting parameter table before searching for estimates.
+
+## Select the lists {#selection}
+
+A trial is one participant studying one list and attempting to recall it. `trial_query` chooses whole lists. For the [war photograph study](../template-data.qmd), `trial_query = None` includes all 492 lists. The settings below select the 246 lists that contain both emotional and neutral pictures.
+
+```python
+data_path = "data/Dupertuys2026.mat"
+trial_query = "data['list_type'] == 1"
+pooled = True
+model = "eCMR_source_only"
+fixed = {}
+free = {}
+```
+
+For your own study, use a field in your [data file](../data/index.qmd). Check the number of lists and participants after selection. Excluding lists with no correct responses would remove evidence about how often recall fails to begin.
+
+## Fit everyone together or each person separately
+
+With `pooled = True`, one set of parameter values must account for all the selected lists. The results use `subject = -1` for this pooled fit. With sequence likelihood, each list adds to the total score. Participants with more lists can contribute more. For behavioural fitting, the measures are calculated across the pooled lists.
+
+With `pooled = False`, the search is repeated for each participant using only their lists. You can examine individual differences, but estimates may be poorly constrained when each person has studied only a few lists. Averaging individual estimates generally gives a different answer from fitting everyone together.
+
+## Choose what can vary
+
+[Choose a model](../models/index.qmd) and check its parameter table. Empty `fixed` and `free` dictionaries keep its defaults. For example, if a similarity matrix is present, the model ordinarily estimates the contribution of similarity. Setting `fixed = {"semantic_scale": 0}` removes that contribution. These are separate fits. See [Configuring a model](../models/configure.qmd) to change bounds or estimate two effects independently.
+
+## Decide what counts as a good fit
+
+The *loss* measures how poorly a set of parameter values accounts for the observations. A smaller loss means a closer fit. The search tries different values and keeps the set with the smallest loss it found.
+
+| Aim | Setting in the fitting notebook | What the search minimises |
+|---|---|---|
+| Account for each observed response and the end of recall | `fitting_criterion = "likelihood"` | [Negative log likelihood](likelihood.qmd) of the observed sequences |
+| Reproduce particular patterns such as the distribution of recall totals | `fitting_criterion = "mse"` | [Mean squared error](behaviour.qmd) between observed and simulated measures |
+
+`fitting_criterion = None` selects likelihood for CMR, both eCMR specifications and simplified CMR3. Monitored CMR2 and CMR3 use behavioural fitting because some retrievals go unreported.
+
+The [search settings](optimization.qmd) determine how the notebook looks for a solution. [Interpreting fit results](results.qmd) explains how to inspect an existing fit and use its estimates for simulation.
+
+[Open the fitting notebook](../templates/fitting.ipynb) · [Fitting in Python](../overview/fitting.ipynb) · [Fitting functions](../reference/fitting.qmd)

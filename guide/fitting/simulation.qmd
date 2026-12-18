@@ -1,0 +1,37 @@
+---
+title: Simulating recall
+---
+
+If the same people studied the same lists again, which words would the fitted model predict they would remember? In a simulation, the model studies the words in their original order and generates its own responses. Each word that comes to mind changes the cue for the next one.
+
+## Choose the study lists and fit
+
+Open [Simulation](../templates/simulation.ipynb) with the original data and the JSON record from [fitting](results.qmd). The [four saved plots](../templates/simulation.ipynb#example-results) use the following settings with the [supplied CMR fit](../template-data.qmd#simulation-example). For your own fit, substitute the paths to your observations and fit record.
+
+```python
+data_path = "data/Dupertuys2026.mat"
+fit_paths = {"CMR": "data/examples/Dupertuys2026_CMR_fit_best_of_4.json"}
+trial_query = None
+experiment_count = 10
+simulation_seed = 1
+```
+
+The label in `fit_paths` identifies the fit in your results. The file supplies the model and estimates. A pooled fit uses the same parameter values for everyone. Individual fits use each participant’s estimates. Keep the original similarity input available.
+
+Here `trial_query = None` uses the selection from the fit. A different selection can test predictions for another condition. `analysis_trial_query` separately controls which lists appear in the figures. The example figures use lists with no unused study positions. Check that choice if your lists vary in length.
+
+## What varies across repetitions?
+
+`experiment_count = 10` generates ten recall sequences per selected list. The study order, participant identifier and parameters stay the same. The choices during recall vary. Increasing the number of repetitions makes it easier to distinguish a consistent prediction from chance variation in the simulations. It leaves the [number of participants](../analyses/aggregation.qmd#compare-observations-with-simulations) unchanged.
+
+The current named fits predict when recall stops, including the possibility of no correct reports. Some [older fits](../template-data.qmd#historical-demonstration-files) impose the participant’s recall count. Use those simulations to study recall order given the count. Agreement on the number recalled is guaranteed in that case.
+
+Ordinary simulations begin each list with a fresh memory. [Recall across lists](../models/sessions.qmd) describes the experimental procedure for carrying context and learning forward.
+
+## Analyse the simulated responses
+
+The notebook writes a `.h5` file of responses and a matching JSON file describing the simulation. Keep them together. Set `redo_sims = False` to reuse simulations with the same settings. If you replaced a file at the same path, set `redo_sims = True` and choose a new `simulation_dir` to keep both runs. To see how much the predictions vary, use another `simulation_seed` and a separate output folder.
+
+Supply the observed and simulated files together to a [behavioural template](../templates.qmd). The [serial position example](../running-templates.qmd#spc-model-inputs) shows the settings. [Evaluating behavioural predictions](../evaluation/index.qmd) walks through interpreting the differences.
+
+[Simulation in Python](../overview/simulation.ipynb) · [Simulation API](../reference/simulation.qmd)

@@ -16,14 +16,21 @@ template-questions:
   fitting: Which parameter values best fit the observed recalls?
   simulation: What recall sequences does a fitted model predict for the studied lists?
   parameter_shifting: How do predictions change when you vary a fitted parameter?
+  leave_one_out: How well do the other participants predict the recall sequences of a new participant?
   model_comparison: How do models fitted to the same pooled data compare on likelihood, AIC, and recall behavior?
 ---
 
-Each template is a reusable analysis. Set the inputs in its parameters cell or supply them from a batch job. Behavioural templates include results for the example data. For simulation, parameter shifting and model comparison, supply the JSON files saved by fitting.
+Each template is a reusable analysis. Set the inputs in its parameters cell or supply them from a batch job. Open a notebook to inspect the example outputs, then run it with your own settings. Leave-one-participant-out prediction requires a new fit for each participant and has no saved example results.
+
+[View fitted parameters](templates/fitting.ipynb#example-results) · [Simulation plots](templates/simulation.ipynb#example-results) · [Parameter shifts](templates/parameter_shifting.ipynb#example-results) · [Likelihoods and AIC](templates/model_comparison.ipynb#example-results)
+
+[Download the example inputs](downloads/JAXCMR-example-inputs.zip){download=""} · [Which file goes where?](template-data.qmd#simulation-example)
 
 [How the scores are calculated](analyses/index.qmd) · [Confidence intervals](analyses/intervals.qmd)
 
-[Choose a model](models/index.qmd) · [About the example data](template-data.qmd) · [Running and adapting a template](running-templates.qmd)
+[Choose a model](models/index.qmd) · [Estimate parameters](fitting/index.qmd) · [Evaluate predictions](evaluation/index.qmd)
+
+[Example data](template-data.qmd) · [Running and adapting a template](running-templates.qmd) · [Batch execution](batch.qmd)
 
 {{< include _template-index.qmd >}}
 
@@ -32,8 +39,8 @@ Each template is a reusable analysis. Set the inputs in its parameters cell or s
 const templateGuideSections = {
   "template-data.html": ["the-experiment", "the-data-used-in-the-templates", "download-the-shared-inputs"],
   "running-templates.html": ["from-a-template-to-a-run", "run-in-colab", "paths-and-working-directories",
-    "saved-products-and-regeneration", "execute-a-report-with-quarto", "prepare-independent-jobs-with-papermill",
-    "adapting-a-procedure", "spc-model-inputs"]
+    "saved-products-and-regeneration", "adapting-a-procedure", "spc-model-inputs"],
+  "batch.html": ["execute-a-report-with-quarto", "prepare-independent-jobs-with-papermill"]
 };
 function followMovedSection() {
   for (const [page, sections] of Object.entries(templateGuideSections)) {

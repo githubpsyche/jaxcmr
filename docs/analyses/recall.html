@@ -49,9 +49,12 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4549b6558fff88c68806ee06fb4aabe9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-144cce2bf8a5db5504411f86ab80b291.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4549b6558fff88c68806ee06fb4aabe9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -256,7 +259,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
@@ -270,15 +273,11 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../installation.html"> 
-<span class="menu-text">Setup</span></a>
+<span class="menu-text">Get started</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../tutorials/data-preparation.html"> 
-<span class="menu-text">Tutorials</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../overview/index.html"> 
-<span class="menu-text">Library Guide</span></a>
+    <a class="nav-link" href="../data/index.html">
+<span class="menu-text">Data</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../analyses/index.html" aria-current="page"> 
@@ -289,13 +288,21 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Models</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../reference/index.html"> 
-<span class="menu-text">API Reference</span></a>
+    <a class="nav-link" href="../fitting/index.html">
+<span class="menu-text">Fitting &amp; simulation</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../evaluation/index.html">
+<span class="menu-text">Evaluation</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../templates.html"> 
 <span class="menu-text">Templates</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../overview/index.html">
+<span class="menu-text">Library Guide</span></a>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -451,23 +458,43 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>The same observations answer three questions. In each case the notebook first calculates the participant’s curve, then <a href="../analyses/aggregation.html">averages across participants</a> and <a href="../analyses/intervals.html">estimates an interval</a> at each point.</p>
+<p>The same observations answer three questions. The figures show each calculation on mixed lists of emotional and neutral photographs from the <a href="../template-data.html">Dupertuys study</a>. In each case the notebook first calculates the participant’s curve, then <a href="../analyses/aggregation.html">averages across participants</a>. The bars show <a href="../analyses/intervals.html">95% confidence intervals</a> for the means.</p>
 <section id="spc" class="level2">
 <h2 class="anchored" data-anchor-id="spc">Was the item recalled?</h2>
 <p>The serial position curve (SPC) gives the probability of recalling each studied item at any time. The first item was recalled on lists 1 and 2. Its probability is 2/3, even though it came to mind first only once.</p>
+<div id="fig-spc" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Serial position curve for twelve photographs. Recall is highest at study position one and ranges from about 60% to 66% across the remaining positions.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../templates/results/spc/example.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The mean recall probability for the first photograph on mixed lists was 72.0%. A recall at any output position counts."><img src="../templates/results/spc/example.png" class="img-fluid figure-img" alt="Serial position curve for twelve photographs. Recall is highest at study position one and ranges from about 60% to 66% across the remaining positions."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The mean recall probability for the first photograph on mixed lists was 72.0%. A recall at any output position counts.
+</figcaption>
+</figure>
+</div>
 <p>The denominator at a position counts lists with an item there. Padding contributes nothing. With <code>complete_lists_only = True</code> the template selects complete lists. If shorter lists are included, fewer lists can contribute at later positions. Recalling a repeated study item once credits every eligible presentation. Repeating the response adds no credit.</p>
 <p><a href="../templates/spc.html">SPC notebook</a> · <a href="../reference/analyses-spc.html">Calculation</a> · <a href="../templates/results/spc/participant_spc.csv">Participant table</a></p>
 </section>
 <section id="nth" class="level2">
 <h2 class="anchored" data-anchor-id="nth">Which item supplied the nth response?</h2>
 <p>Set <code>output_positions = [0]</code> for the first response or <code>[1]</code> for the second. The output CSV numbers these responses 1 and 2.</p>
+<div id="fig-pnr" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Probability of first recall by study position. The curve peaks at the first photograph, falls in the middle of the list and rises again towards the end.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pnr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../templates/results/pnr/example.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Here we count only the first response on the same mixed lists. Participants started with the first photograph 33.7% of the time and the last photograph 11.4% of the time."><img src="../templates/results/pnr/example.png" class="img-fluid figure-img" alt="Probability of first recall by study position. The curve peaks at the first photograph, falls in the middle of the list and rises again towards the end."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pnr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Here we count only the first response on the same mixed lists. Participants started with the first photograph 33.7% of the time and the last photograph 11.4% of the time.
+</figcaption>
+</figure>
+</div>
 <p>To calculate the probability that the <strong>first study item</strong> was recalled <strong>second</strong>, consider the three lists above.</p>
 <ul>
 <li>On list 1, A was available and recalled second.</li>
 <li>On list 2, A was recalled first, so it was unavailable.</li>
 <li>On list 3, A was available but the participant stopped after B.</li>
 </ul>
-<p>The plotted probability is 1/2. A list can contribute to the denominator even if the participant stops before the chosen response. The numerator credits each study position of the item recalled at that output. Set <code>size</code> high enough to include all presentations of a repeated item.</p>
+<p>In the three-list example, the probability is 1/2. A list can contribute to the denominator even if the participant stops before the chosen response. The numerator credits each study position of the item recalled at that output. Set <code>size</code> high enough to include all presentations of a repeated item.</p>
 <p>The plot uses <code>conditional_pnr_with_repeats</code> within each participant. Calling <code>pnr</code> directly divides by all selected lists and would give 1/3 in this example. For the first response on complete lists the denominators agree.</p>
 <p><a href="../templates/pnr.html">PNR notebook</a> · <a href="../reference/analyses-pnr.html">Calculations</a> · <a href="../templates/results/pnr/participant_pnr.csv">Participant table</a></p>
 </section>
@@ -501,7 +528,18 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>A list with no recalls contributes a stop at output position 1. The final bin includes sequences that fill every available recording slot. For those lists we do not observe exactly when the participant would have stopped. The plot shades that bin and the CSV identifies it with <code>terminal_bin</code>. A final conditional probability of one can arise solely from the recording limit.</p>
+<div id="fig-termination-probability" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Conditional stopping probability starts at zero and rises to 44.6% after ten recalls. The final shaded bin reaches 100% because of the recording limit.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-termination-probability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../templates/results/termination_probability/example.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Among mixed lists that reached six recalls, the mean probability of stopping there was 19.8%. The shaded bin groups lists with 11 or more responses."><img src="../templates/results/termination_probability/example.png" class="img-fluid figure-img" alt="Conditional stopping probability starts at zero and rises to 44.6% after ten recalls. The final shaded bin reaches 100% because of the recording limit." width="620"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-termination-probability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Among mixed lists that reached six recalls, the mean probability of stopping there was 19.8%. The shaded bin groups lists with 11 or more responses.
+</figcaption>
+</figure>
+</div>
 <p><a href="../templates/termination_probability.html">Stopping notebook</a> · <a href="../reference/analyses-termination_probability.html">Calculation</a> · <a href="../templates/results/termination_probability/participant_termination_probability.csv">Participant table</a></p>
+<p><a href="../overview/analyses.html">Recall analyses in Python</a> · <a href="../reference/analyses.html">Analysis API</a></p>
 
 
 </section>
@@ -1095,6 +1133,38 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      }
+    });
+
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+
+  };
+
+})();
+          </script>
 
 
 

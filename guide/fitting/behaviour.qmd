@@ -1,0 +1,43 @@
+---
+title: Fitting behavioural measures
+---
+
+Two participants can remember the same number of items in very different orders. A fit to recall totals alone treats those outcomes alike. If the order matters to your question, include a measure of order or reserve one for an [additional test of the model](../evaluation/index.qmd).
+
+## Choose the measures {#behavioural-fitting}
+
+Suppose you want to explain both where recalled items appeared in the list and how many words people recalled. Set the following in [Fitting models](../templates/fitting.ipynb).
+
+```python
+fitting_criterion = "mse"
+mse_weights = {"spc": 1, "recall_count": 1}
+simulation_count = 20
+simulation_seed = 0
+```
+
+The notebook simulates each selected list `simulation_count` times for each candidate set of parameter values. The model decides when to stop, including on lists where the participant recalled nothing. Using the same random draws across candidates makes the comparison reproducible. Check sensitivity to the number of simulations and the seed before interpreting a fit.
+
+| Measure | Observed and simulated values compared |
+|---|---|
+| `spc` | Probability of recall at each study position |
+| `first_recall` | Probability of beginning recall at each study position |
+| `recall_count` | Proportion of lists at each recall total, starting at zero |
+| `lag_crp` | Conditional response probability at each lag |
+| `temporal_clustering` | Mean of defined list-level temporal ranks |
+| `valence_recall` | Proportion of studied items recalled within each sign of `valence` |
+
+## Calculate the error
+
+Calculate each measure across the lists in a fit. A pooled fit combines lists before calculating the measure. For each measure, average the squared differences over positions or bins with a defined observation. A missing prediction for such a bin or an entirely undefined target invalidates the candidate. Take the weighted mean of the resulting errors. In the example, the two measures have equal influence regardless of the number of bins. Lower error means closer agreement on these measures. The CSV reports the weighted contributions. Log likelihood and AIC do not apply to MSE fits.
+
+For example, suppose the observed probabilities for two study positions are 0.6 and 0.4 and the model predicts 0.5 for both. The mean squared error (MSE) for those positions is $(0.1^2 + 0.1^2)/2 = 0.01$. If the MSE for the recall totals is 0.03, equal weights give $(0.01 + 0.03)/2 = 0.02$. Giving recall totals twice the weight gives $(0.01 + 2 \times 0.03)/3$, about 0.023.
+
+## Check what the fitted score represents
+
+The defaults give equal weight to `spc`, `first_recall` and `recall_count`, with 20 simulations per list and `simulation_seed = 1`. The example above changes both the measures and the seed. Supply positive weights for the measures you want. Omit the others. A measure with larger numerical errors can still dominate the score. Examine each contribution and inspect the predictions in their original units.
+
+With pooled fitting, [averaging participant scores](../analyses/aggregation.qmd) for a plot can give a different result from pooling lists to calculate MSE. For example, two participants with different numbers of opportunities at a lag contribute equally to the plotted mean if both have a defined score. The pooled lag probability gives more weight to the participant with more opportunities.
+
+Report the selected lists, grouping, measures, weights, simulations per list and random seed. For [monitored models](../models/cmr3-monitored.qmd), the measures describe reported responses. A withheld retrieval can influence the next response without appearing in the scored data.
+
+[Fitting notebook](../templates/fitting.ipynb) · [Loss functions in Python](../overview/losses.ipynb) · [MSE API](../reference/loss-mse.qmd)

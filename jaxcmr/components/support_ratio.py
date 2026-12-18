@@ -118,3 +118,26 @@ class RawSupportRatioRelativeChoice(Pytree):
         )
         weights = model.candidate_weights(model.studied & model.recallable, self.sensitivity)
         return _probabilities_with_stop(stop, weights)
+
+
+class RetrievedSupportRatioRelativeChoice(Pytree):
+    """Stop by retrieval history and temporarily suppress retrieved items.
+
+    Raw support compares items yet to come to mind with those already
+    retrieved. Both groups can win another retrieval competition.
+    """
+
+    def __init__(self, list_length: int, parameters: Parameters) -> None:
+        self.scale = parameters["stop_probability_scale"]
+        self.growth = parameters["stop_probability_growth"]
+        self.sensitivity = parameters["choice_sensitivity"]
+
+    def outcome_probabilities(self, model) -> Float[Array, " outcomes"]:
+        """Weight repeated retrievals after computing the stopping probability."""
+        memory = model.memory
+        stop = raw_support_ratio_stop_probability(
+            memory.item_evidence(), memory.studied, ~model.retrieved,
+            scale=self.scale, growth=self.growth, is_active=model.is_active,
+        )
+        weights = memory.candidate_weights(memory.studied, self.sensitivity)
+        return _probabilities_with_stop(stop, weights / (1 + model.suppression))

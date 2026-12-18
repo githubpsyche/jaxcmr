@@ -1,0 +1,37 @@
+---
+title: Similarity matrices
+---
+
+If a participant recalls *apple*, is *pear* likely to come to mind next? A similarity matrix gives one rating for each pair of items. The row identifies the item that just came to mind. The column identifies the item it might cue.
+
+## Match the ratings to the items
+
+Use the same item identifiers in `pres_itemids` and on both axes of the matrix. In the [three-list example](index.qmd), *apple*, *pear*, *hammer* and *cup* have IDs 1 to 4. Here are illustrative ratings on a scale from 0 to 1. The rating for *apple* and *pear* is 0.8, even on a list where *apple* appeared third.
+
+```matlab
+similarity = struct();
+similarity.semantic = [1.0 0.8 0.1 0.2
+                       0.8 1.0 0.1 0.2
+                       0.1 0.1 1.0 0.3
+                       0.2 0.2 0.3 1.0];
+save('lists.mat', 'data', 'similarity');
+```
+
+Run this after adding `data.pres_itemids` in the previous example. The matrix must be square and large enough for the largest ID. For fitting, supply a finite value in both directions for every pair of distinct items studied together. Padding has no row or column. Keep the original numbering when selecting a subset of lists.
+
+## Choose a matrix
+
+Give each set of ratings its own name. For instance, add `similarity.visual` before saving if you also have ratings of visual similarity. Select those ratings with `similarity_field = "visual"`. The [war photograph data](../template-data.qmd#choosing-a-similarity-matrix) illustrate four alternatives.
+
+| Source | Fitting | Distance analyses |
+|---|---|---|
+| MATLAB `similarity.semantic` or HDF5 `/similarity/semantic` | Use the selected similarities directly. | Subtract each similarity in the first data file from 1. |
+| Separate NumPy file | Set `similarity_path` to a matrix of similarities. | Set `distance_matrix_path` to a matrix of distances. |
+
+An external matrix takes precedence over embedded ratings. In distance-CRP, supplying `features_path` instead calculates distances from those features. Leave the external paths at `None` to use embedded ratings. For observed and simulated data use the same vocabulary. A high similarity means close neighbours. A high distance means distant neighbours. If your ratings need a different conversion, supply the distances directly.
+
+## Use the ratings
+
+The [semantic cue](../models/semantics.qmd) influences retrieval after the first item comes to mind. You can also analyse transitions by [distance](../analyses/distance-crp.qmd) or [rank](../analyses/clustering.qmd#distance) independently of whether the model used these ratings.
+
+[Preparing data for JAXCMR](../tutorials/data-preparation.ipynb) shows how to calculate similarities from item features. In Python, use [`save_data` and `load_similarity`](../reference/helpers.qmd) to write and read named matrices.

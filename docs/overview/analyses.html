@@ -84,12 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-4549b6558fff88c68806ee06fb4aabe9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-144cce2bf8a5db5504411f86ab80b291.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4549b6558fff88c68806ee06fb4aabe9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -294,7 +291,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
@@ -308,15 +305,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../installation.html"> 
-<span class="menu-text">Setup</span></a>
+<span class="menu-text">Get started</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../tutorials/data-preparation.html"> 
-<span class="menu-text">Tutorials</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../overview/index.html" aria-current="page"> 
-<span class="menu-text">Library Guide</span></a>
+    <a class="nav-link" href="../data/index.html">
+<span class="menu-text">Data</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../analyses/index.html"> 
@@ -327,13 +320,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Models</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../reference/index.html"> 
-<span class="menu-text">API Reference</span></a>
+    <a class="nav-link" href="../fitting/index.html">
+<span class="menu-text">Fitting &amp; simulation</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../evaluation/index.html">
+<span class="menu-text">Evaluation</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../templates.html"> 
 <span class="menu-text">Templates</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../overview/index.html" aria-current="page">
+<span class="menu-text">Library Guide</span></a>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -354,7 +355,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../overview/analyses.html">Recall Analyses</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../overview/index.html#how-jaxcmr-works">How JAXCMR works</a></li><li class="breadcrumb-item"><a href="../overview/analyses.html">Recall Analyses</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -372,54 +373,592 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Library Guide</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a href="../overview/index.html#how-jaxcmr-works" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">How JAXCMR works</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: How JAXCMR works">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../overview/data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Data</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../overview/analyses.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Recall Analyses</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../overview/models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Memory Search Models</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../overview/components.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Model Components</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../overview/losses.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Loss Functions</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../overview/fitting.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Fitting Procedures</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../overview/simulation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Data Simulation</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a href="../reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Functions and classes</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Functions and classes">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a href="../reference/index.html#recall-data" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Recall data</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: Recall data">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../overview/evaluation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Model Evaluation</span></a>
+  <a href="../reference/dataset.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Datasets</span></a>
   </div>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a href="../reference/analyses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Recall analyses</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: Recall analyses">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth3 ">
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Recall and output position</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth4 ">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-spc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">spc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-pnr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">pnr</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-nth_item_recall.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">nth_item_recall</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-termination_probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">termination_probability</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Serial recall accuracy</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth4 ">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-srac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">srac</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-relative_srac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">relative_srac</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-repsrac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">repsrac</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-intrusion_error_rate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">intrusion_error_rate</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-omission_error_rate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">omission_error_rate</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-order_error_rate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">order_error_rate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Categories and study measurements</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth4 ">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-cat_recall_rate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cat_recall_rate</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-cat_spc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cat_spc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-factors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">factors</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Co-recall</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth4 ">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-corecall.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">corecall</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Transitions and organization</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth4 ">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-crp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">crp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-conditional_crp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">conditional_crp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-distcrp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">distcrp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-conditional_distcrp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">conditional_distcrp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-lagrank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">lagrank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-distrank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">distrank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-cue_centered_crp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cue_centered_crp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-source_target_crp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">source_target_crp</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Repeated items</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth4 ">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-repcrp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">repcrp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-repaccesscrp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">repaccesscrp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-repneighborcrp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">repneighborcrp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-reproutecrp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">reproutecrp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-repcuecrp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">repcuecrp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-serialrepcrp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">serialrepcrp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-rpl.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rpl</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Participant summaries and comparisons</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth4 ">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/analyses-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">statistics</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/repetition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Repetition</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/plotting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Plotting</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a href="../reference/index.html#memory-models" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Memory models</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Memory models">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/specifications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Named specifications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a href="../reference/models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Memory-search models</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: Memory-search models">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth3 ">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/models-cmr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ordinary CMR</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/models-terminal-item.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Terminal-item CMR</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/models-factories.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semantic and emotional models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/models-positional.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Positional CMR</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a href="../reference/components.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">Model components</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false" aria-label="Toggle section: Model components">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button>
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth3 ">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/components-context.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Temporal context</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/components-linear-memory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linear memory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/components-instance-memory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Instance memory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/components-response.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Response policies</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/components-termination.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stopping rules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/components-support-ratio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Raw support-ratio policies</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/components-factory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preparing trial inputs</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Simulation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a href="../reference/index.html#model-evaluation" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-15-label">Model evaluation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="false" aria-label="Toggle section: Model evaluation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button>
+      </div>
+      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth2 ">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/loss-sequence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sequential likelihood</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/loss-mse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Behavioral MSE</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/fitting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fitting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/summarize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model summaries</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a href="../reference/index.html#utilities" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-16-label">Utilities</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="false" aria-label="Toggle section: Utilities">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button>
+      </div>
+      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth2 ">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/math.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mathematical operations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/typing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Types</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/helpers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">File and path utilities</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a href="../reference/experimental.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-17-label">Experimental operations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" aria-controls="quarto-sidebar-section-17" aria-expanded="false" aria-label="Toggle section: Experimental operations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button>
+      </div>
+      <ul id="quarto-sidebar-section-17" aria-labelledby="quarto-sidebar-section-17-label" class="collapse list-unstyled sidebar-section depth2 ">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/experimental-finite-window-race.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Finite-window race</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/experimental-prepared.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prepared observations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/experimental-prepared-fitting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prepared fitting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/experimental-permutation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Permutation likelihood</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/experimental-target_enrichment_crp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">target_enrichment_crp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/experimental-compound_cueing_crp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">compound_cueing_crp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/experimental-replagrank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">replagrank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/experimental-serialreplagrank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">serialreplagrank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/experimental-cue_centered_lagrank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cue_centered_lagrank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reference/experimental-log_odds_crp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">log_odds_crp</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -429,14 +968,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="1">
     <h2 id="toc-title">On this page</h2>
     <ul>
-    <li><a href="#the-analysis-interfaces" id="toc-the-analysis-interfaces" class="nav-link active" data-scroll-target="#the-analysis-interfaces">The analysis interfaces</a></li>
-    <li><a href="#recallanalysisfn" id="toc-recallanalysisfn" class="nav-link" data-scroll-target="#recallanalysisfn">Adding a summary to a model objective</a></li>
-    <li><a href="#selecting-and-summarizing-trials" id="toc-selecting-and-summarizing-trials" class="nav-link" data-scroll-target="#selecting-and-summarizing-trials">Selecting and summarizing trials</a></li>
-    <li><a href="#using-spc-as-the-loss-summary" id="toc-using-spc-as-the-loss-summary" class="nav-link" data-scroll-target="#using-spc-as-the-loss-summary">Using SPC as the loss summary</a></li>
-    <li><a href="#measurements-and-recall-status" id="toc-measurements-and-recall-status" class="nav-link" data-scroll-target="#measurements-and-recall-status">Measurements and recall status</a></li>
-    <li><a href="#template-input-conventions" id="toc-template-input-conventions" class="nav-link" data-scroll-target="#template-input-conventions">Template input conventions</a></li>
-    <li><a href="#global-item-distance-requirements" id="toc-global-item-distance-requirements" class="nav-link" data-scroll-target="#global-item-distance-requirements">Global item-distance requirements</a></li>
-    <li><a href="#arranging-comparisons-and-saving-figures" id="toc-arranging-comparisons-and-saving-figures" class="nav-link" data-scroll-target="#arranging-comparisons-and-saving-figures">Arranging comparisons and saving figures</a></li>
+    <li><a href="#choose-the-input-and-output" id="toc-choose-the-input-and-output" class="nav-link active" data-scroll-target="#choose-the-input-and-output">Choose the input and output</a></li>
+    <li><a href="#select-the-lists" id="toc-select-the-lists" class="nav-link" data-scroll-target="#select-the-lists">Select the lists</a></li>
+    <li><a href="#write-a-recall-measure" id="toc-write-a-recall-measure" class="nav-link" data-scroll-target="#write-a-recall-measure">Write a recall measure</a></li>
+    <li><a href="#calculate-a-score-for-each-participant" id="toc-calculate-a-score-for-each-participant" class="nav-link" data-scroll-target="#calculate-a-score-for-each-participant">Calculate a score for each participant</a></li>
+    <li><a href="#apply-the-measure-to-simulated-recall" id="toc-apply-the-measure-to-simulated-recall" class="nav-link" data-scroll-target="#apply-the-measure-to-simulated-recall">Apply the measure to simulated recall</a></li>
+    <li><a href="#use-the-measure-to-evaluate-parameter-values" id="toc-use-the-measure-to-evaluate-parameter-values" class="nav-link" data-scroll-target="#use-the-measure-to-evaluate-parameter-values">Use the measure to evaluate parameter values</a></li>
     </ul>
   <div class="quarto-code-links"><h2>Code Links</h2><ul><li><a href="../downloads/overview/analyses.ipynb"><i class="bi bi-download"></i>Download notebook</a></li></ul></div></nav>
     </div>
@@ -444,7 +981,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../overview/index.html#how-jaxcmr-works">How JAXCMR works</a></li><li class="breadcrumb-item"><a href="../overview/analyses.html">Recall Analyses</a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Recall Analyses</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li></ul></div></div>
 </div>
@@ -467,194 +1004,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="TOC-body" role="doc-toc" aria-labelledby="toc-title-body">
     <h2 id="toc-title-body">On this page</h2>
     <ul>
-    <li><a href="#the-analysis-interfaces" id="toc-the-analysis-interfaces-body">The analysis interfaces</a></li>
-    <li><a href="#recallanalysisfn" id="toc-recallanalysisfn-body">Adding a summary to a model objective</a></li>
-    <li><a href="#selecting-and-summarizing-trials" id="toc-selecting-and-summarizing-trials-body">Selecting and summarizing trials</a></li>
-    <li><a href="#using-spc-as-the-loss-summary" id="toc-using-spc-as-the-loss-summary-body">Using SPC as the loss summary</a></li>
-    <li><a href="#measurements-and-recall-status" id="toc-measurements-and-recall-status-body">Measurements and recall status</a></li>
-    <li><a href="#template-input-conventions" id="toc-template-input-conventions-body">Template input conventions</a></li>
-    <li><a href="#global-item-distance-requirements" id="toc-global-item-distance-requirements-body">Global item-distance requirements</a></li>
-    <li><a href="#arranging-comparisons-and-saving-figures" id="toc-arranging-comparisons-and-saving-figures-body">Arranging comparisons and saving figures</a></li>
+    <li><a href="#choose-the-input-and-output" id="toc-choose-the-input-and-output-body">Choose the input and output</a></li>
+    <li><a href="#select-the-lists" id="toc-select-the-lists-body">Select the lists</a></li>
+    <li><a href="#write-a-recall-measure" id="toc-write-a-recall-measure-body">Write a recall measure</a></li>
+    <li><a href="#calculate-a-score-for-each-participant" id="toc-calculate-a-score-for-each-participant-body">Calculate a score for each participant</a></li>
+    <li><a href="#apply-the-measure-to-simulated-recall" id="toc-apply-the-measure-to-simulated-recall-body">Apply the measure to simulated recall</a></li>
+    <li><a href="#use-the-measure-to-evaluate-parameter-values" id="toc-use-the-measure-to-evaluate-parameter-values-body">Use the measure to evaluate parameter values</a></li>
     </ul>
   </nav>
 </details>
-<p>Recall analyses connect response data to numerical summaries and figures. JAXCMR exposes several interfaces for this work. The appropriate entry point depends on whether a function receives recall arrays, a dataset, or model simulations to compare with observations.</p>
-<p>For the calculation behind a figure, see <a href="../analyses/index.html">Behavioural analyses</a>. <a href="../analyses/aggregation.html">Combining observations</a> explains whose scores contribute to each point. <a href="../analyses/intervals.html">Confidence intervals</a> explains the error bars and the exported limits.</p>
-<p>The <a href="../reference/analyses.html">analysis API reference</a> groups the operations by measure. <a href="../reference/analyses-statistics.html">Statistical summaries</a> report finite participant means and paired comparisons; they do not calculate the underlying recall scores.</p>
-<p>Item recall probabilities credit all presentations of a recalled item, once per trial. For presentations <code>[7, 2, 7]</code>, response code <code>1</code> or <code>3</code> recalls item <code>7</code>; its presentation-based recall rate is <code>2/3</code>. Duplicate responses do not add hits. Padding and positions beyond <code>listLength</code> are excluded. SPC, category recall and factor analyses use this rule. Co-recall also excludes pairs of occurrences of the same item. Serial-accuracy and transition procedures retain their own ordering and eligibility rules.</p>
-<p>Paired comparisons use the same finite participant pairs for their means and tests. Their DataFrames contain unrounded, two-sided t and Wilcoxon results, without a multiple-comparison correction. Arrange participant rows in the same order before comparing them. The default plots show pointwise BCa bootstrap intervals for participant means. In the eight curve and category notebooks, <code>plot_seed</code> sets the random seed. The two clustering notebooks expose <code>bootstrap_seed</code>, <code>n_resamples</code> and <code>bootstrap_method</code>.</p>
-<p>RPL spacing bins are explicit inclusive ranges in intervening-item units. Counts are pooled within each participant before calculating a bin probability; the once-presented-item column stays separate. Slope coordinates must be supplied explicitly and exclude that column.</p>
-<section id="the-analysis-interfaces" class="level2">
-<h2 class="anchored" data-anchor-id="the-analysis-interfaces">The analysis interfaces</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Interface</th>
-<th>Example</th>
-<th>Input → output</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Array calculation</td>
-<td><code>fixed_pres_spc()</code></td>
-<td>Recall array and list length → values by study position.</td>
-</tr>
-<tr class="even">
-<td>Dataset analysis</td>
-<td><code>spc()</code></td>
-<td>A selected dataset → values by study position, accounting for repeated study items.</td>
-</tr>
-<tr class="odd">
-<td>Participant aggregation</td>
-<td><code>apply_by_subject()</code></td>
-<td>Dataset, mask and dataset-analysis function → one result per selected participant.</td>
-</tr>
-<tr class="even">
-<td>Plotting</td>
-<td><code>plot_spc()</code></td>
-<td>Dataset(s) and mask(s) → a Matplotlib <code>Axes</code>, with participant summaries and intervals.</td>
-</tr>
-<tr class="odd">
-<td>Objective callback</td>
-<td><code>RecallAnalysisFn</code></td>
-<td>Selected observed or simulated recalls and metadata → a comparable numerical summary.</td>
-</tr>
-</tbody>
-</table>
-<p>Functions in <code>jaxcmr.analyses</code> have task-specific arguments. Read their signatures when choosing an analysis; array calculations, dataset functions and objective callbacks have different responsibilities.</p>
-</section>
-<section id="recallanalysisfn" class="level2">
-<h2 class="anchored" data-anchor-id="recallanalysisfn">Adding a summary to a model objective</h2>
-<p>A behavioral MSE loss applies the same analysis to observed and simulated recall. A function that accepts a recall dataset and returns a fixed-shape array can serve as its summary.</p>
-<p>The <a href="../reference/loss-mse.html#jaxcmr.loss.mse.RecallAnalysisFn"><code>RecallAnalysisFn</code> protocol</a> in <code>jaxcmr.loss.mse</code> describes this callback.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="kw">def</span> summary(dataset: RecallDataset, <span class="op">/</span>) <span class="op">-&gt;</span> Array: ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The loss passes the selected trial rows to the analysis. For predictions, each simulation has its own row with the corresponding study list and metadata. Both datasets record recalls as study positions.</p>
-<p>The analysis determines how trials and participants contribute to the summary. It must support JAX tracing and return the same shape for observations and predictions. A nonfinite observed bin is excluded from the loss. A nonfinite prediction for a usable observed bin gives infinite loss.</p>
-</section>
-<section id="selecting-and-summarizing-trials" class="level2">
-<h2 class="anchored" data-anchor-id="selecting-and-summarizing-trials">Selecting and summarizing trials</h2>
-<p><code>generate_trial_mask()</code> returns a one-dimensional Boolean mask; it does not filter the dictionary itself. A dataset-based analysis receives the selected rows of every field. <code>apply_by_subject()</code> performs that selection separately for each participant and passes each selected dictionary to its function.</p>
-<div id="locate-project-inputs" class="cell">
-<details open="" class="code-fold">
-<summary>0 — Locate the project inputs</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a><span class="im">from</span> jaxcmr.helpers <span class="im">import</span> find_project_root, resolve_project_path</span>
-<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a><span class="cf">try</span>:</span>
-<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>    root_path <span class="op">=</span> find_project_root()</span>
-<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a><span class="cf">except</span> <span class="pp">FileNotFoundError</span>:</span>
-<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a>    root_path <span class="op">=</span> Path.cwd()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<div id="0025e646" class="cell" data-execution_count="1">
-<details open="" class="code-fold">
-<summary>Select mixed lists and compare the analysis input/output shapes</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
-<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a><span class="im">from</span> jaxcmr.helpers <span class="im">import</span> load_data</span>
-<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a><span class="im">from</span> jaxcmr.dataset <span class="im">import</span> generate_trial_mask, apply_by_subject</span>
-<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a><span class="im">from</span> jaxcmr.analyses.spc <span class="im">import</span> spc, plot_spc</span>
-<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>data <span class="op">=</span> load_data(resolve_project_path(<span class="st">"data/Dupertuys2026.mat"</span>, root_path))</span>
-<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a>mixed <span class="op">=</span> generate_trial_mask(data, <span class="st">"data['list_type'] == 1"</span>)</span>
-<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a>selected <span class="op">=</span> {name: values[mixed] <span class="cf">for</span> name, values <span class="kw">in</span> data.items()}</span>
-<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a>pooled <span class="op">=</span> spc(selected)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a>per_subject <span class="op">=</span> jnp.stack(apply_by_subject(data, mixed, spc))</span>
-<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a><span class="bu">print</span>(<span class="st">"Selected trials:"</span>, <span class="bu">int</span>(mixed.<span class="bu">sum</span>()))</span>
-<span id="cb3-12"><a href="#cb3-12" aria-label="12"></a><span class="bu">print</span>(<span class="st">"Pooled summary shape:"</span>, pooled.shape)</span>
-<span id="cb3-13"><a href="#cb3-13" aria-label="13"></a><span class="bu">print</span>(<span class="st">"Participant summary shape:"</span>, per_subject.shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>Selected trials: 246
-Pooled summary shape: (12,)
-Participant summary shape: (123, 12)</code></pre>
-</div>
-</div>
-<p>The selection contains 246 complete twelve-item lists without repeated items.</p>
-<p><code>spc(selected)</code> pools trials. <code>apply_by_subject()</code> returns a list of results in ascending participant-ID order, omitting participants with no selected trials. It returns no ID column; retain the corresponding selected IDs when needed. Averaging these results weights participants equally. With unequal numbers of lists, that differs from pooling all trials.</p>
-<p><code>plot_spc()</code> performs participant aggregation and creates its own axes when none are supplied. It returns those axes for further customization.</p>
-<div id="1c4e215d" class="cell" data-execution_count="2">
-<details open="" class="code-fold">
-<summary>Use JAXCMR to plot participant-aggregated recall</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>plot_spc(data, mixed, labels<span class="op">=</span>[<span class="st">"Mixed lists"</span>])<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="analyses_files/figure-html/cell-4-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="analyses_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="using-spc-as-the-loss-summary" class="level2">
-<h2 class="anchored" data-anchor-id="using-spc-as-the-loss-summary">Using SPC as the loss summary</h2>
-<p><code>spc</code> already accepts a dataset and returns one recall probability per study position. Passing it to the loss gives observed and simulated recalls the same rules for repeated items, pooling trials, and excluding padding.</p>
-<div id="06895fd4" class="cell" data-execution_count="3">
-<details open="" class="code-fold">
-<summary>Use the dataset SPC as the MSE summary</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="im">from</span> jaxcmr.loss.mse <span class="im">import</span> make_factory <span class="im">as</span> make_summary_loss</span>
-<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>SpcLoss <span class="op">=</span> make_summary_loss({<span class="st">"spc"</span>: spc}, simulation_count<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a>spc(selected)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-display" data-execution_count="3">
-<pre><code>Array([0.7195122 , 0.64634144, 0.64634144, 0.6219512 , 0.60162604,
-       0.6544715 , 0.60162604, 0.6178862 , 0.6585366 , 0.62601626,
-       0.63821137, 0.6504065 ], dtype=float32)</code></pre>
-</div>
-</div>
-<p><code>make_factory()</code> binds the named callback and simulation settings into a loss class. Supply that class through a fitter’s <code>loss_fn_cls</code> argument. The small simulation count here illustrates the connection; it is not a recommendation for estimating parameters.</p>
-<div id="81a20bee" class="cell" data-execution_count="4">
-<details open="" class="code-fold">
-<summary>Supply the configured summary loss to a fitter without running a fit</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a><span class="im">import</span> json</span>
-<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
-<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a><span class="im">from</span> jaxcmr.helpers <span class="im">import</span> load_data</span>
-<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a><span class="im">from</span> jaxcmr.dataset <span class="im">import</span> generate_trial_mask</span>
-<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a><span class="im">from</span> jaxcmr.components <span class="im">import</span> context, linear_memory</span>
-<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a><span class="im">from</span> jaxcmr.components.response <span class="im">import</span> RecallUntilExhausted</span>
-<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a><span class="im">from</span> jaxcmr.models.cmr <span class="im">import</span> make_factory</span>
-<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a></span>
-<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a>data <span class="op">=</span> load_data(resolve_project_path(<span class="st">"data/Dupertuys2026.mat"</span>, root_path))</span>
-<span id="cb8-11"><a href="#cb8-11" aria-label="11"></a>record <span class="op">=</span> json.loads(Path(resolve_project_path(<span class="st">"data/fits/Dupertuys2026_CMR_demo.json"</span>, root_path)).read_text())</span>
-<span id="cb8-12"><a href="#cb8-12" aria-label="12"></a>parameters <span class="op">=</span> {name: values[<span class="dv">0</span>] <span class="cf">for</span> name, values <span class="kw">in</span> record[<span class="st">"fits"</span>].items()</span>
-<span id="cb8-13"><a href="#cb8-13" aria-label="13"></a>              <span class="cf">if</span> name <span class="op">!=</span> <span class="st">"subject"</span>}</span>
-<span id="cb8-14"><a href="#cb8-14" aria-label="14"></a><span class="cf">for</span> name <span class="kw">in</span> (<span class="st">"allow_repeated_recalls"</span>, <span class="st">"learn_after_context_update"</span>):</span>
-<span id="cb8-15"><a href="#cb8-15" aria-label="15"></a>    parameters[name] <span class="op">=</span> <span class="bu">bool</span>(parameters[name])</span>
-<span id="cb8-16"><a href="#cb8-16" aria-label="16"></a></span>
-<span id="cb8-17"><a href="#cb8-17" aria-label="17"></a>CMRFactory <span class="op">=</span> make_factory(</span>
-<span id="cb8-18"><a href="#cb8-18" aria-label="18"></a>    mfc_create_fn<span class="op">=</span>linear_memory.init_mfc,</span>
-<span id="cb8-19"><a href="#cb8-19" aria-label="19"></a>    mcf_create_fn<span class="op">=</span>linear_memory.init_mcf,</span>
-<span id="cb8-20"><a href="#cb8-20" aria-label="20"></a>    context_create_fn<span class="op">=</span>context.init,</span>
-<span id="cb8-21"><a href="#cb8-21" aria-label="21"></a>    response_policy_create_fn<span class="op">=</span>RecallUntilExhausted,</span>
-<span id="cb8-22"><a href="#cb8-22" aria-label="22"></a>)</span>
-<span id="cb8-23"><a href="#cb8-23" aria-label="23"></a></span>
-<span id="cb8-24"><a href="#cb8-24" aria-label="24"></a><span class="im">from</span> jaxcmr.fitting <span class="im">import</span> ScipyDE</span>
-<span id="cb8-25"><a href="#cb8-25" aria-label="25"></a></span>
-<span id="cb8-26"><a href="#cb8-26" aria-label="26"></a>fitter <span class="op">=</span> ScipyDE(</span>
-<span id="cb8-27"><a href="#cb8-27" aria-label="27"></a>    dataset<span class="op">=</span>data, features<span class="op">=</span><span class="va">None</span>, base_params<span class="op">=</span>record[<span class="st">"fixed"</span>],</span>
-<span id="cb8-28"><a href="#cb8-28" aria-label="28"></a>    model_factory_cls<span class="op">=</span>CMRFactory, loss_fn_cls<span class="op">=</span>SpcLoss,</span>
-<span id="cb8-29"><a href="#cb8-29" aria-label="29"></a>    hyperparams<span class="op">=</span>{<span class="st">"bounds"</span>: record[<span class="st">"free"</span>]},</span>
-<span id="cb8-30"><a href="#cb8-30" aria-label="30"></a>)</span>
-<span id="cb8-31"><a href="#cb8-31" aria-label="31"></a><span class="bu">print</span>(<span class="st">"Configured summaries:"</span>, <span class="bu">tuple</span>(fitter.loss_fn.analysis_fns))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>Configured summaries: ('spc',)</code></pre>
-</div>
-</div>
-<p>See <a href="../overview/losses.html">Loss Functions</a> for the objective interface and <a href="../overview/fitting.html">Fitting Procedures</a> for fitting configuration. The <a href="../templates/spc.html">SPC template</a> covers the complete behavioral procedure and interpretation of its curve.</p>
-</section>
-<section id="measurements-and-recall-status" class="level2">
-<h2 class="anchored" data-anchor-id="measurements-and-recall-status">Measurements and recall status</h2>
-<p>A <em>factor</em> here is a numeric measurement attached to each presentation, such as LPP amplitude. Its array and the category array align with the study slots in <code>pres_itemnos</code> (see <a href="../overview/data.html#understand-the-codes">Data</a>). Choose the analysis by what you want to summarize:</p>
+<p>On what proportion of lists did participants recall at least six photographs? We can write one function to answer this question for the participants in the <a href="../template-data.html">photograph study</a> and for a model that studies the same lists. We’ll also use it to tell a fitting procedure which aspect of recall to reproduce.</p>
+<section id="choose-the-input-and-output" class="level2">
+<h2 class="anchored" data-anchor-id="choose-the-input-and-output">Choose the input and output</h2>
+<p><span id="the-analysis-interfaces"></span>JAXCMR provides several ways to calculate and display a measure. Consider the <a href="../analyses/recall.html#spc">serial position curve</a>, which describes recall at each study position.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -663,182 +1025,194 @@ Participant summary shape: (123, 12)</code></pre>
 <thead>
 <tr class="header">
 <th>Function</th>
-<th>Result within each category</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>cat_factor_spc</code></td>
-<td>Mean measurement at each study position; does not use recalls.</td>
+<td><code>fixed_pres_spc</code></td>
+<td>Takes recall positions and a common list length. Returns one probability per study position for lists of distinct items.</td>
 </tr>
 <tr class="even">
-<td><code>cat_factor_by_recall</code></td>
-<td>Mean measurement at each position, with rows <code>[recalled, not recalled]</code>.</td>
+<td><code>spc</code></td>
+<td>Takes a dataset and returns one curve across the supplied lists, allowing for different lengths.</td>
 </tr>
 <tr class="odd">
-<td><code>cat_recall_by_factor</code></td>
-<td>Recall probability within measurement bins; use common bin edges for comparisons.</td>
+<td><code>apply_by_subject</code> with <code>spc</code></td>
+<td>Takes the selected lists from a dataset and returns a separate curve for each participant.</td>
+</tr>
+<tr class="even">
+<td><code>plot_spc</code></td>
+<td>Takes one or more datasets and selections and plots participant means and confidence intervals.</td>
 </tr>
 </tbody>
 </table>
-<p>These functions pool eligible observations. Their <code>subject_...</code> counterparts return a leading participant axis; averaging available participant results weights participants equally. The plotting wrappers use that equal weighting. Padding, positions beyond <code>listLength</code>, nonfinite measurements and failed quality flags are excluded from averages or bin counts. Empty groups are NaN. When supplied, <code>valid_field</code> names finite, positive flags for included observations.</p>
-<p>Suppose the study list is A, B, A and the participant recalls A. Both presentations of A count as recalled in <code>cat_factor_by_recall</code> and <code>cat_recall_by_factor</code>. We cannot tell which presentation helped the participant remember A. A second response of A adds no credit.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Study position</th>
-<th>Item</th>
-<th>Recall status</th>
-<th>Measurement included in the example</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td>A</td>
-<td>Recalled</td>
-<td>Missing, so excluded</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td>B</td>
-<td>Unrecalled</td>
-<td>4</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td>A</td>
-<td>Recalled</td>
-<td>6</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td>Padding</td>
-<td>Excluded</td>
-<td>None</td>
-</tr>
-</tbody>
-</table>
-<p>A quality check can exclude a measurement without changing the item’s recall status. Here the measurement at position 3 still contributes to the recalled group even though the first presentation failed the check.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
-<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a><span class="im">from</span> jaxcmr.analyses.factors <span class="im">import</span> cat_factor_by_recall</span>
-<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a></span>
-<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a>example <span class="op">=</span> {</span>
-<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a>    <span class="st">"subject"</span>: jnp.array([[<span class="dv">1</span>]]),</span>
-<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a>    <span class="st">"listLength"</span>: jnp.array([[<span class="dv">3</span>]]),</span>
-<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a>    <span class="st">"pres_itemnos"</span>: jnp.array([[<span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">7</span>, <span class="dv">0</span>]]),</span>
-<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a>    <span class="st">"recalls"</span>: jnp.array([[<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>]]),</span>
-<span id="cb10-9"><a href="#cb10-9" aria-label="9"></a>    <span class="st">"category"</span>: jnp.array([[<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>]]),</span>
-<span id="cb10-10"><a href="#cb10-10" aria-label="10"></a>    <span class="st">"LateLPP"</span>: jnp.array([[jnp.nan, <span class="fl">4.</span>, <span class="fl">6.</span>, jnp.nan]]),</span>
-<span id="cb10-11"><a href="#cb10-11" aria-label="11"></a>    <span class="st">"quality"</span>: jnp.array([[<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>]]),</span>
-<span id="cb10-12"><a href="#cb10-12" aria-label="12"></a>}</span>
-<span id="cb10-13"><a href="#cb10-13" aria-label="13"></a>means <span class="op">=</span> cat_factor_by_recall(</span>
-<span id="cb10-14"><a href="#cb10-14" aria-label="14"></a>    example, <span class="st">"category"</span>, <span class="dv">1</span>, <span class="st">"LateLPP"</span>,</span>
-<span id="cb10-15"><a href="#cb10-15" aria-label="15"></a>    valid_field<span class="op">=</span><span class="st">"quality"</span>,</span>
-<span id="cb10-16"><a href="#cb10-16" aria-label="16"></a>)</span>
-<span id="cb10-17"><a href="#cb10-17" aria-label="17"></a><span class="co"># Rows: recalled, not recalled; columns: the four stored study positions.</span></span>
-<span id="cb10-18"><a href="#cb10-18" aria-label="18"></a><span class="co"># [[nan, nan, 6., nan],</span></span>
-<span id="cb10-19"><a href="#cb10-19" aria-label="19"></a><span class="co">#  [nan, 4., nan, nan]]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We’ll write a function like <code>spc</code>. It takes a <a href="../overview/data.html">dataset</a> and returns one number for the whole selection. We can then ask JAXCMR to apply it separately to each participant.</p>
 </section>
-<section id="template-input-conventions" class="level2">
-<h2 class="anchored" data-anchor-id="template-input-conventions">Template input conventions</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Input or setting</th>
-<th>Interpretation</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>similarity_field</code></td>
-<td>Fitting uses the selected ratings. Both distance analyses take one minus the ratings in the first response file and apply those distances to every file.</td>
-</tr>
-<tr class="even">
-<td><code>distance_matrix_path</code></td>
-<td>Supply a separate distance matrix to override embedded ratings.</td>
-</tr>
-<tr class="odd">
-<td>Distance matrix</td>
-<td>Square array indexed by global item identifier minus one; use the same matrix and bins for comparisons.</td>
-</tr>
-<tr class="even">
-<td>Distance-CRP <code>features_path</code></td>
-<td>Item-by-feature array, using the same identifier alignment; takes precedence over the precomputed matrix.</td>
-</tr>
-<tr class="odd">
-<td>Category-CRP <code>category_features_path</code></td>
-<td>One category per item, or an item-by-feature array with zero-based <code>feature_column</code>; otherwise derive categories from the dataset.</td>
-</tr>
-<tr class="even">
-<td>Category recall <code>comparisons</code></td>
-<td><code>(label, left_condition, left_category, right_condition, right_category)</code>; indices are zero-based positions in the configured conditions and <code>category_values</code>.</td>
-</tr>
-<tr class="odd">
-<td><code>contrast_of_contrasts</code></td>
-<td><code>(label, left_a, left_b, right_a, right_b)</code> with each cell expressed as <code>(condition_index, category_index)</code>.</td>
-</tr>
-</tbody>
-</table>
-<p>Category contrasts pair the participant IDs with defined values in every required cell. Missing cells remain unavailable, not zero. Category denominators exclude padded study slots. The PNR plot uses the lists on which the item was still available before the queried response, including lists that ended earlier. The lower-level <code>pnr</code> function divides by all selected lists. See <a href="../analyses/recall.html#nth">Recall by output position</a>. Conditional stopping uses the sequences still at risk; the terminal recording bin need not be an observed stop. The <a href="../template-data.html#historical-demonstration-files">archived simulations</a> impose recorded recall counts. <a href="../models/index.html">Current named specifications</a> generate the number of recalls, so the stopping curve can be compared with observed behaviour.</p>
-<p>Temporal and semantic transition measures compare actual transitions with eligible unrecalled alternatives. Their undefined bins remain undefined. Rank summaries and their statistical output use the configured participant-level scores; simulation repetitions retain their participant identifiers. The template’s rank method and uncertainty settings determine the reference and interval calculation.</p>
-<p>Numerical analyses assume aligned trial and study-position arrays. Field names, array shapes and item-code conventions are input requirements, not exhaustive runtime checks. Category and factor fields must match <code>pres_itemnos</code>; recalls and list lengths must share its trial rows. These contracts apply in ordinary calls as well as JAX transformations.</p>
+<section id="select-the-lists" class="level2">
+<h2 class="anchored" data-anchor-id="select-the-lists">Select the lists</h2>
+<p><span id="selecting-and-summarizing-trials"></span><span id="template-input-conventions"></span>Each participant studied two lists containing both emotional and neutral photographs. The field <code>list_type</code> identifies these mixed lists with the value 1. <span id="global-item-distance-requirements"></span>The same data file contains <a href="../data/similarity.html">ratings of similarity</a> in meaning, which we’ll use when we simulate recall.</p>
+<div id="analyses-code-1" class="cell" data-execution_count="1">
+<details open="" class="code-fold">
+<summary>1 — Select mixed lists and load the similarity ratings</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="im">import</span> jax</span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a><span class="im">from</span> jaxcmr <span class="im">import</span> load_data, load_similarity</span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a><span class="im">from</span> jaxcmr.dataset <span class="im">import</span> generate_trial_mask, select_trials</span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a><span class="im">from</span> jaxcmr.examples <span class="im">import</span> copy_example_inputs</span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>jax.config.update(<span class="st">"jax_enable_x64"</span>, <span class="va">True</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>path <span class="op">=</span> <span class="st">"data/Dupertuys2026.mat"</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a>copy_example_inputs([path])</span>
+<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a>data <span class="op">=</span> load_data(path)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a>similarity <span class="op">=</span> load_similarity(path, field<span class="op">=</span><span class="st">"semantic"</span>, required<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a>mixed <span class="op">=</span> generate_trial_mask(data, <span class="st">"data['list_type'] == 1"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a>rows <span class="op">=</span> jnp.flatnonzero(mixed)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(rows)<span class="sc">}</span><span class="ss"> mixed lists out of </span><span class="sc">{</span><span class="bu">len</span>(mixed)<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Prepared bundled input: data/Dupertuys2026.mat
+246 mixed lists out of 492</code></pre>
+</div>
+</div>
+<p><code>generate_trial_mask</code> gives us a yes or no for each list. <code>select_trials</code> takes the row numbers we want and selects those rows from every field. Each row of <code>recalls</code> contains the study positions of the photographs recalled, followed by zeros.</p>
+<div id="analyses-code-2" class="cell" data-execution_count="2">
+<details open="" class="code-fold">
+<summary>2 — Count the responses on the first four mixed lists</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a>observed <span class="op">=</span> select_trials(data, rows)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>responses <span class="op">=</span> observed[<span class="st">"recalls"</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a><span class="bu">print</span>(responses[:<span class="dv">4</span>])</span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a><span class="bu">print</span>(<span class="st">"Number recalled:"</span>, jnp.count_nonzero(responses[:<span class="dv">4</span>], axis<span class="op">=</span><span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[ 2  8  5  6 12  9  0  0  0  0  0  0]
+ [12 11  6  3  5  4  1  0  0  0  0  0]
+ [ 1  2  4  6  7  9 12  0  0  0  0  0]
+ [ 1  9 11  6 12 10  0  0  0  0  0  0]]
+Number recalled: [6 7 7 6]</code></pre>
+</div>
+</div>
 </section>
-<section id="global-item-distance-requirements" class="level2">
-<h2 class="anchored" data-anchor-id="global-item-distance-requirements">Global item-distance requirements</h2>
-<p>Supply <code>pres_itemids</code> as an aligned integer array of global item identities. ID <code>i</code> selects row and column <code>i - 1</code> of a square numeric distance matrix; zero pads unused study positions. All selected positive IDs must be within the matrix vocabulary and identify the same items in every dataset.</p>
-<p>Distances between distinct valid study positions must be finite. Repeated identities at different positions require a finite matrix diagonal entry for that pair. Unused vocabulary entries and each position’s self-distance may be missing. You are responsible for these requirements, the scientific item mapping, and the choice and scale of distances. JAXCMR does not validate them.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="im">from</span> jaxcmr.analyses.distrank <span class="im">import</span> subject_distrank</span>
-<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a>selected <span class="op">=</span> data[<span class="st">"list_type"</span>].ravel() <span class="op">==</span> <span class="dv">1</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-label="4"></a>scores <span class="op">=</span> subject_distrank(data, selected, distances)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Trial masks must be one-dimensional Boolean arrays with one entry per trial; integer row-index arrays are not masks. Numerical functions such as <code>distrank</code> and <code>dist_crp</code> remain directly usable with <code>jax.jit</code>; their callers must supply aligned integer IDs within matrix coverage. The temporal CRP and rank templates retain their complete-study-list safeguard; these estimators have not been extended to incomplete lists.</p>
+<section id="write-a-recall-measure" class="level2">
+<h2 class="anchored" data-anchor-id="write-a-recall-measure">Write a recall measure</h2>
+<p><span id="recallanalysisfn"></span>Count the nonzero responses on each list. A list contributes 1 if the count reaches six and 0 otherwise. Their mean is the proportion we want. A list with no recalls still counts in the denominator.</p>
+<p>This function is an example of <a href="../reference/loss-mse.html#jaxcmr.loss.mse.RecallAnalysisFn"><code>RecallAnalysisFn</code></a>. That name describes what the fitting code expects of a function you supply. It takes a single dataset and returns a numerical array. Here the result is a scalar, a JAX array with no axes.</p>
+<div id="analyses-code-3" class="cell" data-execution_count="3">
+<details open="" class="code-fold">
+<summary>3 — Calculate the proportion with at least six recalls</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="im">from</span> jaxcmr.typing <span class="im">import</span> Array, RecallDataset</span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a><span class="kw">def</span> six_or_more(dataset: RecallDataset, <span class="op">/</span>) <span class="op">-&gt;</span> Array:</span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>    counts <span class="op">=</span> jnp.count_nonzero(dataset[<span class="st">"recalls"</span>], axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>    <span class="cf">return</span> jnp.mean(counts <span class="op">&gt;=</span> <span class="dv">6</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a>hits <span class="op">=</span> <span class="bu">int</span>((jnp.count_nonzero(responses, axis<span class="op">=</span><span class="dv">1</span>) <span class="op">&gt;=</span> <span class="dv">6</span>).<span class="bu">sum</span>())</span>
+<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a>rate <span class="op">=</span> six_or_more(observed)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>hits<span class="sc">}</span><span class="ss"> of </span><span class="sc">{</span><span class="bu">len</span>(rows)<span class="sc">}</span><span class="ss"> lists (</span><span class="sc">{</span>rate<span class="sc">:.1%}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>207 of 246 lists (84.1%)</code></pre>
+</div>
+</div>
+<p><span id="measurements-and-recall-status"></span>For a measure that also uses a rating for each photograph, keep those ratings aligned with the study positions. See <a href="../reference/analyses-factors.html">relating study measurements to subsequent recall</a>.</p>
 </section>
-<section id="arranging-comparisons-and-saving-figures" class="level2">
-<h2 class="anchored" data-anchor-id="arranging-comparisons-and-saving-figures">Arranging comparisons and saving figures</h2>
-<p><code>comparison_panels</code> arranges already-selected datasets for plotting. The caller chooses whether each panel compares conditions within one dataset or compares datasets within each condition. The choice stays explicit even with one file.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a><span class="im">from</span> jaxcmr.dataset <span class="im">import</span> select_conditions</span>
-<span id="cb12-3"><a href="#cb12-3" aria-label="3"></a><span class="im">from</span> jaxcmr.plotting <span class="im">import</span> comparison_panels</span>
-<span id="cb12-4"><a href="#cb12-4" aria-label="4"></a><span class="im">from</span> jaxcmr.analyses.spc <span class="im">import</span> plot_spc</span>
-<span id="cb12-5"><a href="#cb12-5" aria-label="5"></a></span>
-<span id="cb12-6"><a href="#cb12-6" aria-label="6"></a>datasets <span class="op">=</span> [observed, simulated]  <span class="co"># Already loaded by your script.</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-label="7"></a>queries <span class="op">=</span> [<span class="st">"data['list_type'] == 1"</span>, <span class="st">"data['list_type'] == 2"</span>]</span>
-<span id="cb12-8"><a href="#cb12-8" aria-label="8"></a>masks <span class="op">=</span> [[s.mask <span class="cf">for</span> s <span class="kw">in</span> select_conditions(d, queries)] <span class="cf">for</span> d <span class="kw">in</span> datasets]</span>
-<span id="cb12-9"><a href="#cb12-9" aria-label="9"></a>panels <span class="op">=</span> comparison_panels(</span>
-<span id="cb12-10"><a href="#cb12-10" aria-label="10"></a>    datasets, masks, [<span class="st">"Observed"</span>, <span class="st">"Model"</span>], [<span class="st">"Condition 1"</span>, <span class="st">"Condition 2"</span>],</span>
-<span id="cb12-11"><a href="#cb12-11" aria-label="11"></a>    mode<span class="op">=</span><span class="st">"datasets"</span>,</span>
-<span id="cb12-12"><a href="#cb12-12" aria-label="12"></a>)</span>
-<span id="cb12-13"><a href="#cb12-13" aria-label="13"></a><span class="cf">for</span> panel <span class="kw">in</span> panels:</span>
-<span id="cb12-14"><a href="#cb12-14" aria-label="14"></a>    figure, axis <span class="op">=</span> plt.subplots()</span>
-<span id="cb12-15"><a href="#cb12-15" aria-label="15"></a>    plot_spc(panel[<span class="st">"datasets"</span>], panel[<span class="st">"trial_masks"</span>], labels<span class="op">=</span>panel[<span class="st">"labels"</span>], axis<span class="op">=</span>axis)</span>
-<span id="cb12-16"><a href="#cb12-16" aria-label="16"></a>    axis.set_title(panel[<span class="st">"title"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>With <code>mode="conditions"</code>, supply one dataset: its conditions become the curves in one panel, titled by <code>selection_label</code>. With <code>mode="datasets"</code>, conditions become panels and datasets become curves. Each returned dictionary contains <code>datasets</code>, <code>trial_masks</code>, <code>labels</code>, and <code>title</code>; no data are loaded or plotted. Dataset, label and condition counts must correspond; supply masks with the annotated shapes. Callers can extend these dictionaries for category or output-position comparisons, as the templates do.</p>
-<p>For a sequence of behavioral analyses, <code>iter_analysis_figures</code> handles the common plotting loop without taking over input loading or saving:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a><span class="im">from</span> jaxcmr.plotting <span class="im">import</span> iter_analysis_figures</span>
-<span id="cb13-2"><a href="#cb13-2" aria-label="2"></a><span class="im">from</span> jaxcmr.plotting <span class="im">import</span> save_figure</span>
-<span id="cb13-3"><a href="#cb13-3" aria-label="3"></a></span>
-<span id="cb13-4"><a href="#cb13-4" aria-label="4"></a>analyses <span class="op">=</span> [</span>
-<span id="cb13-5"><a href="#cb13-5" aria-label="5"></a>    {<span class="st">"target"</span>: plot_spc, <span class="st">"title"</span>: <span class="st">"Serial position"</span>, <span class="st">"figure_suffix"</span>: <span class="st">"spc"</span>},</span>
-<span id="cb13-6"><a href="#cb13-6" aria-label="6"></a>    {<span class="st">"target"</span>: <span class="st">"jaxcmr.analyses.crp.plot_crp"</span>, <span class="st">"title"</span>: <span class="st">"Lag transitions"</span>},</span>
-<span id="cb13-7"><a href="#cb13-7" aria-label="7"></a>]</span>
-<span id="cb13-8"><a href="#cb13-8" aria-label="8"></a><span class="cf">for</span> figure, suffix <span class="kw">in</span> iter_analysis_figures(</span>
-<span id="cb13-9"><a href="#cb13-9" aria-label="9"></a>    [observed, simulated], analyses, [<span class="st">"Observed"</span>, <span class="st">"Model"</span>],</span>
-<span id="cb13-10"><a href="#cb13-10" aria-label="10"></a>    base_masks<span class="op">=</span>[selected_observations, <span class="va">None</span>],</span>
-<span id="cb13-11"><a href="#cb13-11" aria-label="11"></a>):</span>
-<span id="cb13-12"><a href="#cb13-12" aria-label="12"></a>    save_figure(<span class="bu">str</span>(output_folder), <span class="st">"comparison"</span>, suffix<span class="op">=</span>suffix, figure<span class="op">=</span>figure)</span>
-<span id="cb13-13"><a href="#cb13-13" aria-label="13"></a>    plt.close(figure)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Each target can be a callable or an import path. An analysis’s <code>trial_query</code> overrides the default query and is intersected with each dataset’s explicit base mask; <code>None</code> base masks select all trials. Configuration entries can set labels, contrast names, figure dimensions, titles, limits, and additional plot <code>kwargs</code>. Those <code>kwargs</code> override default plot options; an explicit <code>color_cycle</code> overrides the corresponding keyword. Configurations run in order, yielding one figure at a time. Suffixes use <code>figure_suffix</code> or the target name without <code>plot_</code>, followed by the supplied common suffix. Repeated targets without their own suffix also append their one-based configuration position. The iterator neither loads nor saves files. <code>save_figure(..., figure=figure)</code> saves the specified figure even if another one is current, while retaining its existing display behavior. Without that argument, it continues to save the current figure.</p>
+<section id="calculate-a-score-for-each-participant" class="level2">
+<h2 class="anchored" data-anchor-id="calculate-a-score-for-each-participant">Calculate a score for each participant</h2>
+<p>Pass <code>six_or_more</code> to <code>apply_by_subject</code>. The latter selects each participant’s mixed lists and calls our function on them. The results follow the participant IDs in increasing order.</p>
+<div id="analyses-code-4" class="cell" data-execution_count="4">
+<details open="" class="code-fold">
+<summary>4 — Group the lists by participant</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="im">from</span> jaxcmr.dataset <span class="im">import</span> apply_by_subject</span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>ids <span class="op">=</span> jnp.unique(data[<span class="st">"subject"</span>][mixed])</span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a>rates <span class="op">=</span> jnp.stack(apply_by_subject(data, mixed, six_or_more))</span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a><span class="cf">for</span> subject, score <span class="kw">in</span> <span class="bu">zip</span>(ids[:<span class="dv">4</span>], rates[:<span class="dv">4</span>]):</span>
+<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a>    <span class="bu">print</span>(<span class="ss">f"Participant </span><span class="sc">{</span>subject<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>score<span class="sc">:.0%}</span><span class="ss">"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-label="7"></a><span class="bu">print</span>(<span class="ss">f"Mean across </span><span class="sc">{</span><span class="bu">len</span>(ids)<span class="sc">}</span><span class="ss"> participants: </span><span class="sc">{</span>rates<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Participant 1: 100%
+Participant 2: 100%
+Participant 3: 100%
+Participant 4: 50%
+Mean across 123 participants: 84.1%</code></pre>
+</div>
+</div>
+<p>The two means agree because everyone contributed two mixed lists. With unequal numbers of lists, <a href="../analyses/aggregation.html#combine-participant-scores">weighting participants equally</a> can give a different answer from weighting lists equally.</p>
+</section>
+<section id="apply-the-measure-to-simulated-recall" class="level2">
+<h2 class="anchored" data-anchor-id="apply-the-measure-to-simulated-recall">Apply the measure to simulated recall</h2>
+<p>We’ll use <a href="../models/cmr.html">CMR</a> to generate responses. The <a href="../overview/models.html">model factory</a> constructs a model for each study list. The values below are chosen for illustration. CMR uses the similarity ratings and decides when to stop on each list.</p>
+<div id="analyses-code-5" class="cell" data-execution_count="5">
+<details open="" class="code-fold">
+<summary>5 — Construct CMR with illustrative parameter values</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="im">from</span> jaxcmr.models <span class="im">import</span> model_factory_from_paths</span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a><span class="im">from</span> jaxcmr.specifications <span class="im">import</span> configure_model</span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a>spec <span class="op">=</span> configure_model(<span class="st">"CMR"</span>, data<span class="op">=</span>data, similarity<span class="op">=</span>similarity)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a>Factory <span class="op">=</span> model_factory_from_paths(spec[<span class="st">"model_factory"</span>], spec[<span class="st">"components"</span>])</span>
+<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a><span class="co"># Illustrative values for the parameters normally estimated from data.</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a>values <span class="op">=</span> <span class="bu">dict</span>(</span>
+<span id="cb9-9"><a href="#cb9-9" aria-label="9"></a>    encoding_drift_rate<span class="op">=</span><span class="fl">0.5</span>, start_drift_rate<span class="op">=</span><span class="fl">0.4</span>, recall_drift_rate<span class="op">=</span><span class="fl">0.6</span>,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-label="10"></a>    learning_rate<span class="op">=</span><span class="fl">0.5</span>, shared_support<span class="op">=</span><span class="fl">0.2</span>, item_support<span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-label="11"></a>    primacy_scale<span class="op">=</span><span class="fl">1.5</span>, primacy_decay<span class="op">=</span><span class="fl">0.5</span>, choice_sensitivity<span class="op">=</span><span class="fl">3.0</span>,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-label="12"></a>    semantic_scale<span class="op">=</span><span class="fl">0.5</span>, stop_probability_growth<span class="op">=</span><span class="fl">2.0</span>,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-label="13"></a>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-label="14"></a><span class="cf">assert</span> values.keys() <span class="op">==</span> spec[<span class="st">"parameters"</span>][<span class="st">"free"</span>].keys()</span>
+<span id="cb9-15"><a href="#cb9-15" aria-label="15"></a>parameters <span class="op">=</span> {<span class="op">**</span>spec[<span class="st">"parameters"</span>][<span class="st">"fixed"</span>], <span class="op">**</span>values}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Give each participant the same parameter values. <a href="../overview/simulation.html">Dataset simulation</a> returns recall positions in the same format as the observations. The random key makes the example reproducible.</p>
+<div id="analyses-code-6" class="cell" data-execution_count="6">
+<details open="" class="code-fold">
+<summary>6 — Simulate each mixed list once and score it</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="im">from</span> jaxcmr.simulation <span class="im">import</span> simulate_dataset</span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>columns <span class="op">=</span> {key: jnp.full(ids.shape, x) <span class="cf">for</span> key, x <span class="kw">in</span> parameters.items()}</span>
+<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a>columns[<span class="st">"subject"</span>] <span class="op">=</span> ids</span>
+<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a>predicted <span class="op">=</span> simulate_dataset(</span>
+<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a>    Factory, data, similarity, columns, mixed,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a>    experiment_count<span class="op">=</span><span class="dv">1</span>, rng<span class="op">=</span>jax.random.key(<span class="dv">7</span>),</span>
+<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-label="9"></a><span class="bu">print</span>(<span class="ss">f"Observed:  </span><span class="sc">{</span>rate<span class="sc">:.1%}</span><span class="ss">"</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-label="10"></a><span class="bu">print</span>(<span class="ss">f"Simulated: </span><span class="sc">{</span>six_or_more(predicted)<span class="sc">:.1%}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Observed:  84.1%
+Simulated: 85.4%</code></pre>
+</div>
+</div>
+</section>
+<section id="use-the-measure-to-evaluate-parameter-values" class="level2">
+<h2 class="anchored" data-anchor-id="use-the-measure-to-evaluate-parameter-values">Use the measure to evaluate parameter values</h2>
+<p><span id="using-spc-as-the-loss-summary"></span>We can ask how closely CMR reproduces the observed proportion at different values of <code>stop_probability_growth</code>. This parameter affects how likely recall is to continue. Supply <code>six_or_more</code> to <code>make_factory</code> to build a <a href="../fitting/behaviour.html">mean squared error objective</a>. The objective calls our function on both the observations and the simulated responses.</p>
+<p>Each column below contains one candidate value. The objective simulates each list four times per candidate, pools the simulated lists, then squares the difference between the two proportions. We are evaluating two choices here. An optimizer could make many such calls during a fit.</p>
+<div id="analyses-code-7" class="cell" data-execution_count="7">
+<details open="" class="code-fold">
+<summary>7 — Evaluate two choices for the stopping parameter</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a><span class="im">from</span> jaxcmr.loss.mse <span class="im">import</span> make_factory</span>
+<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-label="3"></a>SixRecallLoss <span class="op">=</span> make_factory({<span class="st">"six_or_more"</span>: six_or_more}, simulation_count<span class="op">=</span><span class="dv">4</span>, seed<span class="op">=</span><span class="dv">7</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-label="4"></a>loss <span class="op">=</span> SixRecallLoss(Factory, data, similarity)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-label="5"></a>names <span class="op">=</span> (<span class="st">"stop_probability_growth"</span>,)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-label="6"></a>candidates <span class="op">=</span> jnp.array([[<span class="fl">1.0</span>, <span class="fl">2.0</span>]])</span>
+<span id="cb12-7"><a href="#cb12-7" aria-label="7"></a>base <span class="op">=</span> {key: x <span class="cf">for</span> key, x <span class="kw">in</span> parameters.items() <span class="cf">if</span> key <span class="kw">not</span> <span class="kw">in</span> names}</span>
+<span id="cb12-8"><a href="#cb12-8" aria-label="8"></a>errors <span class="op">=</span> loss(rows, base, names, candidates)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-label="9"></a><span class="cf">for</span> growth, error <span class="kw">in</span> <span class="bu">zip</span>(candidates[<span class="dv">0</span>], errors):</span>
+<span id="cb12-10"><a href="#cb12-10" aria-label="10"></a>    <span class="bu">print</span>(<span class="ss">f"Growth </span><span class="sc">{</span>growth<span class="sc">:.1f}</span><span class="ss">   Squared error </span><span class="sc">{</span>error<span class="sc">:.5f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Growth 1.0   Squared error 0.13534
+Growth 2.0   Squared error 0.00008</code></pre>
+</div>
+</div>
+<p>The single simulation above and the four repetitions here use different random draws. The squared error comes from the four repetitions.</p>
+<p>When writing your own measure, use JAX operations on the arrays so that JAX can trace the calculation. Return the same shape however many rows you receive. Here a single proportion works for both 246 observed lists and 984 simulated lists.</p>
+<p>For a measure with several values, the loss omits positions where the observed value is undefined. An undefined prediction at a position with a valid observation gives infinite loss. So does a measure with no usable observed values.</p>
+<p>See <a href="../overview/losses.html">Loss Functions</a> for the way candidate values enter an objective. <span id="arranging-comparisons-and-saving-figures"></span>For graphs, see <a href="../reference/plotting.html">plotting functions</a>. For the calculation of an existing measure, see <a href="../analyses/index.html">Behavioural analyses</a> or look up the <a href="../reference/analyses.html">analysis functions</a>.</p>
 
 
 </section>
@@ -1432,38 +1806,6 @@ Participant summary shape: (123, 12)</code></pre>
   </div>
 </nav>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 

@@ -11,7 +11,7 @@ The first few items on the list form particularly strong associations from conte
 
 Each list begins with a fresh context and two associative matrices. The feature vector $\mathbf f_i$ has a single active unit identifying item $i$. Repeated presentations of an item share that unit. Temporal context $\mathbf c$ contains one unit per item and an additional unit representing the start of the list. Initially only the start unit is active.
 
-Using column vectors, $M^{FC}$ maps item features to context. Initially $M^{FC}\mathbf f_i=(1-L)\mathbf e_i$, where $\mathbf e_i$ identifies the corresponding context unit. In the reverse direction, each item unit in context initially provides support $d$ to the matching item and $b$ to each other item. The start unit provides zero initial support.
+Using column vectors, $M^{FC}$ maps item features to context. Initially $M^{FC}\mathbf f_i=(1-\gamma_{FC})\mathbf e_i$, where $\mathbf e_i$ identifies the corresponding context unit. In the reverse direction, each item unit in context initially provides support $\delta$ to the matching item and $\alpha$ to each other item. The start unit provides zero initial support.
 
 The item retrieves a contextual input $\mathbf u=M^{FC}\mathbf f_i$ normalised to unit length. A zero input remains zero. Context changes according to
 
@@ -20,10 +20,10 @@ $$
 \rho=\sqrt{1+\beta^2[(\mathbf c^\top\mathbf u)^2-1]}-\beta\mathbf c^\top\mathbf u .
 $$
 
-For nonzero input, $\rho$ maintains the length of the unit context vector. During study $\beta=\beta_e$. At study position $t$, counting from zero and ignoring padding, the primacy factor is $p_t=1+A\exp(-kt)$. Learning adds
+For nonzero input, $\rho$ maintains the length of the unit context vector. During study $\beta=\beta_{\mathrm{enc}}$. At study position $t$, counting from zero and ignoring padding, the primacy factor is $p_t=1+\phi_s\exp(-\phi_d t)$. Learning adds
 
 $$
-\Delta M^{FC}=L\mathbf h\mathbf f_i^\top,\qquad
+\Delta M^{FC}=\gamma_{FC}\mathbf h\mathbf f_i^\top,\qquad
 \Delta M^{CF}=w_t\mathbf f_i\mathbf h^\top .
 $$
 

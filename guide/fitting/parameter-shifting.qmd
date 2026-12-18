@@ -1,0 +1,32 @@
+---
+title: Changing a fitted parameter
+---
+
+Does reinstating temporal context help explain why people tend to recall neighbouring words in succession? Start from a fitted CMR model. Compare its predictions with the predictions it makes when recalling a word leaves temporal context unchanged.
+
+## Make one change
+
+In [Parameter shifting](../templates/parameter_shifting.ipynb), use the original study file and the JSON from your fit. The [four saved plots](../templates/parameter_shifting.ipynb#example-results) vary drift during study. To vary reinstatement during recall instead, use these settings with the supplied CMR fit.
+
+```python
+fit_paths = {"CMR": "data/examples/Dupertuys2026_CMR_fit_best_of_4.json"}
+parameter_sweeps = {
+    "Reinstatement": {
+        "fit": "CMR",
+        "parameter": "recall_drift_rate",
+        "values": [0.0, 0.25, 0.5],
+    }
+}
+```
+
+The notebook first simulates the fitted model. Each further simulation starts from the same estimates and replaces the specified value. The lists, simulator and random seed stay the same. For individual fits the replacement applies to everyone. The other estimates remain specific to each person.
+
+In CMR, zero preserves the temporal cue present at the start of recall. The words still available and any cue from semantic similarity can still change. In eCMR, source reinstatement is ordinarily tied to temporal reinstatement. Changing the shared rate affects both. Check the [parameter table](../models/configure.qmd) before interpreting the result. Use `parameter_interventions` to replace several independently specified values together.
+
+## Examine a prediction
+
+Compare [first recalls](../analyses/recall.qmd#nth) and [lag-CRP](../analyses/lag-crp.qmd) across the saved response files. The rate only takes effect after a retrieval, so the first choice in CMR should have the same distribution. If reinstatement contributes to temporal clustering, weakening it should reduce the tendency to make short transitions. Check [recall totals and stopping](../analyses/recall.qmd#stopping) too. Changing the cue may affect which transitions are possible.
+
+This comparison asks what the parameter does with the other estimates held constant. To ask whether the remaining parameters can compensate, [fit the model again](index.qmd) with the parameter fixed and [compare the fits](../evaluation/comparison.qmd). These questions can have different answers.
+
+[Simulation in Python](../overview/simulation.ipynb) · [Simulation API](../reference/simulation.qmd)

@@ -9,9 +9,9 @@ The [stopping and choice equations](cmr.qmd#stopping) apply to the sum of these 
 ::: {.callout-note collapse="true" appearance="simple"}
 ## Context representation and retrieval equations
 
-Apply the [CMR study equations](cmr.qmd#study) separately to the temporal ($T$) and source ($S$) components, with their respective learning weights. Both item-to-context matrices use $L$. The source vector has three units representing list onset, emotional items and neutral items. At list onset only the first unit is active. Initially, $M^{FC}_S$ maps each item onto its category with strength $1-L$ and $M^{CF}_S$ is zero.
+Apply the [CMR study equations](cmr.qmd#study) separately to the temporal ($T$) and source ($S$) components, with their respective learning weights. Both item-to-context matrices use $\gamma_{FC}$. The source vector has three units representing list onset, emotional items and neutral items. At list onset only the first unit is active. Initially, $M^{FC}_S$ maps each item onto its category with strength $1-\gamma_{FC}$ and $M^{CF}_S$ is zero.
 
-The study drift rates are $\beta_e$ and $\beta_e^s$ (default 1). Both components reinstate their initial states at rate $\beta_0$ before recall. The recall drift rates are $\beta_r$ and $\beta_r^s$ (default $\beta_r$). Support for item $i$ after recall of $j$ is
+The study drift rates are $\beta_{\mathrm{enc}}$ and $\beta_{\mathrm{enc}}^s$ (default 1). Both components reinstate their initial states at rate $\beta_{\mathrm{start}}$ before recall. The recall drift rates are $\beta_{\mathrm{rec}}$ and $\beta_{\mathrm{rec}}^s$ (default $\beta_{\mathrm{rec}}$). Support for item $i$ after recall of $j$ is
 
 $$
 a_i=(M^{CF}_T\mathbf c_T)_i+(M^{CF}_S\mathbf c_S)_i+s S_{ji}.

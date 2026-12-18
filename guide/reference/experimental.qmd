@@ -13,12 +13,20 @@ questions about interpretation or suitability for a particular experiment.
 - [`cue_centered_lagrank`](experimental-cue_centered_lagrank.qmd)
 - [`log_odds_crp`](experimental-log_odds_crp.qmd)
 
-Prepared inference and unordered recall:
+## Prepared inference and unordered recall
 
 - [Prepared observations](experimental-prepared.qmd)
 - [Prepared fitting](experimental-prepared-fitting.qmd)
 - [Permutation likelihood](experimental-permutation.qmd)
 
-Retrieval decisions:
+## Retrieval decisions
 
 - [Finite-window race](experimental-finite-window-race.qmd)
+
+## Cross-validation {#cross-validation}
+
+For [out-of-sample prediction](../evaluation/prediction.qmd), use the [leave-one-participant-out notebook](../templates/leave_one_out.ipynb). It fits the training participants and scores the held-out participant directly.
+
+The separate `jaxcmr.experimental.cross_validation` driver mixes pooled fitting with participant-level scoring and can return incorrect held-out scores. Do not use its results for scientific comparisons.
+
+`CVResult` describes the fits, participant identifiers and scores for each fold. When preparing a [`CVComparison`](summarize.qmd#jaxcmr.summarize.CVComparison) from independently verified results, keep the model name, integer `subject` IDs and held-out objectives in `cv_fitness` aligned. Rearranging the experimental driver's output cannot correct its scores.

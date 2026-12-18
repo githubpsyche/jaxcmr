@@ -6,18 +6,32 @@ Which items do people remember, in what order and how much do they recall? The C
 
 Consider the tendency to recall two words in succession if they were studied close together in time. In CMR, the words become associated with similar states of temporal context. Recalling one word partly reinstates its study context, which in turn can cue recall of the other word.
 
-## Choosing a specification
+[Introduction to CMR](introduction.qmd) follows one list from study through recall.
+
+## Choosing a specification {#choosing-a-specification}
 
 Start with [CMR](cmr.qmd) to examine how the order of study affects the order of recall. If your question concerns memory for emotional events, the two emotional CMR (eCMR) specifications also represent *source context*. This component of context reflects whether recently experienced items were emotional or neutral. Both use temporal and source context to cue recall.
 
 Suppose someone remembers when a photograph appeared in a list but little about the emotional character of the surrounding photographs. Would an emotional photograph still have an advantage over a neutral photograph studied in the same position? In *source-only* eCMR, the advantage depends on the cue from source context. In *broad* eCMR, the cue from temporal context can also favour the emotional photograph.
 
-{{< include _inventory.md >}}
+[CMR3](cmr3-simplified.qmd) distinguishes positive from negative experiences. A neutral picture can become associated with the feelings evoked by earlier pictures even though it contributes no valence of its own. A separate arousal score can strengthen learning.
 
-Each model page describes the assumptions, equations and parameters of that specification and how it differs from the published account. All three can incorporate [semantic associations](semantics.qmd) when you have a measure of similarity between items.
+Do people report everything that comes to mind? In [monitored CMR2](cmr2-monitored.qmd) a person can withhold a word that brings back the wrong temporal context. In [monitored CMR3](cmr3-monitored.qmd) a match in valence also contributes to that decision. Both models predict the consequences of thinking of a word even when it goes unreported.
+
+## Data and fitting options {#data-and-fitting-options}
+
+[]{#choosing-how-to-fit}All six use the [four recall fields](../data/index.qmd). The table shows what else each model requires. Use [sequence likelihood](../fitting/likelihood.qmd) to fit the order of responses and the decision to stop. Use [mean squared error (MSE)](../fitting/behaviour.qmd) to fit selected measures of recall. The monitored models require MSE because some retrievals go unreported.
+
+::: {.table-responsive role="region" aria-label="Model specifications and fitting options" tabindex="0"}
+{{< include _inventory.md >}}
+:::
+
+CMR3 can also use separate `arousal` scores. All six can incorporate [semantic associations](semantics.qmd) if you supply `pres_itemids` and a similarity matrix.
+
+Select a model name for its assumptions, parameters, equations and differences from the published account.
 
 ## What can the models explain?
 
-All three predict which item a person recalls first, which items follow and when recall ends. This lets you examine both the number of items recalled and the organisation of recall. The models describe correct, unrepeated recalls. They make no predictions about response times or intrusions.
+All six predict which item a person recalls first, which items follow and when recall ends. This lets you examine both the number of items recalled and the organisation of recall. The fitting notebook scores the first correct report of each item. It omits response times and intrusions. The monitored models also track repeated retrievals internally.
 
-[Configuring a model](configure.qmd) describes the data each specification needs and how to change its assumptions. The [model API](../reference/models.qmd) lists additional implementations. For example, if you want to explain why people tend to recall positive words together and negative words together, the [CMR3 implementation](../reference/models.qmd#cmr3) represents the two valences separately.
+[Configuring a model](configure.qmd) describes the data each specification needs and how to change its assumptions. The [model API](../reference/models.qmd) lists additional implementations. The [experimental session procedure](sessions.qmd) allows items from earlier lists to compete at recall.

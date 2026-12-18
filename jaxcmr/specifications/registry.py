@@ -1,7 +1,7 @@
 """Named free-recall specifications shared by the guide and fitting tools."""
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import isfinite
 from numbers import Real
 
@@ -28,6 +28,35 @@ type Fixed = Mapping[str, float | bool]
 type Free = Mapping[str, list[float] | Bounds]
 
 
+_NEUTRAL = {
+    "encoding_drift_rate": "0 leaves temporal context unchanged during study.",
+    "start_drift_rate": "0 preserves the context at the end of study.",
+    "recall_drift_rate": "0 prevents temporal reinstatement. Check tied rates.",
+    "learning_rate": "0 prevents new item-to-context learning.",
+    "shared_support": "0 removes initial support from other item units.",
+    "item_support": "Set equal to shared_support to remove the matching advantage.",
+    "primacy_scale": "0 removes primacy.",
+    "primacy_decay": "0 gives a constant increment. Use primacy_scale = 0 to remove it.",
+    "choice_sensitivity": "1 gives proportional choice. There is no off setting.",
+    "semantic_scale": "0 removes the semantic cue.",
+    "stop_probability_scale": "0 removes baseline stopping only.",
+    "stop_probability_growth": "No neutral value. Must be positive.",
+    "learn_after_context_update": "False uses the preceding context.",
+    "allow_repeated_recalls": "False excludes repeats. Set by the specification.",
+    "emotion_scale": "0 removes source support with multiplicative learning. Check tied effects.",
+    "emotion_encoding_drift_rate": "0 prevents source drift during study.",
+    "emotion_recall_drift_rate": "0 prevents source drift during retrieval.",
+    "temporal_emotion_scale": "0 removes extra temporal learning.",
+    "modulate_emotion_by_primacy": "False uses additive learning.",
+    "modulate_temporal_emotion_by_primacy": "False uses a constant increment.",
+    "phi_emot_modulates_temporal": "False omits temporal enhancement. Set by the specification.",
+    "arousal_scale": "0 removes enhancement by arousal.",
+    "monitoring_threshold": "0 accepts every retrieved item.",
+    "repetition_penalty": "0 permits repetition without a penalty.",
+    "suppression_retention": "0 clears the penalty after another retrieval.",
+}
+
+
 @dataclass(frozen=True)
 class Parameter:
     """A tuple gives search bounds, a name indicates a tie and None means inactive."""
@@ -37,52 +66,57 @@ class Parameter:
     meaning: str
     default: Setting
 
+    @property
+    def neutral(self) -> str:
+        """Explain what can be switched off independently of the default."""
+        return _NEUTRAL[self.name]
+
 
 BASE = (
     Parameter(
         "encoding_drift_rate",
-        "βₑ",
+        "β_enc",
         "How much a studied item changes temporal context.",
         UNIT,
     ),
     Parameter(
         "start_drift_rate",
-        "β₀",
+        "β_start",
         "How much of the initial context is reinstated at the outset of recall.",
         UNIT,
     ),
     Parameter(
         "recall_drift_rate",
-        "βᵣ",
+        "β_rec",
         "How much of the temporal context associated with a recalled item is reinstated.",
         UNIT,
     ),
     Parameter(
         "learning_rate",
-        "L",
+        "γ_FC",
         "Strength of learning from items to context. Larger values reduce the initial association.",
         UNIT,
     ),
     Parameter(
         "shared_support",
-        "b",
+        "α",
         "Initial support from another item's context unit.",
         POSITIVE,
     ),
     Parameter(
         "item_support",
-        "d",
+        "δ",
         "Initial support from the item's own context unit.",
         POSITIVE,
     ),
     Parameter(
         "primacy_scale",
-        "A",
+        "φ_s",
         "Increase in context-to-item learning for the first item on the list.",
         POSITIVE,
     ),
     Parameter(
-        "primacy_decay", "k", "How quickly the early study advantage fades.", POSITIVE
+        "primacy_decay", "φ_d", "How quickly the early study advantage fades.", POSITIVE
     ),
     Parameter(
         "choice_sensitivity",
@@ -93,13 +127,13 @@ BASE = (
     Parameter(
         "semantic_scale",
         "s",
-        "Contribution of similarity to the most recently recalled item. Requires a similarity matrix.",
+        "Contribution of similarity to the most recently retrieved item. Requires a similarity matrix.",
         SCALE,
     ),
     Parameter(
         "stop_probability_scale",
         "a",
-        "Probability of stopping before the first recall. Sets the minimum thereafter.",
+        "Probability of stopping before the first retrieval. A withheld item can precede the first report.",
         0.001,
     ),
     Parameter(
@@ -128,13 +162,13 @@ def emotional_parameters(broad: bool) -> tuple[Parameter, ...]:
         ),
         Parameter(
             "emotion_encoding_drift_rate",
-            "βₑˢ",
+            "β_enc (source)",
             "How much a studied item changes source context.",
             1.0,
         ),
         Parameter(
             "emotion_recall_drift_rate",
-            "βᵣˢ",
+            "β_rec (source)",
             "How much a recalled item changes source context.",
             "recall_drift_rate",
         ),
@@ -202,6 +236,101 @@ def _spec(
     )
 
 
+def _cmr3_parameters() -> tuple[Parameter, ...]:
+    return (
+        Parameter(
+            "emotion_scale",
+            "γ_emot",
+            "Strength of learning from valence context to items.",
+            SCALE,
+        ),
+        Parameter(
+            "emotion_encoding_drift_rate",
+            "β_emot,enc",
+            "Change in valence context during study.",
+            UNIT,
+        ),
+        Parameter(
+            "emotion_recall_drift_rate",
+            "β_emot,rec",
+            "Change in valence context during retrieval.",
+            "emotion_encoding_drift_rate",
+        ),
+        Parameter(
+            "arousal_scale",
+            "Arousal gain",
+            "Additional learning from both contexts for each unit of arousal.",
+            SCALE,
+        ),
+    )
+
+
+def _monitoring_parameters(maximum: float) -> tuple[Parameter, ...]:
+    return (
+        Parameter(
+            "monitoring_threshold",
+            "c_thresh",
+            "Minimum contextual match required to report a retrieval.",
+            (0.0, maximum),
+        ),
+        Parameter(
+            "repetition_penalty",
+            "ω",
+            "Immediate penalty on choosing the same item again.",
+            POSITIVE,
+        ),
+        Parameter(
+            "suppression_retention",
+            "α (retention)",
+            "Fraction of the penalty remaining after another retrieval.",
+            UNIT,
+        ),
+    )
+
+
+def _retrieved_context_spec(name: str, *, valence: bool, monitored: bool) -> ModelSpec:
+    """Keep the response rule, simulator and admissible objective together."""
+    fields = FIELDS
+    parameters = BASE
+    components = COMPONENTS.copy()
+    if valence:
+        fields += ("pres_itemids", "valence")
+        parameters += _cmr3_parameters()
+    if monitored:
+        parameters = tuple(
+            replace(p, default=True) if p.name == "allow_repeated_recalls" else p
+            for p in parameters
+        ) + _monitoring_parameters(2.0 if valence else 1.0)
+        components["response_policy_create_fn"] = (
+            "jaxcmr.components.support_ratio.RetrievedSupportRatioRelativeChoice"
+        )
+        module = "monitored_cmr3" if valence else "monitored_cmr2"
+        description = (
+            "A retrieved item is reported if its temporal and valence contexts match sufficiently."
+            if valence
+            else "Reporting depends on the match between retrieved and current temporal context."
+        )
+    else:
+        module = "additive_semantic_cmr3"
+        description = "Positive and negative contexts guide retrieval. Every retrieval is reported once."
+    factory = f"jaxcmr.models.{module}.make_factory"
+    return ModelSpec(
+        name,
+        description,
+        name.lower().replace("_", "-"),
+        fields,
+        parameters,
+        factory,
+        factory,
+        tuple(components.items()),
+        loss=(
+            "jaxcmr.specifications.objectives.DefaultBehaviouralMseLoss"
+            if monitored
+            else "jaxcmr.loss.sequence_likelihood.MemorySearchLikelihoodLoss"
+        ),
+    )
+
+
 _MODELS = {
     m.name: m
     for m in (
@@ -223,6 +352,9 @@ _MODELS = {
             emotional=True,
             broad=True,
         ),
+        _retrieved_context_spec("CMR3_simplified", valence=True, monitored=False),
+        _retrieved_context_spec("CMR3_monitored", valence=True, monitored=True),
+        _retrieved_context_spec("CMR2_monitored", valence=False, monitored=True),
     )
 }
 
@@ -235,7 +367,8 @@ def list_models() -> pd.DataFrame:
                 "model": m.name,
                 "description": m.description,
                 "required": ", ".join(m.fields),
-                "optional": "Similarity matrix with pres_itemids",
+                "optional": "Similarity matrix with pres_itemids"
+                + (", arousal" if m.name.startswith("CMR3") else ""),
             }
             for m in _MODELS.values()
         ]
@@ -255,7 +388,7 @@ def _number(key: str, value: object) -> float:
     number = float(value)
     if number < 0:
         raise ValueError(f"{key} must be finite and nonnegative.")
-    if key.endswith("_rate") and number > 1:
+    if (key.endswith("_rate") or key == "suppression_retention") and number > 1:
         raise ValueError(f"{key} must be between zero and one.")
     if key == "stop_probability_scale" and number >= 1:
         raise ValueError("stop_probability_scale must be below one.")
@@ -316,6 +449,7 @@ def _parameter_row(
         "parameter": parameter.name,
         "symbol": parameter.symbol,
         "meaning": parameter.meaning,
+        "neutral": parameter.neutral,
         "value": None,
         "lower": None,
         "upper": None,
@@ -358,6 +492,12 @@ def configure_model(
     _validate_overrides(spec, fixed, free)
     if data is not None:
         validate_trials(data, spec.fields)
+        if name.startswith("CMR3"):
+            from jaxcmr.components.factory import source_categories_by_item
+            from jaxcmr.models.additive_semantic_cmr3 import _arousal_by_item
+
+            valence = source_categories_by_item(data, signed=True)
+            _arousal_by_item(data, valence.shape[1])
     if similarity is not None:
         validate_similarity(similarity, data)
     elif "semantic_scale" in free or fixed.get("semantic_scale", 0) != 0:
@@ -372,6 +512,11 @@ def configure_model(
         setting = _resolve_setting(
             parameter, fixed, free, has_similarity=similarity is not None
         )
+        if parameter.name == "monitoring_threshold":
+            maximum = 2 if name.startswith("CMR3") else 1
+            upper = setting[1] if isinstance(setting, tuple) else setting
+            if not isinstance(upper, (int, float)) or upper > maximum:
+                raise ValueError(f"monitoring_threshold must be at most {maximum}.")
         rows.append(_parameter_row(parameter, setting))
         # Omit tied keys so eCMR follows the parent's current value during fitting.
         if isinstance(setting, tuple):
@@ -406,5 +551,12 @@ def parameter_table(config) -> pd.DataFrame:
         "tied_to",
         "reason",
         "meaning",
+        "neutral",
     ]
-    return pd.DataFrame(config["parameter_rows"], columns=pd.Index(columns))
+    table = pd.DataFrame(config["parameter_rows"], columns=pd.Index(columns))
+    # Early named fits predate the neutral column. Leave their settings intact.
+    spec = _MODELS.get(config.get("model"))
+    if spec and config.get("model_factory") in (spec.factory, spec.semantic_factory):
+        neutral = {p.name: p.neutral for p in spec.parameters}
+        table["neutral"] = table["neutral"].fillna(table["parameter"].map(neutral))
+    return table

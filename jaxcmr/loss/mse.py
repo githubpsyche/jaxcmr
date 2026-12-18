@@ -7,8 +7,8 @@ the analysis you use on observed recall. It applies that function to the
 observed dataset and to a simulated dataset with the same study lists.
 
 Each candidate parameter set generates several recalls per trial. The model
-can stop early, and only response slots up to the observed response count
-are retained. Candidates use the same random keys. With several analyses,
+determines how many items are reported, including on lists with no
+observed recalls. Candidates use the same random keys. With several analyses,
 all predicted summaries come from the same simulated responses.
 ``make_factory`` lets you give a fitter that combination of analyses, their
 weights, and the scales used to compare their squared errors. Discrete
@@ -19,7 +19,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from typing import Literal, Protocol
 
 import jax.numpy as jnp
-from jax import random, vmap
+from jax import lax, random, vmap
 
 from jaxcmr.analyses.cat_spc import cat_spc
 from jaxcmr.analyses.spc import spc
@@ -135,8 +135,6 @@ class MemorySearchMseLoss:
         self.simulation_keys = vmap(lambda key: random.split(key, simulation_count))(
             random.split(per_trial_key, trial_count)
         )
-        totals = jnp.count_nonzero(self.dataset["recalls"], axis=1)
-        self.trial_masks = jnp.arange(self.list_length)[None, :] < totals[:, None]
 
     def init_model_for_retrieval(
         self, trial_index: Integer[Array, ""], parameters: Parameters
@@ -167,7 +165,7 @@ class MemorySearchMseLoss:
             recalls = vmap(
                 lambda key: simulate_free_recall(model, self.list_length, key)[1]
             )(self.simulation_keys[trial_index])
-            return recalls * self.trial_masks[trial_index]
+            return recalls
 
         recalls = vmap(simulate)(trial_indices).reshape(-1, self.list_length)
         repeated = select_trials(
@@ -235,7 +233,8 @@ class MemorySearchMseLoss:
                 self._simulate_trials(trial_indices, parameters), targets
             )
 
-        return vmap(score, in_axes=1)(x)
+        # Bound memory for a population of candidates, each simulating many lists.
+        return lax.map(score, x.T)
 
     def __call__(
         self,

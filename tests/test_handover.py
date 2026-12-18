@@ -9,7 +9,7 @@ import pytest
 
 from jaxcmr.helpers import save_dict_to_hdf5
 from jaxcmr.specifications import configure_model
-from jaxcmr.specifications.records import choose_fit_path, load_fit_features, run_settings
+from jaxcmr.specifications.records import choose_fit_path, load_fit_features, run_settings, settings_table
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "guide/examples/results"
@@ -53,7 +53,7 @@ def test_participant_exports_reproduce_summary(name):
     assert len(intervals) and (intervals.low <= intervals.high).all()
 
 
-def test_resume_requires_matching_inputs_and_settings(tmp_path):
+def test_input_versions_are_managed_by_the_caller(tmp_path):
     data = dict(
         subject=np.array([[1]]),
         listLength=np.array([[2]]),
@@ -82,41 +82,51 @@ def test_resume_requires_matching_inputs_and_settings(tmp_path):
             enable_x64=True,
         )
 
-    def path_for(settings, action="fit_if_missing"):
-        return choose_fit_path(tmp_path, "CMR", settings, action)
-
     first = request()
-    path, saved, signature = path_for(first)
-    assert saved is None
-    path.write_text(json.dumps(dict(first, request_hash=signature)))
-    assert path_for(first)[1]["request_hash"] == signature
-    assert path_for(first, "estimate")[0] != path
-    for changed in (
-        request(fixed={"semantic_scale": 0}),
-        first | {"pooled": False},
-        first | {"selected_trial_indices": [1]},
-        request(free={"semantic_scale": [0, 1]}),
-    ):
-        assert path_for(changed)[0] != path
-        assert path_for(changed)[1] is None
+    assert "input_hashes" not in first
     np.testing.assert_array_equal(load_fit_features(first, tmp_path), matrix)
     np.save(tmp_path / "ratings.npy", matrix.T)
-    assert path_for(request())[1] is None
-    with pytest.raises(ValueError, match="Input changed"):
-        load_fit_features(first, tmp_path)
+    np.testing.assert_array_equal(load_fit_features(first, tmp_path), matrix.T)
+    legacy = first | {"input_hashes": {"embedding_path": "old"}}
+    np.testing.assert_array_equal(load_fit_features(legacy, tmp_path), matrix.T)
 
 
-def test_saved_practice_run_has_matching_outputs():
+def test_choose_fit_path_protects_every_file_without_reading_it(tmp_path):
+    assert choose_fit_path(tmp_path, "run").name == "run.json"
+    for filename in ("run.json", "run_002_parameters.csv", "run_003_README.txt"):
+        (tmp_path / filename).write_text("earlier output")
+    assert choose_fit_path(tmp_path, "run").name == "run_004.json"
+    with pytest.raises(ValueError, match="filename"):
+        choose_fit_path(tmp_path, "../escape")
+
+
+def test_neutral_settings_for_earlier_named_fits():
+    for path in (ROOT / "data/examples").glob("*.json"):
+        record = json.loads(path.read_text())
+        table = settings_table(record).set_index("parameter")
+        assert table.neutral.fillna("").str.len().min() > 0
+        assert table.loc["semantic_scale", "neutral"].startswith("0 ")
+        assert record == json.loads(path.read_text())
+
+
+def test_example_outputs_use_one_table_for_parameters_and_fit_statistics():
     directory = RESULTS / "fits"
-    fit = json.loads(next(directory.glob("*.json")).read_text())
-    table = pd.read_csv(next(directory.glob("*_parameters.csv"))).set_index("parameter")
-    summary = pd.read_csv(next(directory.glob("*_summary.csv"))).iloc[0]
-    assert summary.trials == len(fit["selected_trial_indices"]) == 492
-    assert summary.free_parameters == len(fit["free"]) == 11
-    assert summary.objective == pytest.approx(summary.rescored)
-    assert table.loc["emotion_recall_drift_rate", "status"] == "tied"
-    assert (
-        table.loc["emotion_recall_drift_rate", "value"] == table.loc["recall_drift_rate", "value"]
-    )
-    assert table.loc["semantic_scale", "status"] == "free"
-    assert table.loc["temporal_emotion_scale", "status"] == "inactive"
+    assert not list(directory.glob("*_summary.csv"))
+    fits = list(directory.glob("*.json"))
+    assert fits
+    for path in fits:
+        fit = json.loads(path.read_text())
+        table = pd.read_csv(path.with_name(path.stem + "_parameters.csv")).set_index("parameter")
+        assert path.with_name(path.stem + "_README.txt").is_file()
+        assert (table.trials == len(fit["selected_trial_indices"])).all()
+        assert (table.free_parameters == len(fit["free"])).all()
+        assert (table.subject == -1).all()
+        assert not {"objective", "rescored"} & set(table)
+        np.testing.assert_allclose(table.log_likelihood, -fit["fitness"][0])
+        np.testing.assert_allclose(table.AIC, 2 * (len(fit["free"]) + fit["fitness"][0]))
+        assert table.neutral.notna().all()
+        assert table.loc["semantic_scale", "status"] == "free"
+        if fit["model"] == "eCMR_source_only":
+            assert table.loc["emotion_recall_drift_rate", "status"] == "tied"
+            assert table.loc["emotion_recall_drift_rate", "value"] == table.loc["recall_drift_rate", "value"]
+            assert table.loc["temporal_emotion_scale", "status"] == "inactive"

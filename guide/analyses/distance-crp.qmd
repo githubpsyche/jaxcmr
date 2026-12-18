@@ -4,6 +4,8 @@ title: Distance-CRP
 
 How often does recall move to an item similar to the one just recalled? A distance conditional response probability (distance-CRP) groups the possible next items by their distance from the previous recall. Small distances indicate greater similarity.
 
+![The photographs most similar in meaning to the last recall fall in the leftmost bin. On mixed lists, the mean probability of moving to this bin when it was available was 34.0%.](../templates/results/distcrp/example.png){#fig-distcrp fig-alt="Transition probability across four semantic distance bins. The curve falls from 34.0% to 26.3%, then rises to 29.4% and 30.2%."}
+
 [Open the notebook](../templates/distcrp.ipynb) · [Participant probabilities](../templates/results/distcrp/participant_distcrp.csv) · [Group estimates](../templates/results/distcrp/summary_intervals.csv)
 
 ## Choose the distance measure
@@ -27,3 +29,5 @@ Suppose the next items available are at distances 0.2, 0.3 and 0.8, with a bound
 For each participant, sum transitions and opportunities across lists and divide within each bin. A bin with more alternatives can attract more choices even under uniform item choice. A high probability in the nearest bin therefore needs to be interpreted alongside the distribution of alternatives. [Distance clustering](clustering.qmd#distance) ranks the chosen item among those alternatives.
 
 The notebook plots the [mean of defined participant probabilities](aggregation.qmd) with [pointwise confidence intervals](intervals.qmd). Its default example uses the 246 mixed lists. See the [distance-CRP reference](../reference/analyses-distcrp.qmd) for the counting and binning functions.
+
+[Recall analyses in Python](../overview/analyses.ipynb) · [Analysis API](../reference/analyses.qmd)

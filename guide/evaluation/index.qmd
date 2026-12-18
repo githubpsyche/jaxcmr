@@ -1,0 +1,34 @@
+---
+title: Evaluating behavioural predictions
+---
+
+What would a model have to explain for you to accept its account of a result? In the [war photograph study](../tutorials/template-tour.ipynb#measure-the-difference-in-recall), participants studying mixed lists recalled 72.2% of emotional pictures and 55.8% of neutral pictures. The difference was 16.4 percentage points.
+
+Imagine a model that predicts 56.4% and 40.0%. It reproduces the difference exactly while underestimating recall in both categories. Looking at each rate helps identify what the model still needs to explain.
+
+## Specify the pattern
+
+Decide which observations bear on the proposed mechanism before inspecting the simulations. For the two [eCMR accounts](../models/index.qmd), emotion strengthens different associations. A recall advantage on its own may be consistent with either account. The order of recall gives us further questions to ask.
+
+| Question | What to compare in the data and the model |
+|---|---|
+| How large is the emotional advantage? | Both [category recall rates](../analyses/categories.qmd#rate) and the difference within participants on mixed lists |
+| Does the advantage depend on when the picture appeared? | [Recall by category and study position](../analyses/categories.qmd#position) |
+| Do people move between pictures studied close together? | [Lag-CRP](../analyses/lag-crp.qmd), including the balance of forward and backward transitions |
+| Does the model remember too little because it stops early? | [Probability of stopping](../analyses/recall.qmd#stopping) before the first response and after subsequent responses |
+
+## Apply the same analysis twice
+
+1. [Simulate recall](../fitting/simulation.qmd) for the study lists of interest. Check whether the fitted model predicted the number of recalls or was given it.
+2. In the [category recall template](../templates/cat_recall_rate.ipynb), put the observation file first in `data_paths` and add the simulated response files. Give each a name in `data_labels`. Use the same lists, category codes and scoring rules for all files.
+3. Inspect the participant tables. On mixed lists, subtract each participant’s neutral rate from their emotional rate. [Average the differences](../analyses/aggregation.qmd#compare-two-conditions) across participants with both rates. Check the two rates separately as well.
+
+Keep each simulated list with its original participant. Ten repetitions give a more precise prediction for that person. They do not create ten independent participants. [Confidence intervals](../analyses/intervals.qmd#contrasts) for separate means cannot tell you the precision of a paired difference.
+
+## What did the fit already use?
+
+If you fitted category rates directly, agreement on those rates shows how well the search met its target. A lag curve omitted from that [MSE calculation](../fitting/behaviour.qmd) checks another implication of the fitted model. It still describes the same participants and lists. With sequence likelihood the observed transitions already contributed to estimation, even if the fit never calculated a lag curve.
+
+A discrepancy can suggest a [parameter change to investigate](../fitting/parameter-shifting.qmd) or a revision to the model. Record which checks motivated the revision. Use [likelihood and AIC](comparison.qmd) to compare compatible fits and [out-of-sample prediction](prediction.qmd) to test a model on participants excluded from estimation.
+
+[Behavioural templates](../templates.qmd) · [Applying an analysis to simulated recall](../overview/analyses.ipynb#apply-the-measure-to-simulated-recall) · [Recall analysis functions](../reference/analyses.qmd)

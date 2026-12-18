@@ -49,9 +49,12 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4549b6558fff88c68806ee06fb4aabe9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-144cce2bf8a5db5504411f86ab80b291.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4549b6558fff88c68806ee06fb4aabe9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -256,7 +259,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
@@ -270,15 +273,11 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../installation.html"> 
-<span class="menu-text">Setup</span></a>
+<span class="menu-text">Get started</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../tutorials/data-preparation.html"> 
-<span class="menu-text">Tutorials</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../overview/index.html"> 
-<span class="menu-text">Library Guide</span></a>
+    <a class="nav-link" href="../data/index.html">
+<span class="menu-text">Data</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../analyses/index.html" aria-current="page"> 
@@ -289,13 +288,21 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Models</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../reference/index.html"> 
-<span class="menu-text">API Reference</span></a>
+    <a class="nav-link" href="../fitting/index.html">
+<span class="menu-text">Fitting &amp; simulation</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../evaluation/index.html">
+<span class="menu-text">Evaluation</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../templates.html"> 
 <span class="menu-text">Templates</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../overview/index.html">
+<span class="menu-text">Library Guide</span></a>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -425,6 +432,16 @@ ul.task-list li input[type="checkbox"] {
   </nav>
 </details>
 <p>How often does recall move to an item similar to the one just recalled? A distance conditional response probability (distance-CRP) groups the possible next items by their distance from the previous recall. Small distances indicate greater similarity.</p>
+<div id="fig-distcrp" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Transition probability across four semantic distance bins. The curve falls from 34.0% to 26.3%, then rises to 29.4% and 30.2%.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-distcrp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../templates/results/distcrp/example.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The photographs most similar in meaning to the last recall fall in the leftmost bin. On mixed lists, the mean probability of moving to this bin when it was available was 34.0%."><img src="../templates/results/distcrp/example.png" class="img-fluid figure-img" alt="Transition probability across four semantic distance bins. The curve falls from 34.0% to 26.3%, then rises to 29.4% and 30.2%."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-distcrp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The photographs most similar in meaning to the last recall fall in the leftmost bin. On mixed lists, the mean probability of moving to this bin when it was available was 34.0%.
+</figcaption>
+</figure>
+</div>
 <p><a href="../templates/distcrp.html">Open the notebook</a> · <a href="../templates/results/distcrp/participant_distcrp.csv">Participant probabilities</a> · <a href="../templates/results/distcrp/summary_intervals.csv">Group estimates</a></p>
 <section id="choose-the-distance-measure" class="level2">
 <h2 class="anchored" data-anchor-id="choose-the-distance-measure">Choose the distance measure</h2>
@@ -442,6 +459,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Suppose the next items available are at distances 0.2, 0.3 and 0.8, with a boundary at 0.5. The participant recalls the item at 0.3. This transition contributes one opportunity to the nearer bin and one to the farther bin. The nearer bin receives one observed transition even though it contained two alternatives.</p>
 <p>For each participant, sum transitions and opportunities across lists and divide within each bin. A bin with more alternatives can attract more choices even under uniform item choice. A high probability in the nearest bin therefore needs to be interpreted alongside the distribution of alternatives. <a href="../analyses/clustering.html#distance">Distance clustering</a> ranks the chosen item among those alternatives.</p>
 <p>The notebook plots the <a href="../analyses/aggregation.html">mean of defined participant probabilities</a> with <a href="../analyses/intervals.html">pointwise confidence intervals</a>. Its default example uses the 246 mixed lists. See the <a href="../reference/analyses-distcrp.html">distance-CRP reference</a> for the counting and binning functions.</p>
+<p><a href="../overview/analyses.html">Recall analyses in Python</a> · <a href="../reference/analyses.html">Analysis API</a></p>
 
 
 </section>
@@ -1035,6 +1053,38 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      }
+    });
+
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+
+  };
+
+})();
+          </script>
 
 
 

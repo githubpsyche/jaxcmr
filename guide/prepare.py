@@ -74,14 +74,31 @@ def stage():
 
     for name in ["developer-setup.ipynb", *re.findall(r"^\s*- ((?:overview|tutorials)/[\w-]+\.ipynb)\s*$", guide, re.MULTILINE)]:
         prepared[downloads / name] = (GUIDE / name).read_bytes()
+    # The old Model Evaluation download now leads to the chapter on comparison records.
+    if downloads / "overview/fitting.ipynb" in prepared:
+        prepared[downloads / "overview/evaluation.ipynb"] = prepared[downloads / "overview/fitting.ipynb"]
     for source in (GUIDE / "examples").glob("*.ipynb"):
         prepared[downloads / "examples" / source.name] = source.read_bytes()
     for result in (GUIDE / "examples/results").glob("*/*"):
-        if result.suffix in (".csv", ".json"):
+        if result.suffix in (".csv", ".json", ".txt"):
             prepared[GUIDE / "templates" / result.relative_to(GUIDE / "examples")] = result.read_bytes()
+    if (GUIDE / "analyses").is_dir():
+        from guide.tools.analysis_figures import analysis_figures
+
+        prepared.update(analysis_figures(GUIDE / "templates", prepared))
     for name in _EXAMPLE_FILES:
         raw = (ROOT / name).read_bytes()
         prepared[GUIDE / "templates" / name] = raw
+    if (GUIDE / "templates/data/examples/Dupertuys2026_emcr3_scores.csv") in prepared:
+        from io import BytesIO
+        from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+        buffer = BytesIO()
+        with ZipFile(buffer, "w") as archive:
+            for name in _EXAMPLE_FILES:
+                if name == "data/Dupertuys2026.mat" or name.startswith("data/examples/"):
+                    archive.writestr(ZipInfo(name), prepared[GUIDE / "templates" / name], ZIP_DEFLATED)
+        prepared[downloads / "JAXCMR-example-inputs.zip"] = buffer.getvalue()
     prepared[GUIDE / "templates/data/fits/README.md"] = (ROOT / "data/fits/README.md").read_bytes()
 
     full_render = os.environ.get("QUARTO_PROJECT_RENDER_ALL") == "1"
@@ -156,22 +173,24 @@ def prepare_template_index() -> None:
 
 
 def prepare_reference_navigation() -> None:
-    """Use the API sidebar's groups and links for the homepage and reference index."""
+    """Use the Library Guide's reference groups and links for the homepage and reference index."""
     import yaml
 
     project = yaml.safe_load((GUIDE / "_quarto.yml").read_text())
-    sidebar = next(bar for bar in project["website"]["sidebar"] if bar.get("id") == "api-reference")
-    overview = GUIDE / "reference/index.qmd"
+    sidebar = next(bar for bar in project["website"]["sidebar"] if bar.get("id") == "library-guide")
+    reference = next(item for item in sidebar["contents"] if isinstance(item, dict)
+                     and item.get("href") == "reference/index.qmd")
+    overview = GUIDE / reference["href"]
     front_matter = overview.read_text().split("---", 2)[1]
     summaries = yaml.safe_load(front_matter)["page-summaries"]
 
-    home = [f"- [{sidebar['title']}]({overview.relative_to(GUIDE).as_posix()})"]
+    home = [f"  - [{reference['section']}]({reference['href']})"]
     index = []
-    for group in sidebar["contents"]:
+    for group in reference["contents"]:
         if "section" not in group:
             continue
         title, link = group["section"], group["href"]
-        home.append(f"  - [{title}]({link})")
+        home.append(f"    - [{title}]({link})")
         page, _, anchor = link.partition("#")
         if anchor:
             index.extend([f"## {title} {{#{anchor}}}", "", "| Area | Contents |", "|---|---|"])
@@ -241,13 +260,25 @@ def prepare_references(inputs: set[str] | None = None) -> None:
         print(f"Prepared API reference: {page.relative_to(GUIDE)}")
 
 
+def model_symbol(symbol):
+    """Typeset the model notation in Pandoc without changing exported labels."""
+    # The valence and monitoring equations use these short forms.
+    symbol = {"Arousal gain": "g_A", "α (retention)": "α_ret"}.get(symbol, symbol)
+    notation = re.sub(r"_(\S+)", r"~\1~", symbol)
+    return f"[{notation}]{{.text-nowrap}}" if notation else ""
+
+
 def prepare_models():
     """Generate both the selection table and each parameter reference."""
     from jaxcmr.specifications import get_model_spec, list_models
     from jaxcmr.specifications.registry import EPS
 
     output = GUIDE / "models"
-    catalog = ["| Specification | Assumption about memory search |", "|---|---|"]
+    catalog = [
+        "| Specification | Assumption about memory search | Extra fields | Fitting |",
+        "|---|---|---|---|",
+    ]
+    base_fields = get_model_spec("CMR").fields
     for name in list_models().model:
         spec = get_model_spec(name)
         key = (
@@ -265,8 +296,11 @@ def prepare_models():
                 "The range ε to 1 − ε keeps estimates strictly between zero and one."
             ),
             "",
-            "| Parameter | Symbol | Default | Interpretation |",
-            "|----------------|-----|-----------|------------------|",
+            ':::: {.table-responsive role="region" aria-label="Model parameters" tabindex="0"}',
+            '::: {style="min-width: 48rem;"}',
+            "",
+            "| Parameter | [Symbol]{.text-nowrap} | Default | Interpretation | Reference setting |",
+            "|-------------------|----------|-------------|------------------|------------------|",
         ]
         for p in spec.parameters:
             default = p.default
@@ -282,8 +316,13 @@ def prepare_models():
                 status = "Inactive"
             else:
                 status = f"Fixed at `{default}`"
-            rows.append(f"| `{p.name}` | {p.symbol} | {status} | {p.meaning} |")
-        catalog.append(f"| [`{name}`]({spec.page}.qmd) | {spec.description} |")
+            rows.append(f"| `{p.name}` | {model_symbol(p.symbol)} | {status} | {p.meaning} | {p.neutral if default is not None else 'Inactive'} |")
+        rows.extend(["", ":::", "::::"])
+        extra = ", ".join(f"`{field}`" for field in spec.fields if field not in base_fields)
+        fitting = "Likelihood or MSE" if spec.loss.endswith("MemorySearchLikelihoodLoss") else "MSE"
+        catalog.append(
+            f"| [`{name}`]({spec.page}.qmd) | {spec.description} | {extra or 'None'} | {fitting} |"
+        )
         (output / f"_{spec.page}.md").write_text("\n".join(rows) + "\n")
     (output / "_inventory.md").write_text("\n".join(catalog) + "\n")
 

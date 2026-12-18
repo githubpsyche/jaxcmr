@@ -1,0 +1,66 @@
+---
+title: Comparing likelihoods and AIC
+---
+
+Would allowing two effects of emotion to differ improve the fit enough to justify estimating another parameter? [Broad eCMR](../models/broad.qmd) ordinarily ties the effects on temporal and source associations. [Estimating them separately](../models/configure.qmd#separate) adds one free parameter. The more flexible model can match the original model by giving the effects the same value.
+
+## Read the comparison
+
+Log likelihood (LL) measures how much probability the model assigned to the [observed response sequences](../fitting/likelihood.qmd). Larger values indicate better agreement. Akaike’s information criterion (AIC) adds a penalty for the number of independently estimated parameters, $k$.
+
+$$
+\mathrm{AIC} = 2k - 2\mathrm{LL}.
+$$
+
+Consider two illustrative fits. The second gains three log likelihood units at a cost of one more estimate.
+
+| Fit | Free parameters | LL | AIC | ΔAIC |
+|---|---:|---:|---:|---:|
+| Effects tied | 12 | −500 | 1024 | 4 |
+| Separate effects | 13 | −497 | 1020 | 0 |
+
+Smaller AIC is preferable. Subtract the lowest AIC in the comparison from each AIC to get ΔAIC. The preferred model has ΔAIC of zero. AIC ranks the candidates you supplied. It leaves open [which patterns each model explains](index.qmd).
+
+## Check that the scores are comparable
+
+The [pooled comparison notebook](../templates/model_comparison.ipynb) compares two or more pooled fits to the same observations. Use the same likelihood and stopping rule for each fit. Each model incurs one penalty for its free parameters. Fixed and tied values add none.
+
+A fit conditional on the observed recall count answers a different question from one that predicts stopping. Keep historical fits separate from current records. A [behavioural MSE](../fitting/behaviour.qmd) has no corresponding log likelihood or AIC. For those fits compare predictions on the same measures, with the same definitions and weights.
+
+## Compare saved scores {#saved-scores}
+
+If you have already calculated the probability of each list's recall sequence, you can compare models without running them again. Leave `fit_paths = {}` and set `scores_path` to a CSV with one row per model and list. Use in-sample scores from pooled fits. Do not combine held-out scores with training scores.
+
+| Column | What to enter |
+|---|---|
+| `model` | A distinct name for each model. |
+| `list_id` | An identifier for the study list, unique within each model. Include the participant ID if list numbers restart for each person. |
+| `log_likelihood` | The natural log of the probability of the observed sequence on this list. Use the signed value, usually negative. |
+| `free_parameters` | The number of parameters estimated in the pooled fit. Repeat the same count on each row for that model. |
+| `converged` | Optional. Use `True` or `False` for the whole fit, or leave blank if unknown. |
+| `dataset`, `likelihood`, `stopping_rule` | Names identifying the observations, scoring convention and stopping rule. They must agree across rows. |
+
+The notebook checks the labels and list IDs. Check that they describe the same observations and events in each model. The notebook sums each model's scores and applies the AIC penalty once. Only the fit-file route supplies parameter estimates and behavioural figures.
+
+### Example from the Dupertuys project
+
+The [example CSV](../templates/data/examples/Dupertuys2026_emcr3_scores.csv){download=""} comes from the emcr3 project’s 25 November comparison. It uses the August sample of 122 participants and 488 lists. The project used overall similarity ratings to represent source context, semantic similarity as a retrieval cue, and photo-set membership to determine the learning enhancement. Both models used exponential item choice and a raw support ratio for stopping. The [named JAXCMR models](../models/index.qmd) use a different choice rule.
+
+In the source-only model, the enhancement applies to associations from source context to items. In the broad model, it also applies to associations from temporal context to items. Each list's score sums the log probabilities for the first choice, subsequent choices, continuing and stopping.
+
+The [rendered comparison](../templates/model_comparison.ipynb#example-results) and [downloadable table](../templates/results/model_comparison/pooled_model_comparison.csv){download=""} show a difference of 10.63 AIC units favouring source-only learning in this pair. Both fits estimated 13 parameters. The difference comes entirely from how well the two models predicted the observed sequences.
+
+## Compare saved fits
+
+Supplying `fit_paths` selects the JAXCMR procedure and ignores `scores_path`. Set `data_path` to the observation file. The [two supplied JSON files](../template-data.qmd#simulation-example) use the same 492 lists and give identical likelihoods because the eCMR fit fixed emotional enhancement at zero.
+
+```python
+fit_paths = {
+    "CMR": "data/examples/Dupertuys2026_CMR_fit_best_of_4.json",
+    "eCMR with no enhancement": "data/examples/Dupertuys2026_eCMR_source_only_fit_best_of_4.json",
+}
+```
+
+Choose your own labels and use the actual filenames from fitting. The notebook scores the saved estimates on the common observations without optimizing again. Check convergence and inspect `pooled_model_comparison.csv` for the scores and `model_parameters.csv` for parameter values. For figures, add matching `simulation_paths` from [Simulation](../fitting/simulation.qmd) and set `redo_figures = True`.
+
+[Preparing comparison records](../overview/fitting.ipynb#comparison-records) · [Comparison functions](../reference/summarize.qmd)

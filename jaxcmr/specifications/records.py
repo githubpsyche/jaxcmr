@@ -1,7 +1,6 @@
-"""Portable fit inputs, run identity and tabular reports for the notebooks."""
+"""Fit settings, input files and tabular reports for the notebooks."""
 
 import json
-from hashlib import file_digest, sha256
 from pathlib import Path
 
 import jax
@@ -13,11 +12,6 @@ from jaxcmr.helpers import resolve_project_path
 
 from .inputs import load_similarity
 from .registry import parameter_table
-
-
-def _digest(path):
-    with Path(path).open("rb") as stream:
-        return file_digest(stream, "sha256").hexdigest()
 
 
 def _portable(path, root):
@@ -39,18 +33,12 @@ def run_settings(
     cohort,
     enable_x64,
 ):
-    """Freeze inputs and search settings so an earlier run cannot match by name alone."""
+    """Record input paths and settings for a fit. Callers manage file versions."""
     inputs = {"data_path": _portable(data_path, root)}
     for key in ("embedding_path", "emotion_feature_path"):
         inputs[key] = _portable(spec[key], root) if spec.get(key) else ""
-    hashes = {
-        key: _digest(resolve_project_path(path, root))
-        for key, path in inputs.items()
-        if path
-    }
     return dict(
         **inputs,
-        input_hashes=hashes,
         model_factory=spec["model_factory"],
         components=spec["components"],
         parameters=spec["parameters"],
@@ -59,6 +47,7 @@ def run_settings(
         parameter_rows=spec.get("parameter_rows"),
         trial_query=trial_query,
         loss_function=loss,
+        **({"mse_settings": spec["mse_settings"]} if "mse_settings" in spec else {}),
         fit_algorithm=algorithm,
         pooled=pooled,
         selected_trial_indices=rows,
@@ -78,56 +67,29 @@ def run_settings(
     )
 
 
-def choose_fit_path(directory, stem, settings, action):
-    """Preserve earlier estimates and only reuse an exact request."""
-    if not stem or Path(stem).name != stem:
+def choose_fit_path(directory: Path, stem: str) -> Path:
+    """Choose an unused name for the JSON, parameter CSV and README together."""
+    if not stem or Path(stem).name != stem or stem == "..":
         raise ValueError("Supply a filename stem without directory components.")
-    signature = sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
+    path = Path(directory) / f"{stem}.json"
     index = 1
-    match = None
-    while True:
-        suffix = "" if index == 1 else f"_{index:03d}"
-        path = Path(directory) / f"{stem}{suffix}.json"
-        if not any(p.exists() for p in result_paths(path)):
-            break
-        if action == "fit_if_missing" and path.is_file():
-            saved = json.loads(path.read_text())
-            if saved.get("request_hash") == signature:
-                match = (path, saved)
+    while any(p.exists() or p.is_symlink() for p in result_paths(path)):
         index += 1
-    if match:
-        return *match, signature
-    return path, None, signature
+        path = Path(directory) / f"{stem}_{index:03d}.json"
+    return path
 
 
 def result_paths(path):
-    """Keep the record and both tables next to each other."""
+    """Keep the record, parameter table and reading guide together."""
     return (
         path,
         path.with_name(path.stem + "_parameters.csv"),
-        path.with_name(path.stem + "_summary.csv"),
+        path.with_name(path.stem + "_README.txt"),
     )
-
-
-def _verify_inputs(record, root: Path, observations: str | Path | None) -> None:
-    """Check the files before using them to reconstruct a saved fit."""
-    if record.get("embedding_path") == "data/Dupertuys2026_semantic_similarity.npy":
-        from jaxcmr.examples import copy_example_inputs
-
-        copy_example_inputs([record["embedding_path"]], base_dir=root)
-    for key, expected in record.get("input_hashes", {}).items():
-        path = resolve_project_path(record[key], root)
-        if key == "data_path" and observations is not None:
-            path = Path(observations)
-        if _digest(path) != expected:
-            raise ValueError(
-                f"Input changed since fitting: {path}. Restore the original file or refit."
-            )
 
 
 def load_fit_features(record, root, *, observations=None) -> np.ndarray | None:
     """Restore the recorded cue source. Legacy records retain their original inputs."""
-    _verify_inputs(record, root, observations)
     if record.get("semantic_enabled") is False:
         return None
     source = record.get("semantic_input") or ""
@@ -139,6 +101,13 @@ def load_fit_features(record, root, *, observations=None) -> np.ndarray | None:
             required=True,
         )
     path = record.get("embedding_path")
+    if (
+        path == "data/Dupertuys2026_semantic_similarity.npy"
+        and not (Path(root) / path).exists()
+    ):
+        from jaxcmr.examples import copy_example_inputs
+
+        copy_example_inputs([path], base_dir=root)
     semantic = (
         np.load(resolve_project_path(path, root), allow_pickle=False) if path else None
     )
@@ -165,7 +134,9 @@ def settings_table(record) -> pd.DataFrame:
     """Display stored definitions or reconstruct reported values for a legacy fit."""
     if record.get("parameter_rows"):
         return parameter_table(record)
-    params = record.get("fit_configuration", {}).get("parameters", record)
+    params = record.get("fit_configuration", {}).get(
+        "parameters", record.get("parameters", record)
+    )
     return pd.DataFrame(
         [
             *[
@@ -192,29 +163,66 @@ def fit_tables(record, subjects, scores) -> tuple[pd.DataFrame, pd.DataFrame]:
             "subject": participant,
             "pooled": participant == -1,
         }
+        ids.update(
+            trials=len(selected)
+            if participant == -1
+            else int((selected == participant).sum()),
+            free_parameters=len(record["free"]),
+            converged=record.get("converged", [None] * len(scores))[i],
+        )
+        if record.get("mse_settings") or record.get("loss_function", "").endswith(
+            "MseLoss"
+        ):
+            ids["mse"] = scores[i]
+            if record.get("mse_contributions"):
+                for name, value in record["mse_contributions"][i].items():
+                    ids[f"contribution_{name}"] = value
+        elif record.get("loss_function", "").endswith("LikelihoodLoss"):
+            ids["log_likelihood"] = -scores[i]
+            ids["AIC"] = 2 * (len(record["free"]) + scores[i])
+        else:
+            ids["loss"] = scores[i]
         for item in definitions:
             key = item.get("tied_to") or item["parameter"]
             value = (
                 record["fits"][key][i] if key in record["fits"] else item.get("value")
             )
             rows.append({**ids, **item, "value": value})
-        summaries.append(
-            dict(
-                **ids,
-                data_path=record.get("data_path"),
-                trial_query=record.get("trial_query"),
-                trials=len(selected)
-                if participant == -1
-                else int((selected == participant).sum()),
-                semantic_input=record.get("semantic_input"),
-                semantic_enabled=record.get("semantic_enabled"),
-                free_parameters=len(record["free"]),
-                objective=record["fitness"][i],
-                rescored=scores[i],
-                converged=record.get("converged", [None] * len(scores))[i],
-                algorithm=record.get("fit_algorithm"),
-                loss=record.get("loss_function"),
-                request_hash=record.get("request_hash"),
-            )
-        )
+        summaries.append(ids)
     return pd.DataFrame(rows), pd.DataFrame(summaries)
+
+
+def fit_readme(record, path: Path) -> str:
+    """Explain the files saved with one run, including its scoring convention."""
+    _, table, _ = result_paths(path)
+    lines = [
+        f"{record['model']} fitted to {record['data_path']}",
+        f"List selection = {record.get('trial_query') or 'all lists'} (before participant filters)",
+        "",
+        f"{path.name} contains the estimates, settings and input references.",
+        "Use this JSON file in fit_paths for simulation and parameter shifting.",
+        f"{table.name} gives one row per parameter and fitted participant.",
+        "Subject -1 means one set of estimates for the pooled sample.",
+        "Value is the estimate, fixed value or value shared with the parameter in tied_to.",
+        "Lower and upper are estimation bounds. Neutral describes how to remove an effect,",
+        "where possible. An inactive parameter does not affect this model.",
+        "Fit statistics describe the whole fit and repeat across its parameter rows.",
+        "Check convergence before interpreting results.",
+    ]
+    if settings := record.get("mse_settings"):
+        lines.extend(
+            [
+                "Lower MSE means closer agreement with the selected behavioural measures.",
+                "Weighted contributions add to the total. Compare runs with identical targets.",
+                json.dumps(settings, indent=2),
+            ]
+        )
+    elif record["loss_function"].endswith("LikelihoodLoss"):
+        lines.extend(
+            [
+                "Higher log likelihood means the model gave the observed responses more probability.",
+                "AIC = 2 * free_parameters - 2 * log_likelihood.",
+                "Prefer smaller AIC for fits to the same observations under compatible scoring rules.",
+            ]
+        )
+    return "\n".join(lines) + "\n"

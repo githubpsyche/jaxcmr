@@ -1,0 +1,17 @@
+---
+title: "CMR2 — monitored"
+---
+
+How can remembering an item influence what someone says next even if they withhold that item? In `CMR2_monitored` the match in temporal context determines which retrievals a person reports. [Monitored CMR3](cmr3-monitored.qmd) also considers the match in valence.
+
+## Parameters
+
+{{< include _cmr2-monitored.md >}}
+
+{{< include _study.md >}}
+
+The learning weight is $w_t=p_t$. At the start of recall the model partially reinstates the initial temporal context. Each item receives [temporal and additive semantic support](cmr.qmd#stopping). Each retrieval reinstates its associated context at the recall drift rate. No new associations form during recall.
+
+{{< include _monitoring.md >}}
+
+[Model source](https://github.com/githubpsyche/jaxcmr/blob/main/jaxcmr/models/monitored_cmr2.py) · [Monitoring source](https://github.com/githubpsyche/jaxcmr/blob/main/jaxcmr/components/monitoring.py) · [MSE reference](../reference/loss-mse.qmd)

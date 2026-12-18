@@ -15,6 +15,7 @@ import jax.numpy as jnp
 import numpy as np
 from scipy.optimize import BFGS, Bounds, OptimizeResult, minimize
 from scipy.stats import qmc
+from tqdm.auto import tqdm
 
 from jaxcmr.dataset import make_subject_trial_masks
 from jaxcmr.fitting.initialization import select_starts
@@ -102,6 +103,7 @@ class _GradientOptimizer:
     ) -> None:
         """Configure coordinates and solver controls independently of the objective."""
         options = dict(hyperparams or {})
+        self.progress_bar = options.get("progress_bar", False)
         self.base_params = dict(base_params)
         self.free_parameter_bounds = {
             name: list(pair) for name, pair in options.get("bounds", {}).items()
@@ -144,7 +146,8 @@ class _GradientOptimizer:
         limit = config["time_limit_seconds"]
         progress = _FitProgress(started, np.inf if limit is None else started + limit)
         units, selected, screening = self._starting_points(screen_values, rng, progress)
-        for restart, candidate_index in enumerate(selected):
+        starts = tqdm(selected, desc="Starting points", disable=not self.progress_bar)
+        for restart, candidate_index in enumerate(starts):
             if progress.records and time.perf_counter() >= progress.deadline:
                 break
             record = self._run_restart(

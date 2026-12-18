@@ -1,0 +1,24 @@
+---
+title: Out-of-sample prediction
+---
+
+How well can we predict one person’s recall from what we learned about everyone else? In leave-one-participant-out evaluation, all the lists studied by one participant are set aside. The model has to account for that person’s responses using estimates obtained from the remaining participants.
+
+## Fit and test one participant at a time
+
+With 123 participants, the first fit uses 122. Score the remaining person’s responses, including when recall ended, without adjusting the estimates. Then put that person back into the training sample and set aside the next participant. Each such division into training and test observations is a *fold*.
+
+Each fold requires its own training fit. A pooled fit to the whole sample has already used the responses we want to predict. Splitting by participant also prevents a person’s other lists from contributing to their own prediction.
+
+In [Leave one participant out](../templates/leave_one_out.ipynb), select the lists and a likelihood model. The notebook supports CMR, both eCMR specifications and simplified CMR3. Set `held_out_subjects = None` to evaluate everyone or supply a list of participant IDs to check selected folds. At least two participants must remain after list selection.
+
+## Read the scores
+
+The notebook writes one row per held-out participant to `<model>_leave_one_out.csv`. The estimates in that row come from the training participants. Check `converged`, `training_lists` and `test_lists` for each fold.
+
+- `log_likelihood` sums the [log probabilities](../fitting/likelihood.qmd) of the test responses and stopping events. Sum it across folds to score all tested observations. Higher is better.
+- `log_likelihood_per_list` divides each participant’s score by their number of test lists. Averaging that column weights participants equally. Dividing the total log likelihood by the total number of test lists weights lists equally.
+
+Compare models on identical folds and observations. Report who was held out, how the models were estimated and how the scores were combined. A comparison on new participants addresses generalisation to other people in this task. Predicting a new experimental condition requires a split that also withholds that condition.
+
+[Comparing fitted models](comparison.qmd) · [Limitations of the experimental cross-validation driver](../reference/experimental.qmd#cross-validation)

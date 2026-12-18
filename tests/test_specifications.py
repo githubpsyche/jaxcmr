@@ -51,7 +51,9 @@ def probabilities(config, matrix, scale=0.0):
 
 @pytest.mark.parametrize("name", NAMES)
 def test_semantics(name, tmp_path):
-    assert tuple(list_models().model) == NAMES
+    assert tuple(list_models().model) == NAMES + (
+        "CMR3_simplified", "CMR3_monitored", "CMR2_monitored",
+    )
     plain = configure_model(name, data=DATA)
     external = tmp_path / "ratings.npy"
     embedded = tmp_path / "lists.h5"

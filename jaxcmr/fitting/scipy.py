@@ -260,7 +260,7 @@ class ScipyDE:
         best = None
         best_fitness = np.inf
         restart_history = []
-        for index in range(self.all_hyperparams["best_of"]):
+        for index in trange(self.all_hyperparams["best_of"], desc="Searches", disable=not self.progress_bar):
             rng = np.random.default_rng(
                 [self.all_hyperparams["seed"], fit_counter, index]
             )

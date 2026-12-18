@@ -1,0 +1,30 @@
+---
+title: Optimization
+---
+
+Several sets of parameters can give similar predictions. A search starting from one set of values can settle on a different answer from a search starting elsewhere. The [fitting notebook](../templates/fitting.ipynb) tries several starts and keeps the solution with the smallest loss.
+
+## How the search works {#search-settings}
+
+For likelihood, a gradient tells the search how the loss changes when each parameter changes slightly. The trust-region method uses that information to try nearby values. For behavioural fitting, a small change may leave all simulated responses unchanged. Differential evolution compares a collection of candidates and uses differences among them to propose new ones.
+
+The named models use 64-bit calculations. Leave the search settings empty for these defaults.
+
+| `fit_alg_path` | Search with `fit_hyperparams = {}` |
+|---|---|
+| `"jaxcmr.fitting.ScipyTrustConstr"` (default for sequence likelihood) | Screen 64 candidates in batches of 16. Select four starting points with a target separation of 0.1 in scaled coordinates. Allow up to 1,000 iterations per start. |
+| `"jaxcmr.fitting.ScipyDE"` (default for MSE) | Run differential evolution three times with a population multiplier of 15, up to 1,000 generations per run and relative tolerance 0.0001. |
+
+The trust-region procedure uses BFGS curvature updates. Its gradient, step and barrier tolerances are $10^{-7}$, $10^{-12}$ and $10^{-10}$. It searches over $\exp(-k)$ for primacy decay. For initial sampling only, it uses $\log(1+x)$ for shared support, item support, primacy scale and choice sensitivity. Other free parameters use linear coordinates. Fixed and tied parameters are excluded from the search.
+
+These settings follow the regular CMR fitting investigation on individual participants with observed recall counts imposed. The template omits the benchmark time limits. The reliability of the search with other specifications, including the raw support ratio stopping rule, needs to be assessed for the data being analysed.
+
+## Check the solution
+
+Convergence means that a stopping condition for the numerical search was met. It cannot establish that this is the best possible solution. Compare losses across starts. Similar losses with quite different estimates suggest the observations may say little about which values to prefer. If an estimate reaches a bound, consider what the bound means for the proposed mechanism.
+
+The fit JSON records the search settings and diagnostics. The [fitting reference](../reference/fitting.qmd) describes additional optimizer options. Custom model configurations default to differential evolution unless an algorithm is supplied.
+
+Report the algorithm, starting points or population settings, bounds, stopping criteria and convergence. A fresh search with a different `seed` checks sensitivity to the search. Changing `simulation_seed` instead checks sensitivity to the simulated responses in an MSE fit.
+
+[Interpreting fit results](results.qmd) · [Fitting in Python](../overview/fitting.ipynb)

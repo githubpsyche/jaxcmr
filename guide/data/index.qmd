@@ -1,0 +1,77 @@
+---
+title: The JAXCMR data format
+---
+
+A participant studies *cup, hammer, apple, pear* and recalls *pear, cup*. Record the response as `4, 1`. The fourth word came to mind first, followed by the first word. The numbers tell us **where the words appeared at study**. Their order tells us **when they were recalled**.
+
+One trial is one participant studying a list and attempting to recall it. Give each trial one row in every array, in the same order. A participant who studies four lists contributes four rows, including any lists on which they recalled nothing.
+
+## Write a MATLAB file
+
+Here are the three lists from [Preparing data for JAXCMR](../tutorials/data-preparation.ipynb). The example above is the second row. The two participants studied different numbers of lists.
+
+| Participant | Study order | Recall order | Study positions recalled |
+|---|---|---|---|
+| 1 | apple, pear, hammer | hammer, apple | 3, 1 |
+| 1 | cup, hammer, apple, pear | pear, cup | 4, 1 |
+| 2 | pear, apple, cup | none | none |
+
+The four fields below are enough to run a [serial position analysis](../templates/spc.ipynb) or fit [CMR](../models/cmr.qmd). Use zeros to fill the unused columns so that every row of a given array has the same width.
+
+```matlab
+data = struct();
+data.subject     = [1; 1; 2];
+data.listLength  = [3; 4; 3];
+data.pres_itemnos = [1 2 3 0
+                     1 2 3 4
+                     1 2 3 0];
+data.recalls      = [3 1 0 0
+                     4 1 0 0
+                     0 0 0 0];
+save('lists.mat', 'data');
+```
+
+In a behavioural template, set `data_paths = ["lists.mat"]`, `data_labels = ["Observed"]`, `trial_queries = [None]` and `labels = ["All lists"]`. Where offered, set `complete_lists_only = False` to include the shorter lists. In the fitting template use `data_path = "lists.mat"` and `trial_query = None`. Three lists illustrate the format. They give very little information for estimating a model.
+
+## Code the study lists and responses {#code-the-study-lists-and-responses}
+
+| Required field | What to enter in each row |
+|---|---|
+| `subject` | One integer that identifies the participant across lists. Reserve −1 for [pooled fits](../fitting/results.qmd). |
+| `listLength` | Number of presentations, including repeats and excluding padding. For lists of equal length, a single number such as `data.listLength = 12;` also works. |
+| `pres_itemnos` | One column per study position, up to the longest list. Number distinct items within each list from 1. Give repeated presentations of an item the same number. |
+| `recalls` | One column per response, in recall order. Enter study positions starting at 1, then fill the remaining columns with zero. Using the study width works for first correct recalls. |
+
+**Repeated presentations.** For *apple, pear, apple, cup* use `pres_itemnos = [1 2 1 3]`. A response of *cup* is position 4, even though its item number is 3. If *apple* is recalled, choose a consistent scoring convention, such as recording its first presentation, and document it. Analyses such as [lag-CRP](../analyses/lag-crp.qmd#repeated-items) use the shared item number to find other presentations.
+
+**Intrusions and repeated responses.** Keep the raw responses separately. For the named fits, retain the first correct recall of each studied item in output order. For *pear, river, pear, cup* on the second list, *river* was absent and *pear* was repeated. The scored row is `[4 1 0 0]`. Removing the intrusion creates a transition from *pear* to *cup*. Some analyses allow other scoring decisions. Describe them when reporting results.
+
+**Stopping.** Keep an all-zero row if there were no correct responses. If any items remain unrecalled, leave at least one zero after the last response. The [sequence likelihood](../fitting/likelihood.qmd) scores the decision to stop once. A zero between two responses would tell the model that recall ended too soon.
+
+## Add information about lists and items {#add-information-about-lists-and-items}
+
+A field describing a list has one value per row. A field describing the items has one column per study position, in study order. For example, give *apple*, *pear*, *hammer* and *cup* the permanent identifiers 1, 2, 3 and 4.
+
+```matlab
+data.condition    = [1; 2; 1];
+data.pres_itemids = [1 2 3 0
+                     4 3 1 2
+                     2 1 4 0];
+save('lists.mat', 'data');
+```
+
+*Hammer* keeps identifier 3 when it moves from position 3 on the first list to position 2 on the second. Keep a copy of the key relating identifiers to stimuli.
+
+| Additional field | When to supply it |
+|---|---|
+| `condition` or another name you choose | To [select lists](../fitting/index.qmd#selection). Here `"data['condition'] == 1"` selects rows 1 and 3. |
+| `pres_itemids` | For [similarity matrices](similarity.qmd), eCMR and CMR3. Use positive integer IDs and zero padding matching `pres_itemnos`. |
+| `valence` | For eCMR and CMR3. Use zero for neutral items. CMR3 distinguishes positive and negative scores. |
+| `arousal` | Optional nonnegative scores for CMR3. Without them it uses the magnitude of `valence`. |
+| A category code per presentation | For [category analyses](../analyses/categories.qmd). Use a field such as `valence` or add one for your own categories. |
+
+## File formats
+
+A conventional MATLAB file or MATLAB v7.3 file can contain a single `data` structure as above or separate named arrays. Save real numeric or logical arrays. Convert tables, strings and cell arrays to numeric codes first. MATLAB doubles work for integer identifiers if every value is a whole number.
+
+In a JAXCMR `.h5` or `.hdf5` file, store each trial array under `/data` with its dimensions reversed on disk. For example, `/data/recalls` above has shape 4 × 3 when read with h5py. Store similarity matrices separately under `/similarity` in cue-by-target order. The [Python reader and writer](../reference/helpers.qmd) handle the layout of each format. The [Library Guide](../overview/data.ipynb) shows the arrays returned by the reader.

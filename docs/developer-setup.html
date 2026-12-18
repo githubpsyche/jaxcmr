@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4549b6558fff88c68806ee06fb4aabe9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-144cce2bf8a5db5504411f86ab80b291.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-4549b6558fff88c68806ee06fb4aabe9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -295,7 +295,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
@@ -309,15 +309,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link active" href="./installation.html" aria-current="page"> 
-<span class="menu-text">Setup</span></a>
+<span class="menu-text">Get started</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./tutorials/data-preparation.html"> 
-<span class="menu-text">Tutorials</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./overview/index.html"> 
-<span class="menu-text">Library Guide</span></a>
+    <a class="nav-link" href="./data/index.html">
+<span class="menu-text">Data</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./analyses/index.html"> 
@@ -328,13 +324,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Models</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./reference/index.html"> 
-<span class="menu-text">API Reference</span></a>
+    <a class="nav-link" href="./fitting/index.html">
+<span class="menu-text">Fitting &amp; simulation</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./evaluation/index.html">
+<span class="menu-text">Evaluation</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./templates.html"> 
 <span class="menu-text">Templates</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./overview/index.html">
+<span class="menu-text">Library Guide</span></a>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -395,6 +399,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./tutorials/slurm-batch-jobs.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Run batches of notebooks unattended on Slurm</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./tutorials/template-tour.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">From data to model comparison</span></a>
   </div>
 </li>
     </ul>
@@ -747,7 +757,13 @@ Figure&nbsp;5: You can also find <strong>File: Open Folder…</strong> in the Co
 </section>
 <section id="continue-with-jaxcmr" class="level2">
 <h2 class="anchored" data-anchor-id="continue-with-jaxcmr">Continue with JAXCMR</h2>
-<p>Download <a href="./tutorials/data-preparation.html">Preparing data for JAXCMR</a> into <code>notebooks</code>, then use the <a href="./templates.html">templates</a> for analysis and modelling. Apply the same notebook, input-path, and output-path choices when moving to your own work. The existing <a href="./tutorials/template-tour.html">template tour</a> uses the <a href="#optional-repository-checkout">optional repository checkout</a> below.</p>
+<p>Download the notebook you want to use into <code>notebooks</code>. Open it in VS Code and select the same Python environment you just set up.</p>
+<ul>
+<li>To explore the supplied data, start with <a href="./tutorials/template-tour.html">From data to model comparison</a>. The first part measures recall and shows which parameters three models would estimate.</li>
+<li>To prepare your own experiment, follow <a href="./tutorials/data-preparation.html">Preparing data for JAXCMR</a> and check your file against the <a href="./data/index.html">data format</a>.</li>
+<li>To run an existing analysis, choose a <a href="./templates.html">template</a> and <a href="./running-templates.html">set the input and output paths</a>.</li>
+<li>To write your own model or analysis in Python, start with the <a href="./overview/index.html">Library Guide</a>.</li>
+</ul>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -793,7 +809,7 @@ Simulated recalls: [1 5 2 4 3]</code></pre>
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>JAXCMR’s <strong>repository</strong> contains its source code, examples, and documentation. <strong>Cloning</strong> downloads a checkout of that collection. Use this route if you want to work on the library itself or obtain the complete examples. The existing <a href="./tutorials/template-tour.html">template tour</a>, which coordinates several notebooks and supplied datasets, currently uses this route.</p>
+<p>JAXCMR’s <strong>repository</strong> contains its source code, examples, and documentation. <strong>Cloning</strong> downloads a checkout of that collection. Use this route if you want to work on the library itself or obtain the complete examples. The optional batch at the end of <a href="./tutorials/template-tour.html">From data to model comparison</a> can use either this checkout or the templates you download into <code>notebooks</code>.</p>
 <p>Keep the checkout in a separate folder beside your research project. In VS Code, open the parent folder, such as Documents, choose <strong>Terminal → New Terminal</strong>, and run:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/githubpsyche/jaxcmr.git</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> jaxcmr</span>

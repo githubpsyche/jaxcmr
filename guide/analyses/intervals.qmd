@@ -4,6 +4,8 @@ title: Confidence intervals
 
 What do the error bars tell us? On pure neutral lists, the [lag-CRP](lag-crp.qmd) at +1 is 24.1%, with a 95% confidence interval from 20.0% to 28.7%. The interval describes uncertainty in the **mean probability** of moving forward one position. Individual participants can have probabilities well outside these limits.
 
+![Read the highlighted point at lag +1. The dot gives the mean of the [122 participant scores](aggregation.qmd#combine-participant-scores). The ends of the vertical bar give the lower and upper confidence limits for that mean.](../templates/results/crp/interval.png){#fig-interval fig-alt="Lag curve for pure neutral lists. The highlighted mean at +1 is 24.1% and its 95% confidence interval extends from 20.0% to 28.7%." width=620}
+
 Each point has its own interval. A 95% interval at each lag gives no joint guarantee about the whole curve. The interval for a difference between conditions also requires a [separate calculation](#contrasts).
 
 ## Resample participants
@@ -89,3 +91,5 @@ For the default lag-CRP example, a description for a Methods section could read 
 > At each lag we averaged the probabilities of participants who had at least one opportunity to make a transition at that lag. We calculated pointwise 95% bias-corrected and accelerated bootstrap confidence intervals for the mean using 9,999 resamples of participants with replacement.
 
 Adapt the score, inclusion rule, confidence level, method and number of draws to the analysis you ran.
+
+[Recall analyses in Python](../overview/analyses.ipynb) · [Analysis API](../reference/analyses.qmd)

@@ -6,6 +6,8 @@ After recalling a word, how likely is someone to recall the word that followed i
 
 The lag conditional response probability (lag-CRP) asks how often people make a transition **when that transition is possible**. The sign tells us the direction. A move from study position 2 to 3 has lag +1. A move from 3 to 1 has lag −2. See [Kahana (1996)](https://memory.psych.upenn.edu/files/pubs/Kaha96.pdf#page=1) for the use of lag to study free recall.
 
+![On pure neutral lists, the mean probability of moving one position forward (+1) was 24.1%, compared with 11.9% for one position back (−1). Each point uses the opportunities for its own lag.](../templates/results/crp/example.png){#fig-crp fig-alt="Lag conditional response probabilities from −5 to +5, with a gap at zero. The highest point is at +1 and the forward curve declines with lag."}
+
 [Open the notebook](../templates/crp.ipynb) · [Participant probabilities](../templates/results/crp/participant_crp.csv) · [Group estimates](../templates/results/crp/summary_intervals.csv)
 
 ## Count the opportunities
@@ -51,3 +53,5 @@ A second recall of an item already recalled contributes no transition and leaves
 The [example notebook](../templates/crp.ipynb#plot-transition-probability-by-lag) selects 491 complete twelve-item lists, separates the three list conditions and displays lags −5 to +5. `max_lag` changes the displayed range. A longer transition can still contribute an opportunity at a displayed lag. Changing the list selection, in contrast, changes the underlying counts.
 
 For a methods section, describe the included lists, the treatment of repetitions and intrusions, the definition of an opportunity, the order of aggregation and the [interval method](intervals.qmd#report).
+
+[Recall analyses in Python](../overview/analyses.ipynb) · [Analysis API](../reference/analyses.qmd)

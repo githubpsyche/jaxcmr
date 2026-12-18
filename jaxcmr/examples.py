@@ -22,6 +22,9 @@ from jaxcmr.helpers import resolve_project_path
 _EXAMPLE_FILES = (
     'data/Dupertuys2026.mat',
     'data/Dupertuys2026.h5',
+    'data/examples/Dupertuys2026_CMR_fit_best_of_4.json',
+    'data/examples/Dupertuys2026_eCMR_source_only_fit_best_of_4.json',
+    'data/examples/Dupertuys2026_emcr3_scores.csv',
     'data/practice/CMR.json',
     'data/practice/CMR_responses.h5',
     'data/practice/CMR_responses.json',

@@ -49,9 +49,12 @@ def verify_outputs(project, profile):
         np.testing.assert_array_equal(data["recalls"][0, :4], [1, 2, 3, 4])
     elif profile == "simulation":
         assert len(list((root / "responses").glob("*.h5"))) == 3
+    elif profile == "loo":
+        table = pd.read_csv(next(root.rglob("*_leave_one_out.csv")))
+        assert len(table) == 1 and np.isfinite(table.log_likelihood).all()
     elif profile == "fitting":
         assert any("fits" in json.loads(p.read_text(encoding="utf-8")) for p in (root / "fits").glob("*.json"))
-        assert list(root.rglob("*_parameters.csv")) and list(root.rglob("*_summary.csv"))
+        assert list(root.rglob("*_parameters.csv")) and list(root.rglob("*_README.txt"))
     if profile == "analysis":
         participants, = root.rglob("participant_*.csv")
         summary, = root.rglob("summary_intervals.csv")

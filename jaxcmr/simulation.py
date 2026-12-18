@@ -52,6 +52,7 @@ import jax.numpy as jnp
 import numpy as np
 from jax import lax, random, vmap
 
+from jaxcmr.components.monitoring import MonitoredSearch
 from jaxcmr.dataset import (
     recall_items_to_positions,
     recall_positions_to_items,
@@ -160,7 +161,26 @@ def simulate_free_recall(
         Updated model and recalled item indices.
 
     """
+    if isinstance(model, MonitoredSearch):
+        return _simulate_monitored_recall(model, list_length, rng)
     return lax.scan(_maybe_free_recall, model, random.split(rng, list_length))
+
+
+def _simulate_monitored_recall(
+    model: MonitoredSearch, list_length: int, rng: PRNGKeyArray
+) -> tuple[MonitoredSearch, Integer[Array, " recall_events"]]:
+    """Run internal competitions until STOP, retaining first accepted reports."""
+    def retrieve(state):
+        search, key = state
+        key, draw = random.split(key)
+        probabilities = search.outcome_probabilities()
+        item = random.choice(draw, probabilities.shape[0], p=probabilities)
+        return search.retrieve(item), key
+
+    result, _ = lax.while_loop(lambda state: state[0].is_active, retrieve, (model, rng))
+    return result, jnp.zeros(list_length, dtype=int).at[:result.recalls.size].set(
+        result.recalls[:list_length]
+    )
 
 
 def simulate_free_recall_count(

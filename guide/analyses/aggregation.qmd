@@ -20,9 +20,11 @@ For example, suppose a participant moves forward one position on 1 of 1 opportun
 
 ## Combine participant scores
 
-A second participant moves forward on 1 of 1 opportunities. The group mean is now (40% + 100%)/2 = 70%. Pooling both people’s transitions would give 3/6 = 50%. The [photograph example](lag-crp.qmd#average-across-participants) shows the size of this effect in real data.
+A second participant moves forward on 1 of 1 opportunities. The group mean is now (40% + 100%)/2 = 70%. Pooling both people’s transitions would give 3/6 = 50%. In the photograph study, the same two calculations give 24.1% and 29.1% for lag +1 on pure neutral lists.
 
 If someone has no opportunity at a particular lag, their score is missing there. They can still contribute at other lags. The `n` column of `summary_intervals.csv` gives the number of contributing participants at each point. A defined score of zero always counts.
+
+![Each dot gives one participant’s [lag +1 probability](lag-crp.qmd#average-across-participants) on pure neutral lists. The mean includes 48 scores of zero. It excludes the one participant who had no opportunity to move forward one position.](../templates/results/crp/participants.png){#fig-participants fig-alt="Participant scores ordered from zero to one. A dashed line marks their mean of 24.1%, the point plotted at lag +1 on the group curve." width=620}
 
 ## Compare two conditions
 
@@ -34,4 +36,4 @@ For example, the [category table](../templates/results/cat_recall_rate/participa
 
 Each simulated list retains its participant ID. Ten repetitions per list give more observations for estimating that participant’s predicted behaviour. They leave the number of participants unchanged. A participant interval for a simulated curve describes variation across participant summaries for those predictions. It does not quantify the uncertainty in the fitted parameters.
 
-Use the same selection rules, scoring method and bin boundaries for observations and predictions. The [Library Guide](../overview/analyses.ipynb#selecting-and-summarizing-trials) illustrates how the underlying Python functions group trials.
+Use the same selection rules, scoring method and bin boundaries for observations and predictions. See [Evaluating behavioural predictions](../evaluation/index.qmd) for a worked comparison. The [Library Guide](../overview/analyses.ipynb#selecting-and-summarizing-trials) illustrates how the underlying Python functions group trials.

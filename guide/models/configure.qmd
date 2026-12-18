@@ -6,17 +6,14 @@ A [model specification](index.qmd) determines how the model represents, learns a
 
 ## Data requirements
 
-Each row of the [recall data](../overview/data.ipynb) describes one study list and the responses to that list.
+Start with the [four fields for study lists and responses](../data/index.qmd). These are sufficient for CMR and monitored CMR2. Keep lists with no correct recalls.
 
-| Field | Contents |
+| To model | Add to the study data |
 |---|---|
-| `subject`, `listLength` | Participant identifier and list length. |
-| `pres_itemnos` | Item codes within the list, beginning at one. Repeated presentations share a code. Use zero for padding. |
-| `recalls` | Study positions of correct, unrepeated recalls in output order, beginning at one. After the last recall fill unused positions with zeros. |
-| `pres_itemids` | Vocabulary identifiers in study order. Required for eCMR and whenever you supply [semantic similarities](semantics.qmd). |
-| `valence` | Required for eCMR. Use zero for neutral items and a nonzero value for emotional items. |
-
-Keep lists with no correct recalls. Their response rows contain only zeros. The first zero records termination, so there must be room for it whenever some items remain unrecalled.
+| Semantic associations in any specification | `pres_itemids` and a [similarity matrix](../data/similarity.qmd) |
+| Emotion in eCMR | `pres_itemids` and `valence`. Zero denotes neutral items and any nonzero value denotes emotional items. |
+| Valence in CMR3 | `pres_itemids` and `valence`. Positive and negative scores evoke different contexts. Binary emotionality also works. |
+| Arousal independently of valence in CMR3 | A nonnegative `arousal` score per presentation. Otherwise the model uses the magnitude of `valence`. |
 
 ## Reading the parameter table
 
@@ -32,7 +29,7 @@ A free parameter is estimated between its lower and upper bounds. A fixed parame
 
 ## Fixing a parameter
 
-To examine recall without temporal context reinstatement after each response, set
+To examine recall without temporal context reinstatement after each retrieval, set
 
 ```python
 fixed = {"recall_drift_rate": 0}
@@ -42,13 +39,13 @@ For CMR this preserves the temporal cue present at the outset of recall. For eCM
 
 ## Estimating the probability of no recall {#initial-stopping}
 
-The default probability of stopping before the first recall is 0.001. If the proportion of lists with no correct responses is of interest, you can estimate that probability. It also sets the baseline for stopping after each recall.
+The default probability of stopping before the first retrieval is 0.001. A monitored model can also end with no reports if it withholds every retrieved item. If the proportion of lists with no correct responses is of interest, you can estimate that probability. It also sets the baseline for stopping after each recall.
 
 ```python
 free = {"stop_probability_scale": [0.0001, 0.99]}
 ```
 
-The [stopping rule](cmr.qmd#stopping) still estimates how strongly the relative support for recalled and unrecalled items affects the decision to continue. Increasing `stop_probability_growth` makes continuation more likely for a given support ratio.
+The [stopping rule](cmr.qmd#stopping) still estimates how strongly the relative support for previously retrieved items and items yet to come to mind affects the decision to continue. Increasing `stop_probability_growth` makes continuation more likely for a given support ratio.
 
 ## Estimating two effects separately {#separate}
 
@@ -60,7 +57,7 @@ fixed = {}
 free = {"temporal_emotion_scale": [0, 10]}
 ```
 
-Each example is a separate configuration. A parameter can appear in only one of `fixed` and `free`. Removing the entry restores the model default. The named models always exclude repeated recalls. Whether emotion can enhance temporal learning distinguishes the two eCMR specifications.
+Each example is a separate configuration. A parameter can appear in only one of `fixed` and `free`. Removing the entry restores the model default. The scored data retain the first correct report of each item. [Monitored models](cmr3-monitored.qmd) allow items to come to mind more than once. Whether emotion can enhance temporal learning distinguishes the two eCMR specifications.
 
 ## Checking the specification
 
@@ -85,4 +82,24 @@ config = configure_model(model, data=trials, similarity=ratings, fixed=fixed, fr
 parameter_table(config)
 ```
 
-See [Running and adapting a template](../running-templates.qmd#search-settings) for search settings and saved results.
+See [Optimization](../fitting/optimization.qmd) for search settings and [Interpreting fit results](../fitting/results.qmd) for saved estimates.
+
+## When do I need a custom model?
+
+Use `fixed` and `free` to change a parameter. To change a rule for learning or retrieval, start with the complete settings of an existing model. For example, in an advanced configuration with no semantic input, the following replaces the relative-power choice rule with softmax choice while retaining the stopping rule.
+
+```python
+from jaxcmr.specifications import configure_model
+
+custom = configure_model("CMR")
+custom["components"]["response_policy_create_fn"] = (
+    "jaxcmr.components.support_ratio.RawSupportRatioSoftmaxChoice"
+)
+custom["parameters"]["free"].pop("choice_sensitivity")
+custom["parameter_rows"] = [
+    row for row in custom["parameter_rows"] if row["parameter"] != "choice_sensitivity"
+]
+model_configs = {"CMR_softmax": custom}
+```
+
+In the fitting notebook, uncomment this example under *Inspect the model*. The key in `model_configs` is your label. The definition on the right supplies the factory, components, parameters and input settings in place of the named model settings. The replacement rule does not use `choice_sensitivity`. For ordinary changes to parameter values, leave `model_configs = None`.

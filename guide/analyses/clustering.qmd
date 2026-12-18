@@ -20,7 +20,9 @@ This method needs at least two distinct lags. It accommodates repeated presentat
 
 With `rank_method = "item_midrank"`, each available item gets a place in the ranking. A and C tie for the first two places, so each receives the average of 1 and 0.5. Uniform choice among available items now has an expected score of **0.5**. This method needs at least two alternatives and distinct items on the study list. A list with repeated study identities has no score under this method.
 
-The default [mixed-list mean](../templates/results/lagrank/summary_intervals.csv) of 0.632 uses distinct lags. Its distance above 0.5 alone cannot establish the extent of temporal clustering relative to uniform item choice. Use the [lag-CRP](lag-crp.qmd) to examine forward and backward moves separately.
+![Each point summarises one list condition. The mean temporal ranks range from 0.632 to 0.636 when we rank distinct lags.](../templates/results/lagrank/example.png){#fig-lagrank fig-alt="Mean temporal ranks for mixed, pure emotional and pure neutral lists, each close to 0.63 with a 95% confidence interval."}
+
+How much clustering does the [mixed-list mean of 0.632](../templates/results/lagrank/summary_intervals.csv) imply? With distinct lags, the expected score under uniform item choice depends on the items still available. It can exceed 0.5, as in the example above. Use the [lag-CRP](lag-crp.qmd) to examine forward and backward moves separately.
 
 [Participant scores](../templates/results/lagrank/participant_ranks.csv) · [Temporal rank functions](../reference/analyses-lagrank.qmd)
 
@@ -30,6 +32,8 @@ The [distance clustering notebook](../templates/distrank.ipynb) ranks the availa
 
 For remaining distances 0.1, 0.4 and 0.9, the three choices score 1, 0.5 and 0. Ties share the mean of their ranks. Uniform choice among available items has an expected score of 0.5. The calculation omits transitions with fewer than two alternatives. The chosen ratings determine what proximity means, for example similar meaning or similar appearance.
 
+![For similarity in meaning, the mean rank on mixed lists was 0.542. The dashed line marks the expected score of 0.5 if every remaining photograph were equally likely to be recalled next.](../templates/results/distrank/example.png){#fig-distrank fig-alt="Mean semantic distance ranks are 0.542 on mixed lists, 0.533 on pure emotional lists and 0.548 on pure neutral lists. All three means lie above 0.5."}
+
 [Participant scores](../templates/results/distrank/participant_ranks.csv) · [Group estimates](../templates/results/distrank/summary_intervals.csv) · [Distance rank functions](../reference/analyses-distrank.qmd)
 
 ## From a transition to a group mean
@@ -37,3 +41,5 @@ For remaining distances 0.1, 0.4 and 0.9, the three choices score 1, 0.5 and 0. 
 Both notebooks average eligible transitions within each list, then average the defined list scores within each participant and condition. A list with one scored transition and a list with five receive the same weight. A list with none has no score. A participant with no defined list score is omitted from that condition’s [mean and confidence interval](intervals.qmd).
 
 The participant CSV contains `Subject` and `Rank`. Record the temporal ranking method or the chosen distance matrix alongside the interval settings in the summary CSV.
+
+[Recall analyses in Python](../overview/analyses.ipynb) · [Analysis API](../reference/analyses.qmd)

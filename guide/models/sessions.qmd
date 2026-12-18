@@ -1,0 +1,44 @@
+---
+title: "Recall across lists"
+---
+
+::: {.callout-warning title="Experimental"}
+Use `RecallSession` in Python to carry memory across lists. The fitting and leave-one-out notebooks treat each list independently.
+:::
+
+Can a word from yesterday's list come to mind during today's test? The [ordinary simulation](../fitting/simulation.qmd) starts each list with a fresh memory. `RecallSession` presents several lists to the same memory in the order you supply them. Use one participant at a time and give each item the same vocabulary ID wherever it appears.
+
+## Choose the tests
+
+| `tests` | When recall is tested |
+|---|---|
+| `"immediate"` | After each list |
+| `"final"` | Once after all study lists |
+| `"both"` | After each list and once more at the end |
+
+Context and learned associations carry over. Primacy begins again at the start of each list. Each test clears retrieval and report history, temporary suppression and the last semantic cue. The model moves towards the shared initial context before each test. There is no extra boundary event or retention interval. All items studied so far can compete, including earlier items and previously reported words.
+
+## Example
+
+Use one participant's ordered lists and a set of parameters. The numbers below illustrate the procedure.
+
+```python
+from jax import random
+from jaxcmr import load_data
+from jaxcmr.session import RecallSession
+from jaxcmr.specifications import configure_model
+
+lists = load_data("data/Dupertuys2026.mat", max_subjects=1)
+config = configure_model("CMR", data=lists)
+session = RecallSession(config, lists, tests="both")
+values = {key: 0.5 for key in config["parameters"]["free"]}
+reports = session.simulate(values, random.key(1))
+print(reports)
+print(session.log_likelihood(values, reports))
+```
+
+Each row is a test. Each positive entry is a **vocabulary ID** from `pres_itemids`. Zeroes fill unused positions. The last line scores the simulated reports for illustration. To score observed data supply complete reports in the same format, including earlier-list items. Ordinary within-list study positions lose this information. Repeated reports of the same item within a test have zero probability under the likelihood specifications.
+
+With semantic cueing, supply the same matrix to `configure_model` and `RecallSession`, including ratings for pairs across lists. For a monitored specification, use `simulate`.
+
+[Session source](https://github.com/githubpsyche/jaxcmr/blob/main/jaxcmr/session.py)

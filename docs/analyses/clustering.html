@@ -49,9 +49,12 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4549b6558fff88c68806ee06fb4aabe9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-144cce2bf8a5db5504411f86ab80b291.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4549b6558fff88c68806ee06fb4aabe9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -256,7 +259,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
@@ -270,15 +273,11 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../installation.html"> 
-<span class="menu-text">Setup</span></a>
+<span class="menu-text">Get started</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../tutorials/data-preparation.html"> 
-<span class="menu-text">Tutorials</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../overview/index.html"> 
-<span class="menu-text">Library Guide</span></a>
+    <a class="nav-link" href="../data/index.html">
+<span class="menu-text">Data</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../analyses/index.html" aria-current="page"> 
@@ -289,13 +288,21 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Models</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../reference/index.html"> 
-<span class="menu-text">API Reference</span></a>
+    <a class="nav-link" href="../fitting/index.html">
+<span class="menu-text">Fitting &amp; simulation</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../evaluation/index.html">
+<span class="menu-text">Evaluation</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../templates.html"> 
 <span class="menu-text">Templates</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../overview/index.html">
+<span class="menu-text">Library Guide</span></a>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -467,19 +474,40 @@ ul.task-list li input[type="checkbox"] {
 <p>With <code>rank_method = "lag_bins"</code>, the default, each distinct absolute lag receives a rank. The nearest scores 1, the farthest 0 and intermediate lags are spaced evenly between them. In this example, choosing uniformly among the three items gives an expected score of <strong>2/3</strong>. More items are near than far.</p>
 <p>This method needs at least two distinct lags. It accommodates repeated presentations by finding all possible absolute lags between the previous item and each remaining item. If the chosen pair implies several distinct lags, it averages their ranks. Set <code>size</code> to cover the largest number of presentations of an item on one list.</p>
 <p>With <code>rank_method = "item_midrank"</code>, each available item gets a place in the ranking. A and C tie for the first two places, so each receives the average of 1 and 0.5. Uniform choice among available items now has an expected score of <strong>0.5</strong>. This method needs at least two alternatives and distinct items on the study list. A list with repeated study identities has no score under this method.</p>
-<p>The default <a href="../templates/results/lagrank/summary_intervals.csv">mixed-list mean</a> of 0.632 uses distinct lags. Its distance above 0.5 alone cannot establish the extent of temporal clustering relative to uniform item choice. Use the <a href="../analyses/lag-crp.html">lag-CRP</a> to examine forward and backward moves separately.</p>
+<div id="fig-lagrank" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Mean temporal ranks for mixed, pure emotional and pure neutral lists, each close to 0.63 with a 95% confidence interval.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lagrank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../templates/results/lagrank/example.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Each point summarises one list condition. The mean temporal ranks range from 0.632 to 0.636 when we rank distinct lags."><img src="../templates/results/lagrank/example.png" class="img-fluid figure-img" alt="Mean temporal ranks for mixed, pure emotional and pure neutral lists, each close to 0.63 with a 95% confidence interval."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lagrank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Each point summarises one list condition. The mean temporal ranks range from 0.632 to 0.636 when we rank distinct lags.
+</figcaption>
+</figure>
+</div>
+<p>How much clustering does the <a href="../templates/results/lagrank/summary_intervals.csv">mixed-list mean of 0.632</a> imply? With distinct lags, the expected score under uniform item choice depends on the items still available. It can exceed 0.5, as in the example above. Use the <a href="../analyses/lag-crp.html">lag-CRP</a> to examine forward and backward moves separately.</p>
 <p><a href="../templates/results/lagrank/participant_ranks.csv">Participant scores</a> · <a href="../reference/analyses-lagrank.html">Temporal rank functions</a></p>
 </section>
 <section id="distance" class="level2">
 <h2 class="anchored" data-anchor-id="distance">Distance clustering</h2>
 <p>The <a href="../templates/distrank.html">distance clustering notebook</a> ranks the available study items by their distance from the previous recall. It uses one minus the <a href="../template-data.html#choosing-a-similarity-matrix">selected similarities</a> from the first data file or a separate matrix of distances. Item IDs must correspond across files. Distances between distinct study positions must be finite, including the diagonal if two positions contain the same item.</p>
 <p>For remaining distances 0.1, 0.4 and 0.9, the three choices score 1, 0.5 and 0. Ties share the mean of their ranks. Uniform choice among available items has an expected score of 0.5. The calculation omits transitions with fewer than two alternatives. The chosen ratings determine what proximity means, for example similar meaning or similar appearance.</p>
+<div id="fig-distrank" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Mean semantic distance ranks are 0.542 on mixed lists, 0.533 on pure emotional lists and 0.548 on pure neutral lists. All three means lie above 0.5.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-distrank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../templates/results/distrank/example.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: For similarity in meaning, the mean rank on mixed lists was 0.542. The dashed line marks the expected score of 0.5 if every remaining photograph were equally likely to be recalled next."><img src="../templates/results/distrank/example.png" class="img-fluid figure-img" alt="Mean semantic distance ranks are 0.542 on mixed lists, 0.533 on pure emotional lists and 0.548 on pure neutral lists. All three means lie above 0.5."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-distrank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: For similarity in meaning, the mean rank on mixed lists was 0.542. The dashed line marks the expected score of 0.5 if every remaining photograph were equally likely to be recalled next.
+</figcaption>
+</figure>
+</div>
 <p><a href="../templates/results/distrank/participant_ranks.csv">Participant scores</a> · <a href="../templates/results/distrank/summary_intervals.csv">Group estimates</a> · <a href="../reference/analyses-distrank.html">Distance rank functions</a></p>
 </section>
 <section id="from-a-transition-to-a-group-mean" class="level2">
 <h2 class="anchored" data-anchor-id="from-a-transition-to-a-group-mean">From a transition to a group mean</h2>
 <p>Both notebooks average eligible transitions within each list, then average the defined list scores within each participant and condition. A list with one scored transition and a list with five receive the same weight. A list with none has no score. A participant with no defined list score is omitted from that condition’s <a href="../analyses/intervals.html">mean and confidence interval</a>.</p>
 <p>The participant CSV contains <code>Subject</code> and <code>Rank</code>. Record the temporal ranking method or the chosen distance matrix alongside the interval settings in the summary CSV.</p>
+<p><a href="../overview/analyses.html">Recall analyses in Python</a> · <a href="../reference/analyses.html">Analysis API</a></p>
 
 
 </section>
@@ -1073,6 +1101,38 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      }
+    });
+
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+
+  };
+
+})();
+          </script>
 
 
 

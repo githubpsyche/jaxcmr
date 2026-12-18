@@ -68,6 +68,8 @@ def read_mat_trials(path: Path) -> dict[str, np.ndarray]:
     n_trials = np.size(fields["subject"])
     for name, value in fields.items():
         array = _numeric(value, name)
+        if name == "listLength" and array.size == 1:
+            array = np.full((n_trials, 1), array.item(), dtype=array.dtype)
         if name in {"subject", "listLength"}:
             if array.ndim != 2 or 1 not in array.shape or array.size != n_trials:
                 raise ValueError(f"Expected one '{name}' value per trial in {path.name}.")

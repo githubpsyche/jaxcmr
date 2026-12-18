@@ -49,9 +49,12 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-72cf08ffa0e7b43188f0c909f77c76d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-dbba58773667a44434811d9266902a44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4549b6558fff88c68806ee06fb4aabe9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-144cce2bf8a5db5504411f86ab80b291.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4549b6558fff88c68806ee06fb4aabe9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -256,7 +259,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
@@ -270,15 +273,11 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../installation.html"> 
-<span class="menu-text">Setup</span></a>
+<span class="menu-text">Get started</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../tutorials/data-preparation.html"> 
-<span class="menu-text">Tutorials</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../overview/index.html"> 
-<span class="menu-text">Library Guide</span></a>
+    <a class="nav-link" href="../data/index.html">
+<span class="menu-text">Data</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../analyses/index.html" aria-current="page"> 
@@ -289,13 +288,21 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Models</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../reference/index.html"> 
-<span class="menu-text">API Reference</span></a>
+    <a class="nav-link" href="../fitting/index.html">
+<span class="menu-text">Fitting &amp; simulation</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../evaluation/index.html">
+<span class="menu-text">Evaluation</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../templates.html"> 
 <span class="menu-text">Templates</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../overview/index.html">
+<span class="menu-text">Library Guide</span></a>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -430,6 +437,16 @@ ul.task-list li input[type="checkbox"] {
 </details>
 <p>After recalling a word, how likely is someone to recall the word that followed it at study? Sometimes that word has already been recalled. Sometimes the person has just recalled the last word on the list. In both cases a move forward by one position is impossible.</p>
 <p>The lag conditional response probability (lag-CRP) asks how often people make a transition <strong>when that transition is possible</strong>. The sign tells us the direction. A move from study position 2 to 3 has lag +1. A move from 3 to 1 has lag −2. See <a href="https://memory.psych.upenn.edu/files/pubs/Kaha96.pdf#page=1">Kahana (1996)</a> for the use of lag to study free recall.</p>
+<div id="fig-crp" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Lag conditional response probabilities from −5 to +5, with a gap at zero. The highest point is at +1 and the forward curve declines with lag.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-crp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../templates/results/crp/example.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: On pure neutral lists, the mean probability of moving one position forward (+1) was 24.1%, compared with 11.9% for one position back (−1). Each point uses the opportunities for its own lag."><img src="../templates/results/crp/example.png" class="img-fluid figure-img" alt="Lag conditional response probabilities from −5 to +5, with a gap at zero. The highest point is at +1 and the forward curve declines with lag."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-crp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: On pure neutral lists, the mean probability of moving one position forward (+1) was 24.1%, compared with 11.9% for one position back (−1). Each point uses the opportunities for its own lag.
+</figcaption>
+</figure>
+</div>
 <p><a href="../templates/crp.html">Open the notebook</a> · <a href="../templates/results/crp/participant_crp.csv">Participant probabilities</a> · <a href="../templates/results/crp/summary_intervals.csv">Group estimates</a></p>
 <section id="count-the-opportunities" class="level2">
 <h2 class="anchored" data-anchor-id="count-the-opportunities">Count the opportunities</h2>
@@ -513,6 +530,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="settings-to-report">Settings to report</h2>
 <p>The <a href="../templates/crp.html#plot-transition-probability-by-lag">example notebook</a> selects 491 complete twelve-item lists, separates the three list conditions and displays lags −5 to +5. <code>max_lag</code> changes the displayed range. A longer transition can still contribute an opportunity at a displayed lag. Changing the list selection, in contrast, changes the underlying counts.</p>
 <p>For a methods section, describe the included lists, the treatment of repetitions and intrusions, the definition of an opportunity, the order of aggregation and the <a href="../analyses/intervals.html#report">interval method</a>.</p>
+<p><a href="../overview/analyses.html">Recall analyses in Python</a> · <a href="../reference/analyses.html">Analysis API</a></p>
 
 
 </section>
@@ -1106,6 +1124,38 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      }
+    });
+
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+
+  };
+
+})();
+          </script>
 
 
 

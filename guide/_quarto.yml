@@ -14,6 +14,10 @@ project:
     - tutorials/*.qmd
     - overview/*.qmd
     - overview/*.ipynb
+    - data/*.qmd
+    - fitting/*.qmd
+    - evaluation/*.qmd
+    - batch.qmd
     - analyses/*.qmd
     - models/*.qmd
     - templates.qmd
@@ -41,7 +45,7 @@ project:
     - reference/experimental*.qmd
     - "!reference/_generated/**"
     - "!downloads/**"
-    - "!examples/**"
+    - examples/first-simulation.ipynb
   pre-render: uv run --no-sync python prepare.py
   resources:
     - .nojekyll
@@ -60,27 +64,30 @@ website:
     type: overlay
   navbar:
     pinned: true
+    collapse-below: xl
     left:
       - href: installation.qmd
-        text: Setup
-      - href: tutorials/data-preparation.ipynb
-        text: Tutorials
-      - href: overview/index.qmd
-        text: Library Guide
+        text: Get started
+      - href: data/index.qmd
+        text: Data
       - href: analyses/index.qmd
         text: Analyses
       - href: models/index.qmd
         text: Models
-      - href: reference/index.qmd
-        text: API Reference
+      - href: fitting/index.qmd
+        text: Fitting & simulation
+      - href: evaluation/index.qmd
+        text: Evaluation
       - href: templates.qmd
         text: Templates
+      - href: overview/index.qmd
+        text: Library Guide
     right:
       - icon: github
         href: https://github.com/githubpsyche/jaxcmr
         aria-label: Source Code
   sidebar:
-    - title: Setup
+    - title: Get started
       style: floating
       contents:
         - installation.qmd
@@ -89,23 +96,13 @@ website:
         - slurm-setup.qmd
         - href: tutorials/slurm-batch-jobs.qmd
           text: Run batches of notebooks unattended on Slurm
-    - title: Tutorials
-      style: floating
-      collapse-level: 1
-      contents:
-        - tutorials/data-preparation.ipynb
         - tutorials/template-tour.ipynb
-    - title: Library Guide
+    - title: Data
       contents:
-        - overview/index.qmd
-        - overview/data.ipynb
-        - overview/analyses.ipynb
-        - overview/models.ipynb
-        - overview/components.ipynb
-        - overview/losses.ipynb
-        - overview/fitting.ipynb
-        - overview/simulation.ipynb
-        - overview/evaluation.ipynb
+        - data/index.qmd
+        - tutorials/data-preparation.ipynb
+        - data/similarity.qmd
+        - template-data.qmd
     - title: Behavioural analyses
       id: analyses
       contents:
@@ -121,182 +118,214 @@ website:
     - title: Models
       contents:
         - models/index.qmd
+        - models/introduction.qmd
+        - models/configure.qmd
         - models/cmr.qmd
         - models/source-only.qmd
         - models/broad.qmd
+        - models/cmr3-simplified.qmd
+        - models/cmr3-monitored.qmd
+        - models/cmr2-monitored.qmd
         - models/semantics.qmd
-        - models/configure.qmd
-    - title: API Reference
-      id: api-reference
-      collapse-level: 1
+    - title: Fitting & simulation
       contents:
-        - href: reference/index.qmd
-          text: Overview
-        # Quarto uses these fragment URLs verbatim for rel=prev and rel=next.
-        - section: Recall data
-          href: reference/index.html#recall-data
+        - fitting/index.qmd
+        - fitting/likelihood.qmd
+        - fitting/behaviour.qmd
+        - fitting/optimization.qmd
+        - fitting/results.qmd
+        - fitting/simulation.qmd
+        - fitting/parameter-shifting.qmd
+        - href: models/sessions.qmd
+          text: Recall across lists (Experimental)
+    - title: Evaluation
+      contents:
+        - evaluation/index.qmd
+        - evaluation/comparison.qmd
+        - evaluation/prediction.qmd
+    - title: Library Guide
+      id: library-guide
+      collapse-level: 2
+      contents:
+        - overview/index.qmd
+        - section: How JAXCMR works
+          href: overview/index.html#how-jaxcmr-works
           contents:
-            - href: reference/dataset.qmd
-              text: Datasets
-            - section: Recall analyses
-              href: reference/analyses.qmd
+            - overview/data.ipynb
+            - overview/analyses.ipynb
+            - overview/models.ipynb
+            - overview/components.ipynb
+            - overview/losses.ipynb
+            - overview/fitting.ipynb
+            - overview/simulation.ipynb
+        - section: Functions and classes
+          href: reference/index.qmd
+          contents:
+            # Quarto uses these fragment URLs verbatim for rel=prev and rel=next.
+            - section: Recall data
+              href: reference/index.html#recall-data
               contents:
-                - section: Recall and output position
+                - href: reference/dataset.qmd
+                  text: Datasets
+                - section: Recall analyses
+                  href: reference/analyses.qmd
                   contents:
-                    - href: reference/analyses-spc.qmd
-                      text: spc
-                    - href: reference/analyses-pnr.qmd
-                      text: pnr
-                    - href: reference/analyses-nth_item_recall.qmd
-                      text: nth_item_recall
-                    - href: reference/analyses-termination_probability.qmd
-                      text: termination_probability
-                - section: Serial recall accuracy
-                  contents:
-                    - href: reference/analyses-srac.qmd
-                      text: srac
-                    - href: reference/analyses-relative_srac.qmd
-                      text: relative_srac
-                    - href: reference/analyses-repsrac.qmd
-                      text: repsrac
-                    - href: reference/analyses-intrusion_error_rate.qmd
-                      text: intrusion_error_rate
-                    - href: reference/analyses-omission_error_rate.qmd
-                      text: omission_error_rate
-                    - href: reference/analyses-order_error_rate.qmd
-                      text: order_error_rate
-                - section: Categories and study measurements
-                  contents:
-                    - href: reference/analyses-cat_recall_rate.qmd
-                      text: cat_recall_rate
-                    - href: reference/analyses-cat_spc.qmd
-                      text: cat_spc
-                    - href: reference/analyses-factors.qmd
-                      text: factors
-                - section: Co-recall
-                  contents:
-                    - href: reference/analyses-corecall.qmd
-                      text: corecall
-                - section: Transitions and organization
-                  contents:
-                    - href: reference/analyses-crp.qmd
-                      text: crp
-                    - href: reference/analyses-conditional_crp.qmd
-                      text: conditional_crp
-                    - href: reference/analyses-distcrp.qmd
-                      text: distcrp
-                    - href: reference/analyses-conditional_distcrp.qmd
-                      text: conditional_distcrp
-                    - href: reference/analyses-lagrank.qmd
-                      text: lagrank
-                    - href: reference/analyses-distrank.qmd
-                      text: distrank
-                    - href: reference/analyses-cue_centered_crp.qmd
-                      text: cue_centered_crp
-                    - href: reference/analyses-source_target_crp.qmd
-                      text: source_target_crp
-                - section: Repeated items
-                  contents:
-                    - href: reference/analyses-repcrp.qmd
-                      text: repcrp
-                    - href: reference/analyses-repaccesscrp.qmd
-                      text: repaccesscrp
-                    - href: reference/analyses-repneighborcrp.qmd
-                      text: repneighborcrp
-                    - href: reference/analyses-reproutecrp.qmd
-                      text: reproutecrp
-                    - href: reference/analyses-repcuecrp.qmd
-                      text: repcuecrp
-                    - href: reference/analyses-serialrepcrp.qmd
-                      text: serialrepcrp
-                    - href: reference/analyses-rpl.qmd
-                      text: rpl
-                - section: Participant summaries and comparisons
-                  contents:
-                    - href: reference/analyses-statistics.qmd
-                      text: statistics
-            - href: reference/repetition.qmd
-              text: Repetition
-            - href: reference/plotting.qmd
-              text: Plotting
-        - section: Memory models
-          href: reference/index.html#memory-models
-          contents:
-            - href: reference/specifications.qmd
-              text: Named specifications
-            - section: Memory-search models
-              href: reference/models.qmd
+                    - section: Recall and output position
+                      contents:
+                        - href: reference/analyses-spc.qmd
+                          text: spc
+                        - href: reference/analyses-pnr.qmd
+                          text: pnr
+                        - href: reference/analyses-nth_item_recall.qmd
+                          text: nth_item_recall
+                        - href: reference/analyses-termination_probability.qmd
+                          text: termination_probability
+                    - section: Serial recall accuracy
+                      contents:
+                        - href: reference/analyses-srac.qmd
+                          text: srac
+                        - href: reference/analyses-relative_srac.qmd
+                          text: relative_srac
+                        - href: reference/analyses-repsrac.qmd
+                          text: repsrac
+                        - href: reference/analyses-intrusion_error_rate.qmd
+                          text: intrusion_error_rate
+                        - href: reference/analyses-omission_error_rate.qmd
+                          text: omission_error_rate
+                        - href: reference/analyses-order_error_rate.qmd
+                          text: order_error_rate
+                    - section: Categories and study measurements
+                      contents:
+                        - href: reference/analyses-cat_recall_rate.qmd
+                          text: cat_recall_rate
+                        - href: reference/analyses-cat_spc.qmd
+                          text: cat_spc
+                        - href: reference/analyses-factors.qmd
+                          text: factors
+                    - section: Co-recall
+                      contents:
+                        - href: reference/analyses-corecall.qmd
+                          text: corecall
+                    - section: Transitions and organization
+                      contents:
+                        - href: reference/analyses-crp.qmd
+                          text: crp
+                        - href: reference/analyses-conditional_crp.qmd
+                          text: conditional_crp
+                        - href: reference/analyses-distcrp.qmd
+                          text: distcrp
+                        - href: reference/analyses-conditional_distcrp.qmd
+                          text: conditional_distcrp
+                        - href: reference/analyses-lagrank.qmd
+                          text: lagrank
+                        - href: reference/analyses-distrank.qmd
+                          text: distrank
+                        - href: reference/analyses-cue_centered_crp.qmd
+                          text: cue_centered_crp
+                        - href: reference/analyses-source_target_crp.qmd
+                          text: source_target_crp
+                    - section: Repeated items
+                      contents:
+                        - href: reference/analyses-repcrp.qmd
+                          text: repcrp
+                        - href: reference/analyses-repaccesscrp.qmd
+                          text: repaccesscrp
+                        - href: reference/analyses-repneighborcrp.qmd
+                          text: repneighborcrp
+                        - href: reference/analyses-reproutecrp.qmd
+                          text: reproutecrp
+                        - href: reference/analyses-repcuecrp.qmd
+                          text: repcuecrp
+                        - href: reference/analyses-serialrepcrp.qmd
+                          text: serialrepcrp
+                        - href: reference/analyses-rpl.qmd
+                          text: rpl
+                    - section: Participant summaries and comparisons
+                      contents:
+                        - href: reference/analyses-statistics.qmd
+                          text: statistics
+                - href: reference/repetition.qmd
+                  text: Repetition
+                - href: reference/plotting.qmd
+                  text: Plotting
+            - section: Memory models
+              href: reference/index.html#memory-models
               contents:
-                - href: reference/models-cmr.qmd
-                  text: Ordinary CMR
-                - href: reference/models-terminal-item.qmd
-                  text: Terminal-item CMR
-                - href: reference/models-factories.qmd
-                  text: Semantic and emotional models
-                - href: reference/models-positional.qmd
-                  text: Positional CMR
-            - section: Model components
-              href: reference/components.qmd
+                - href: reference/specifications.qmd
+                  text: Named specifications
+                - section: Memory-search models
+                  href: reference/models.qmd
+                  contents:
+                    - href: reference/models-cmr.qmd
+                      text: Ordinary CMR
+                    - href: reference/models-terminal-item.qmd
+                      text: Terminal-item CMR
+                    - href: reference/models-factories.qmd
+                      text: Semantic and emotional models
+                    - href: reference/models-positional.qmd
+                      text: Positional CMR
+                - section: Model components
+                  href: reference/components.qmd
+                  contents:
+                    - href: reference/components-context.qmd
+                      text: Temporal context
+                    - href: reference/components-linear-memory.qmd
+                      text: Linear memory
+                    - href: reference/components-instance-memory.qmd
+                      text: Instance memory
+                    - href: reference/components-response.qmd
+                      text: Response policies
+                    - href: reference/components-termination.qmd
+                      text: Stopping rules
+                    - href: reference/components-support-ratio.qmd
+                      text: Raw support-ratio policies
+                    - href: reference/components-factory.qmd
+                      text: Preparing trial inputs
+                - href: reference/simulation.qmd
+                  text: Simulation
+            - section: Model evaluation
+              href: reference/index.html#model-evaluation
               contents:
-                - href: reference/components-context.qmd
-                  text: Temporal context
-                - href: reference/components-linear-memory.qmd
-                  text: Linear memory
-                - href: reference/components-instance-memory.qmd
-                  text: Instance memory
-                - href: reference/components-response.qmd
-                  text: Response policies
-                - href: reference/components-termination.qmd
-                  text: Stopping rules
-                - href: reference/components-support-ratio.qmd
-                  text: Raw support-ratio policies
-                - href: reference/components-factory.qmd
-                  text: Preparing trial inputs
-            - href: reference/simulation.qmd
-              text: Simulation
-        - section: Model evaluation
-          href: reference/index.html#model-evaluation
-          contents:
-            - href: reference/loss-sequence.qmd
-              text: Sequential likelihood
-            - href: reference/loss-mse.qmd
-              text: Behavioral MSE
-            - href: reference/fitting.qmd
-              text: Fitting
-            - href: reference/summarize.qmd
-              text: Model summaries
-        - section: Utilities
-          href: reference/index.html#utilities
-          contents:
-            - href: reference/math.qmd
-              text: Mathematical operations
-            - href: reference/typing.qmd
-              text: Types
-            - href: reference/helpers.qmd
-              text: File and path utilities
-        - section: Experimental operations
-          href: reference/experimental.qmd
-          contents:
-            - href: reference/experimental-finite-window-race.qmd
-              text: Finite-window race
-            - href: reference/experimental-prepared.qmd
-              text: Prepared observations
-            - href: reference/experimental-prepared-fitting.qmd
-              text: Prepared fitting
-            - href: reference/experimental-permutation.qmd
-              text: Permutation likelihood
-            - href: reference/experimental-target_enrichment_crp.qmd
-              text: target_enrichment_crp
-            - href: reference/experimental-compound_cueing_crp.qmd
-              text: compound_cueing_crp
-            - href: reference/experimental-replagrank.qmd
-              text: replagrank
-            - href: reference/experimental-serialreplagrank.qmd
-              text: serialreplagrank
-            - href: reference/experimental-cue_centered_lagrank.qmd
-              text: cue_centered_lagrank
-            - href: reference/experimental-log_odds_crp.qmd
-              text: log_odds_crp
+                - href: reference/loss-sequence.qmd
+                  text: Sequential likelihood
+                - href: reference/loss-mse.qmd
+                  text: Behavioral MSE
+                - href: reference/fitting.qmd
+                  text: Fitting
+                - href: reference/summarize.qmd
+                  text: Model summaries
+            - section: Utilities
+              href: reference/index.html#utilities
+              contents:
+                - href: reference/math.qmd
+                  text: Mathematical operations
+                - href: reference/typing.qmd
+                  text: Types
+                - href: reference/helpers.qmd
+                  text: File and path utilities
+            - section: Experimental operations
+              href: reference/experimental.qmd
+              contents:
+                - href: reference/experimental-finite-window-race.qmd
+                  text: Finite-window race
+                - href: reference/experimental-prepared.qmd
+                  text: Prepared observations
+                - href: reference/experimental-prepared-fitting.qmd
+                  text: Prepared fitting
+                - href: reference/experimental-permutation.qmd
+                  text: Permutation likelihood
+                - href: reference/experimental-target_enrichment_crp.qmd
+                  text: target_enrichment_crp
+                - href: reference/experimental-compound_cueing_crp.qmd
+                  text: compound_cueing_crp
+                - href: reference/experimental-replagrank.qmd
+                  text: replagrank
+                - href: reference/experimental-serialreplagrank.qmd
+                  text: serialreplagrank
+                - href: reference/experimental-cue_centered_lagrank.qmd
+                  text: cue_centered_lagrank
+                - href: reference/experimental-log_odds_crp.qmd
+                  text: log_odds_crp
     - title: Templates
       id: templates
       collapse-level: 1
@@ -322,19 +351,22 @@ website:
             - templates/cat_recall_rate.ipynb
             - templates/cat_spc.ipynb
             - templates/catcrp.ipynb
-        - section: Model evaluation
+        - section: Fitting & simulation
           href: templates.html#modeling-procedures
           contents:
             - templates/fitting.ipynb
             - templates/simulation.ipynb
             - templates/parameter_shifting.ipynb
+        - section: Evaluation
+          href: templates.html#evaluation
+          contents:
             - templates/model_comparison.ipynb
-        - href: analyses/index.html
-          text: How the scores are calculated
-        - href: analyses/intervals.html
-          text: Confidence intervals
-        - template-data.qmd
+            - templates/leave_one_out.ipynb
         - running-templates.qmd
+        - batch.qmd
+
+filters:
+  - _notebook-links.lua
 
 format:
   html:

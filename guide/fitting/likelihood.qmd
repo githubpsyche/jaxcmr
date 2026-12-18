@@ -1,0 +1,33 @@
+---
+title: Sequence likelihood
+---
+
+Suppose a participant studies *apple, pear, hammer, cup*, recalls *hammer*, then *apple*, and stops. A model could correctly predict that both words would be remembered and still make it very unlikely that *hammer* would come first. Sequence likelihood takes the order into account.
+
+## Score one list
+
+At each step the model assigns a probability to stopping and a probability to each possible next response. A word’s probability includes the chance of continuing. The probabilities below are illustrative.
+
+| Observed event | What the model has already seen | Probability |
+|---|---|---:|
+| Recall *hammer* | Study list | 0.20 |
+| Recall *apple* | Study list and *hammer* | 0.30 |
+| Stop | Study list, *hammer*, *apple* | 0.50 |
+
+The probability of this sequence is $0.20 \times 0.30 \times 0.50 = 0.03$. If the model often continues after those two words, the final term is smaller. Predicting both words in the right order can still leave the model with a poor score.
+
+In the [data file](../data/index.qmd) the row is `[3, 1, 0, 0]`. The first zero records stopping. The second fills an unused column and contributes nothing to the log likelihood. An all-zero row contributes the log probability of stopping immediately. When every item has been recalled, stopping is certain.
+
+## Combine the lists
+
+Take the natural logarithm of each event probability and sum across events and lists. The example adds about −3.51 to the log likelihood (LL). A larger LL means the observations were more probable under the model. The optimizer minimises its negative, so a smaller negative log likelihood is better.
+
+Each observed recall updates the model before the next event is scored. The procedure uses the participant’s actual responses throughout. [Simulation](simulation.qmd) instead draws each response from the model and uses the response it drew to update the cue.
+
+## Which events are observable?
+
+For CMR, eCMR and simplified CMR3, each retrieval corresponds to a scored recall. The [stopping and choice equations](../models/cmr.qmd#stopping) specify the event probabilities. Some [historical fits](../template-data.qmd#historical-demonstration-files) condition on how many items the participant recalled. Their scores describe order given that count. Compare likelihoods only when they describe the same observations under the same conditioning assumptions.
+
+In a monitored model a word can come to mind and be withheld. That word can change the chances of every subsequent response. Scoring only the reported words as if they were all the retrievals would miss this effect. The monitored specifications use [behavioural fitting](behaviour.qmd).
+
+[Fitting notebook](../templates/fitting.ipynb) · [Comparing likelihoods and AIC](../evaluation/comparison.qmd) · [Loss functions in Python](../overview/losses.ipynb) · [Likelihood API](../reference/loss-sequence.qmd)

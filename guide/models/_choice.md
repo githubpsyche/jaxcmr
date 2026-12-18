@@ -19,7 +19,7 @@ The recalled item reinstates some of its associated context, changing the cue fo
 ::: {.callout-note collapse="true" appearance="simple"}
 ## Stopping and item choice equations
 
-Reinstate the start vector using the [context update](#study) with $\beta_0$. After recalling item $j$, use its normalised item-to-context input with $\beta_r$. For temporal CMR the support for item $i$ is
+Reinstate the start vector using the [context update](#study) with $\beta_{\mathrm{start}}$. After recalling item $j$, use its normalised item-to-context input with $\beta_{\mathrm{rec}}$. For temporal CMR the support for item $i$ is
 
 $$
 a_i=(M^{CF}\mathbf c)_i+s S_{ji}.
@@ -33,7 +33,7 @@ $$
 
 Here $a$ is the baseline probability of stopping and $g$ is the ratio coefficient. Before the first recall the exponential term is zero. The ceiling reserves a small probability for continuing while items remain. When $U$ is empty, $p_{\mathrm{stop}}=1$.
 
-For item choice the implementation first masks the episodic component, then adds the semantic term. With $m$ the maximum of these values across item slots, each $i\in U$ has weight
+For item choice the implementation first masks the episodic component, then adds the semantic term. With $m$ the maximum of these values across item codes, each $i\in U$ has weight
 
 $$
 w_i=(a_i/m)^\tau+2^{-23}, \qquad

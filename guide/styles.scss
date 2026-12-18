@@ -47,10 +47,45 @@ main.content table code {
   overflow-wrap: anywhere;
 }
 
+// Keep numbers and parameter names intact. Scroll wide notebook output locally.
+main.content .cell-output-display {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+main.content .cell-output-display > a {
+  overflow-wrap: anywhere;
+}
+
+main.content table.dataframe :is(th, td) {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+#inspect-the-model table.dataframe td:nth-last-child(-n+3) {
+  white-space: normal;
+}
+
+#inspect-the-model table.dataframe td:nth-last-child(-n+2) {
+  min-width: 15rem;
+}
+
 // Keep the names in two-column notebook tables readable on narrow screens.
 #parameters > table > thead th:first-child:nth-last-child(2) {
   min-width: min(16rem, 44vw);
   white-space: nowrap;
+}
+
+// Reserve room for model and field names. Only the table scrolls on phones.
+#data-and-fitting-options table {
+  min-width: 37rem;
+  th:first-child, td:first-child code, td:nth-child(3) code { white-space: nowrap; }
+  th:last-child { min-width: 6.25rem; }
+}
+
+#code-the-study-lists-and-responses table th:first-child,
+#add-information-about-lists-and-items table th:first-child {
+  min-width: 8.5rem;
 }
 
 .sidebar-navigation .sidebar-item {

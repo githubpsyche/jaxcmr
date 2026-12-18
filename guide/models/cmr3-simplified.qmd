@@ -1,0 +1,21 @@
+---
+title: "CMR3 — simplified"
+---
+
+Do people tend to recall a negative word after another negative word because each brings back a similar emotional state? `CMR3_simplified` lets positive and negative experiences guide retrieval separately. Every retrieved item is reported and each item can be retrieved only once.
+
+## Parameters
+
+{{< include _cmr3-simplified.md >}}
+
+{{< include _valence.md >}}
+
+## Choice, stopping and fitting
+
+Apply the [CMR stopping and item choice equations](cmr.qmd#stopping) to the combined support above. An item leaves the competition after retrieval. The [sequence likelihood](cmr.qmd#likelihood) includes stopping. Alternatively, fit [behavioural measures](../fitting/behaviour.qmd) by simulation.
+
+## Relationship to the published model
+
+This version retains the valence distinction and the influence of arousal on learning. It omits the postretrieval check and temporary suppression of [monitored CMR3](cmr3-monitored.qmd). The search uses relative-power choice, support-ratio stopping and an additive semantic cue. Published CMR3 uses timed accumulation and semantic associations in context-to-item memory. The fitting notebook resets memory between lists.
+
+[Source code](https://github.com/githubpsyche/jaxcmr/blob/main/jaxcmr/models/additive_semantic_cmr3.py) · [Model factories](../reference/models-factories.qmd) · [Configuration](configure.qmd)

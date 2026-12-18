@@ -1,20 +1,20 @@
-model,subject,pooled,parameter,symbol,status,value,lower,upper,tied_to,reason,meaning
-eCMR_source_only,-1,True,encoding_drift_rate,βₑ,free,0.30852187852900315,2.220446049250313e-16,0.9999999999999998,,,How much a studied item changes temporal context.
-eCMR_source_only,-1,True,start_drift_rate,β₀,free,0.05358611270157021,2.220446049250313e-16,0.9999999999999998,,,How strongly the start of the list is cued before recall.
-eCMR_source_only,-1,True,recall_drift_rate,βᵣ,free,0.7539429659230833,2.220446049250313e-16,0.9999999999999998,,,How much a recalled item changes temporal context.
-eCMR_source_only,-1,True,learning_rate,L,free,0.19727885961594815,2.220446049250313e-16,0.9999999999999998,,,Weight of learned context in the cue retrieved by an item.
-eCMR_source_only,-1,True,shared_support,b,free,78.26889889966446,2.220446049250313e-16,100.0,,,Initial support from another item's context unit.
-eCMR_source_only,-1,True,item_support,d,free,47.9223071127235,2.220446049250313e-16,100.0,,,Initial support from the item's own context unit.
-eCMR_source_only,-1,True,primacy_scale,A,free,6.627896186922968,2.220446049250313e-16,100.0,,,Extra learning strength at the first study position.
-eCMR_source_only,-1,True,primacy_decay,k,free,65.81091998544078,2.220446049250313e-16,100.0,,,How quickly the early study advantage fades.
-eCMR_source_only,-1,True,choice_sensitivity,τ,free,48.64325479276499,2.220446049250313e-16,100.0,,,How strongly higher evidence favours a candidate.
-eCMR_source_only,-1,True,semantic_scale,s,free,3.0812007076129273,2.220446049250313e-16,10.0,,,Weight of similarity to the last recall. Requires a matrix.
-eCMR_source_only,-1,True,learn_after_context_update,,fixed,False,,,,,Learn with context after each study update.
-eCMR_source_only,-1,True,allow_repeated_recalls,,fixed,False,,,,,Keep recalled items available.
-eCMR_source_only,-1,True,emotion_scale,E,free,3.3262623315033495,2.220446049250313e-16,10.0,,,Strength of source learning for emotional items.
-eCMR_source_only,-1,True,emotion_encoding_drift_rate,βₑˢ,fixed,1.0,,,,,How much a studied item changes source context.
-eCMR_source_only,-1,True,emotion_recall_drift_rate,βᵣˢ,tied,0.7539429659230833,,,recall_drift_rate,,How much a recalled item changes source context.
-eCMR_source_only,-1,True,temporal_emotion_scale,T,inactive,,,,,No temporal enhancement,Extra temporal learning for emotional items.
-eCMR_source_only,-1,True,modulate_emotion_by_primacy,,fixed,True,,,,,Multiply emotional source learning by primacy.
-eCMR_source_only,-1,True,phi_emot_modulates_temporal,,fixed,False,,,,,Enhance temporal learning for emotional items.
-eCMR_source_only,-1,True,modulate_temporal_emotion_by_primacy,,inactive,,,,,No temporal enhancement,Multiply the temporal enhancement by primacy.
+model,subject,pooled,trials,free_parameters,converged,log_likelihood,AIC,parameter,symbol,status,value,lower,upper,tied_to,reason,meaning,neutral
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,encoding_drift_rate,βₑ,free,0.30852187852900315,2.220446049250313e-16,0.9999999999999998,,,How much a studied item changes temporal context.,0 leaves temporal context unchanged during study.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,start_drift_rate,β₀,free,0.05358611270157021,2.220446049250313e-16,0.9999999999999998,,,How strongly the start of the list is cued before recall.,0 preserves the context at the end of study.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,recall_drift_rate,βᵣ,free,0.7539429659230833,2.220446049250313e-16,0.9999999999999998,,,How much a recalled item changes temporal context.,0 prevents temporal reinstatement. Check tied rates.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,learning_rate,L,free,0.19727885961594815,2.220446049250313e-16,0.9999999999999998,,,Weight of learned context in the cue retrieved by an item.,0 prevents new item-to-context learning.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,shared_support,b,free,78.26889889966446,2.220446049250313e-16,100.0,,,Initial support from another item's context unit.,0 removes initial support from other item units.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,item_support,d,free,47.9223071127235,2.220446049250313e-16,100.0,,,Initial support from the item's own context unit.,Set equal to shared_support to remove the matching advantage.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,primacy_scale,A,free,6.627896186922968,2.220446049250313e-16,100.0,,,Extra learning strength at the first study position.,0 removes primacy.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,primacy_decay,k,free,65.81091998544078,2.220446049250313e-16,100.0,,,How quickly the early study advantage fades.,0 gives a constant increment. Use primacy_scale = 0 to remove it.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,choice_sensitivity,τ,free,48.64325479276499,2.220446049250313e-16,100.0,,,How strongly higher evidence favours a candidate.,1 gives proportional choice. There is no off setting.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,semantic_scale,s,free,3.0812007076129273,2.220446049250313e-16,10.0,,,Weight of similarity to the last recall. Requires a matrix.,0 removes the semantic cue.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,learn_after_context_update,,fixed,False,,,,,Learn with context after each study update.,False uses the preceding context.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,allow_repeated_recalls,,fixed,False,,,,,Keep recalled items available.,False excludes repeats. Set by the specification.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,emotion_scale,E,free,3.3262623315033495,2.220446049250313e-16,10.0,,,Strength of source learning for emotional items.,0 removes source support with multiplicative learning. Check tied effects.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,emotion_encoding_drift_rate,βₑˢ,fixed,1.0,,,,,How much a studied item changes source context.,0 prevents source drift during study.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,emotion_recall_drift_rate,βᵣˢ,tied,0.7539429659230833,,,recall_drift_rate,,How much a recalled item changes source context.,0 prevents source drift during retrieval.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,temporal_emotion_scale,T,inactive,,,,,No temporal enhancement,Extra temporal learning for emotional items.,0 removes extra temporal learning.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,modulate_emotion_by_primacy,,fixed,True,,,,,Multiply emotional source learning by primacy.,False uses additive learning.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,phi_emot_modulates_temporal,,fixed,False,,,,,Enhance temporal learning for emotional items.,False omits temporal enhancement. Set by the specification.
+eCMR_source_only,-1,True,492,11,False,-7529.306078880864,15080.612157761729,modulate_temporal_emotion_by_primacy,,inactive,,,,,No temporal enhancement,Multiply the temporal enhancement by primacy.,False uses a constant increment.

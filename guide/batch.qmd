@@ -1,0 +1,108 @@
+---
+title: Running notebooks in batches
+---
+
+To run the same procedure for several conditions or models, supply the settings from outside the notebook. Quarto can execute a single notebook and produce an HTML report. Papermill can also prepare a set of notebooks for you to inspect before running any of them.
+
+Both use the tagged parameters cell. Give each job its own output folder and check the [working directory](running-templates.qmd#paths-and-working-directories). For a named model, supply `model`, `fixed` and `free`. For a custom factory, supply the complete `model_configs` dictionary. That configuration takes precedence over named settings and `similarity_path`. See [Optimization](fitting/optimization.qmd) for the search settings.
+
+## Execute a report with Quarto
+
+With [Quarto installed](https://quarto.org/docs/get-started/), you can execute a
+notebook with overrides and render its results to HTML. Python parameter injection uses Papermill, which the repository's default `uv sync`
+already installs. For this example, run from the repository root and select the
+environment for Quarto using the command for your shell:
+
+::: {.panel-tabset}
+
+### macOS / Linux
+
+```bash
+export QUARTO_PYTHON="$(uv run python -c 'import sys; print(sys.executable)')"
+```
+
+### Windows PowerShell
+
+```powershell
+$env:QUARTO_PYTHON = (uv run python -c "import sys; print(sys.executable)")
+```
+
+:::
+
+Save the settings for the third recall in `pnr-third.yml`:
+
+```yaml
+output_positions: [2]
+output_dir: results/pnr-third
+```
+
+Run the notebook with these settings on either platform:
+
+```text
+quarto render templates/pnr.ipynb --execute --execute-params pnr-third.yml --output pnr-third.html
+```
+
+Quarto normally executes from the notebook's directory; the template's root lookup
+handles that. An injected `project_root` also works for notebooks prepared outside
+the project. The website build does not execute notebooks.
+
+Output positions are zero-based, so `[2]` selects the third response.
+The explicit `--execute` runs the notebook; rendering an `.ipynb` without it
+normally displays its stored results. The website displays saved example outputs.
+
+## Prepare independent jobs with Papermill
+
+For a cluster batch, it can be useful to inspect the complete set of jobs
+before executing any of them. Papermill's `prepare_only=True` creates a
+configured notebook for each job. From the repository root, the following Python cell prepares two
+fitting runs that differ only in optimization seed and output folder:
+
+```{python}
+#| eval: false
+#| code-summary: "Prepare two fitting jobs without running them"
+
+from pathlib import Path
+import nbformat
+import papermill as pm
+
+jobs = Path("analyses/rendered")
+jobs.mkdir(parents=True, exist_ok=True)
+for seed in [0, 1]:
+    path = jobs / f"fitting_seed_{seed}.ipynb"
+    prepared = pm.execute_notebook(
+        "templates/fitting.ipynb", str(path),
+        parameters={"model": "eCMR_source_only", "seed": seed, "fit_hyperparams": {}, "output_dir": f"results/fitting-seed-{seed}"},
+        prepare_only=True,
+    )
+    # Stored example results are not results from this new job.
+    for cell in prepared.cells:
+        if cell.cell_type == "code":
+            cell.outputs = []
+            cell.execution_count = None
+    nbformat.write(prepared, path)
+```
+
+For another named model, change `model`. Custom jobs may pass a one-entry `model_configs` dictionary. Preserve the
+project's chosen job boundaries: a model collection does not require running every model in
+each scheduled job. Inspect the injected settings in each notebook. Execute one from the working
+folder with:
+
+```text
+uv run papermill analyses/rendered/fitting_seed_0.ipynb analyses/rendered/fitting_seed_0.ipynb --cwd .
+```
+
+The same prepared notebooks can be transferred with their inputs and run as
+separate Slurm jobs, using the project folder as the working directory. This
+keeps the prepared paths portable: set `--cwd` to the destination project folder, or
+inject its `project_root` when executing. Do not inject a local machine's absolute root
+into jobs intended for a different machine. This matches the [remote-cluster workflow](https://github.com/githubpsyche/sbatch/blob/master/workshop/04-prepare-work-units.qmd):
+maintain a procedure, prepare concrete work units, then schedule their execution.
+Preparing jobs does not fit a model; rendering HTML is a separate presentation step.
+
+For participant jobs, the fitting template uses `pooled=False` and
+`subject_indices=[i]`, where `i` indexes the sorted participant IDs. Simulation
+and parameter exploration can instead vary seeds or parameter values. Choose
+the work unit around the scientific question and keep its inputs and outputs
+explicit. Each new fit produces a JSON record, a parameter CSV and a README. Pass the JSON file to the simulation template to generate responses.
+
+[Run batches of notebooks unattended on Slurm](tutorials/slurm-batch-jobs.qmd) shows how to schedule the prepared jobs on a cluster.

@@ -41,6 +41,10 @@ The JAXCMR [CMR3 factory](models-factories.qmd#jaxcmr.models.cmr3.make_factory) 
 
 These variants are available through custom configurations. Neither factory uses a supplied semantic matrix. Both default to [stopping by output position](components-response.qmd). In the published model, context cues semantic associates, memories carry over across lists and items compete for recall over time. A retrieved item must also pass a context match criterion before it is reported. These features are outside the scope of the two factories.
 
+The named [simplified CMR3](../models/cmr3-simplified.qmd) and [monitored CMR3](../models/cmr3-monitored.qmd) specifications support a separate arousal measure, additive semantic associations and stopping based on retrieval support. The [monitored CMR2](../models/cmr2-monitored.qmd) specification checks the match in temporal context alone.
+
+The specification pages link to the source for these implementations. For examples of carrying memory across lists with the experimental `RecallSession` class, see [Recall across lists](../models/sessions.qmd).
+
 ## Repeated presentations
 
 [Positional CMR](models-positional.qmd) learns an association at each study position. If an item occurs twice, both positions can contribute to the probability of recalling that item. The response policy evaluates the available study positions. Positional CMR

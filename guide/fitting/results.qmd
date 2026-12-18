@@ -1,0 +1,41 @@
+---
+title: Interpreting fit results
+---
+
+Start with the name of the fitted model, the participants and lists included, and the criterion used to estimate its parameters. A fit to mixed lists alone answers a different question from a fit to all the lists in the experiment.
+
+## Read the parameter table
+
+Each row describes one parameter for a fitted set of estimates. `subject = -1` identifies the single set fitted to all participants together. Individual fits use the participant identifiers from the data. The fit statistics repeat across parameter rows. Count each fitted set once.
+
+- **Free** parameters were estimated within the reported bounds. Check whether the estimates are close to either bound.
+- **Fixed** parameters retained the values specified for the fit.
+- **Tied** parameters took their values from the indicated parameter. For example, eCMR ordinarily uses the same drift rate to reinstate temporal and source context.
+- **Inactive** parameters had no effect on this fit. A missing similarity matrix makes `semantic_scale` inactive.
+
+The `neutral` column describes how to remove an effect, where possible. For example, `fixed = {"semantic_scale": 0}` removes the semantic cue. For parameters with no off setting, the column explains what a reference value does. A fixed value can be outside the default estimation bounds.
+
+Only free parameters count towards `free_parameters`. Check [convergence](optimization.qmd) before interpreting the estimates. A likelihood fit reports [log likelihood and AIC](../evaluation/comparison.qmd). A behavioural fit reports [MSE and the contribution of each measure](behaviour.qmd).
+
+## Keep the files together
+
+| File | Use |
+|---|---|
+| `.json` | Reproduce the model settings and estimates in [simulation](simulation.qmd), [parameter shifting](parameter-shifting.qmd) or a [pooled comparison](../evaluation/comparison.qmd). Keep the original data and any separate similarity file. |
+| `_parameters.csv` | Open the numeric estimates, constraints and fit statistics in a spreadsheet or analysis program. |
+| `_README.txt` | Check the meanings of the columns for this fit. |
+
+## Inspect a fit or start a search
+
+To review an existing fit, open its parameter CSV. In this [example table](../templates/results/fits/Dupertuys2026_CMR_fit_best_of_4_parameters.csv), `log_likelihood` is the sum of the log probabilities of the reported responses and stopping events. The notebook abbreviates it as LL. The `AIC` column gives the complexity-adjusted score for the same fit. These two columns appear for likelihood fits. For MSE fits, look for `mse` and the contributions of the selected measures.
+
+The [fitting notebook](../templates/fitting.ipynb) starts a fresh search every time you run *Estimate parameters*. For example, to put the three files in a folder called `december`, set
+
+```python
+output_dir = "results/december"
+fit_filename = "mixed.json"
+```
+
+The first run writes `mixed.json`, `mixed_parameters.csv` and `mixed_README.txt`. If any of these names is taken, the next run uses `mixed_002` for all three. Leave `fit_filename = None` to form a name from the dataset, model and search settings. Change `seed` to try different starting values.
+
+For a methods section, record the [specification](../models/index.qmd), any changes to its defaults, the observations included, pooling, fitting criterion and search settings. Include the scoring and stopping assumptions when reporting a fit.

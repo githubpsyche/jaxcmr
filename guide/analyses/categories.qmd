@@ -8,6 +8,8 @@ Suppose participants study emotional and neutral photographs. We can ask whether
 
 For each participant and condition, count eligible presentations of a category and divide the number recalled by that count. Suppose a participant recalled 1 of 2 emotional items presented first and 3 of 8 presented elsewhere. Their emotional recall rate is 4/10. Positions with more presentations contribute more to this rate.
 
+![On mixed lists, participants recalled 72.2% of emotional photographs and 55.8% of neutral photographs. Each pure list contains only one category, so it supplies just one point.](../templates/results/cat_recall_rate/example.png){#fig-cat-recall-rate fig-alt="Category recall rates with 95% confidence intervals. Emotional photographs have the higher mean on mixed lists. The two pure conditions each have a single estimate."}
+
 The [category recall notebook](../templates/cat_recall_rate.ipynb) uses `category_field = "valence"` and `category_values = [-1, 0]` for emotional and neutral pictures. Padding is excluded, even though it can have the same valence code as a neutral item. A `valid_field` can restrict the eligible observations to those with finite positive flags. A response credits every eligible presentation of that item once. Further recalls of the same item add no credit.
 
 If a category is absent, the rate is undefined. For example, a pure neutral list supplies no estimate of emotional recall. The [participant CSV](../templates/results/cat_recall_rate/participant_category_rates.csv) has a column for each category. The [tutorial](../tutorials/template-tour.ipynb#measure-the-difference-in-recall) compares them on mixed lists.
@@ -16,9 +18,11 @@ If a category is absent, the rate is undefined. For example, a pure neutral list
 
 ## Recall probability within study position {#position}
 
-The [category SPC notebook](../templates/cat_spc.ipynb) calculates a separate proportion for each category at each study position. For the example above, the emotional curve starts at 1/2. Its next point uses only the lists on which an emotional picture appeared second.
+The [category SPC notebook](../templates/cat_spc.ipynb) calculates a separate proportion for each category at each study position. The hypothetical participant above recalled one of the two emotional pictures presented first, giving a score of 1/2 at position 1. The figure below shows the group means from the photograph study.
 
-A participant may contribute to one category but have no observations of the other at that position. Check `n` before comparing the two means. The default figure uses mixed lists. The [participant CSV](../templates/results/cat_spc/participant_cat_spc.csv) includes the category code and study position.
+![At position 9 on mixed lists, 94 participants contributed to the emotional mean (80.9%) and 97 to the neutral mean (49.0%). A participant could contribute to both if they saw different categories there on different lists.](../templates/results/cat_spc/example.png){#fig-cat-spc fig-alt="Two serial position curves for mixed lists. The mean for emotional photographs is higher at each study position. The gap is widest at position nine."}
+
+A participant may contribute to one category but have no observations of the other at that position. Check `n` before comparing the two means. The [participant CSV](../templates/results/cat_spc/participant_cat_spc.csv) includes the category code and study position.
 
 [Category SPC functions](../reference/analyses-cat_spc.qmd) · [Group estimates](../templates/results/cat_spc/summary_intervals.csv)
 
@@ -28,6 +32,8 @@ After an emotional recall, suppose two emotional and one neutral photograph rema
 
 The [category-CRP notebook](../templates/catcrp.ipynb) divides the number of observed transitions of each type by the opportunities for that type across a participant’s lists. The two probabilities can sum to more or less than one. On a pure list, the between-category probability is undefined. Even with both categories available, the chance of staying depends on how many remaining items belong to each category.
 
+![On mixed lists, the mean probability of staying was 50.8% and that of switching was 50.4%. Each point counts only the occasions when that move was possible.](../templates/results/catcrp/example.png){#fig-catcrp fig-alt="Transition probabilities for the same and different categories on mixed lists. Both points lie close to 0.5 and have overlapping confidence intervals."}
+
 The notebook uses the same [bin counting rule as distance-CRP](distance-crp.qmd#count-transitions-and-opportunities), grouping by same versus different category. Each vocabulary ID must have a consistent category across the selected lists. Use `category_features_path` to supply a separate lookup, and `feature_column` to select a column when the file has several.
 
 [Category transition function](../reference/analyses-distcrp.qmd#jaxcmr.analyses.distcrp.plot_cat_crp) · [Participant probabilities](../templates/results/catcrp/participant_catcrp.csv) · [Group estimates](../templates/results/catcrp/summary_intervals.csv)
@@ -35,3 +41,5 @@ The notebook uses the same [bin counting rule as distance-CRP](distance-crp.qmd#
 ## Compare categories
 
 All three figures give [equal weight to participants](aggregation.qmd) with a defined score at each point. For a within-participant contrast, use the IDs in the participant table to match the observations. The [confidence interval example](intervals.qmd#contrasts) shows how to estimate uncertainty for the difference between the two category rates.
+
+[Recall analyses in Python](../overview/analyses.ipynb) · [Analysis API](../reference/analyses.qmd)

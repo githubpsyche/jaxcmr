@@ -49,7 +49,6 @@ def search_settings(algorithm: str, free: Mapping, overrides: Mapping) -> dict:
             "init": "latinhypercube",
             "polish": False,
             "display_iterations": False,
-            "progress_bar": False,
         }
     else:
         defaults = {}

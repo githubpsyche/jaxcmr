@@ -129,14 +129,11 @@ def test_rank_figures_draw_exported_intervals_under_both_layouts(tmp_path, monke
 
 
 
-def test_inspecting_a_missing_fit_never_runs_an_optimizer(tmp_path):
-    with pytest.raises(FileNotFoundError, match="missing.json"):
-        run_analysis("fitting", {
-            "project_root": str(tmp_path),
-            "fit_action": "inspect",
-            "saved_fit_paths": {"example": "missing.json"},
-        })
-    assert not (tmp_path / "results").exists()
+def test_fitting_has_no_inspection_or_reuse_controls():
+    notebook = json.loads((ROOT / "templates/fitting.ipynb").read_bytes())
+    source = "".join("".join(cell["source"]) for cell in notebook["cells"])
+    for setting in ("fit_action", "fit_if_missing", "saved_fit_paths"):
+        assert setting not in source
 
 
 def test_response_reuse_and_forced_regeneration(tmp_path, response_settings, monkeypatch):
@@ -230,13 +227,12 @@ def test_two_separate_fits_share_a_dataset_but_keep_distinct_records(tmp_path):
         "similarity_path": None,
         "model": "eCMR_source_only",
         "fit_alg_path": "jaxcmr.fitting.ScipyDE",
-        "fit_action": "fit_if_missing",
         "fit_hyperparams": {"num_steps": 1, "pop_size": 2, "best_of": 1},
     }
     paths = {}
     for label, changes in [("ratings", fixed), ("zero", fixed | {"semantic_scale": 0})]:
         run = run_analysis("fitting", options | {"fixed": changes})
-        assert run["models_to_fit"] == ["eCMR_source_only"]
+        assert list(run["records"]) == ["eCMR_source_only"]
         paths[label] = str(run["fit_paths"]["eCMR_source_only"])
         assert (
             Path(paths[label])
@@ -245,7 +241,7 @@ def test_two_separate_fits_share_a_dataset_but_keep_distinct_records(tmp_path):
         )
     assert paths["ratings"] != paths["zero"]
     repeat = run_analysis("fitting", options | {"fixed": fixed})
-    assert not repeat["models_to_fit"]
+    assert repeat["fit_paths"]["eCMR_source_only"].name.endswith("_003.json")
     compared = run_analysis(
         "model_comparison",
         {
@@ -290,12 +286,18 @@ def test_named_search_and_simulation_use_same_policy(tmp_path, response_settings
     assert "primacy_decay" not in search["sampling_transforms"]
     assert len(saved["diagnostics"][0]["restarts"]) == 4
     assert np.isfinite(saved["fitness"]).all()
-    assert not run_analysis("fitting", settings)["models_to_fit"]
+    original = path.read_bytes()
+    repeated = run_analysis("fitting", settings)
+    assert repeated["fit_paths"]["CMR"].name == path.stem + "_002.json"
+    assert path.read_bytes() == original
+    with path.with_name(path.stem + "_parameters.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == len(saved["parameter_rows"])
+    for row in rows:
+        assert row["subject"] == "-1" and row["neutral"]
+        assert float(row["log_likelihood"]) == pytest.approx(-saved["fitness"][0])
+        assert float(row["AIC"]) == pytest.approx(2 * (saved["fitness"][0] + len(saved["free"])))
     fit_paths = {"CMR": str(path)}
-    inspected = run_analysis(
-        "fitting", job | {"fit_action": "inspect", "saved_fit_paths": fit_paths}
-    )
-    assert not inspected["models_to_fit"]
     result = run_analysis(
         "simulation",
         job | {"fit_paths": fit_paths, "experiment_count": 3, "redo_figures": False},
@@ -307,3 +309,114 @@ def test_named_search_and_simulation_use_same_policy(tmp_path, response_settings
         np.sort((responses > 0).sum(axis=1)),
         np.sort(np.repeat((data["recalls"] > 0).sum(axis=1), 3)),
     )
+
+
+def test_monitored_fit_with_behavioural_targets(tmp_path):
+    from jaxcmr.specifications import configure_model
+
+    name = "CMR2_monitored"
+    fixed = dict.fromkeys(configure_model(name)["parameters"]["free"], 0.5)
+    fixed.pop("recall_drift_rate")
+    settings = {
+        "project_root": str(tmp_path),
+        "model": name,
+        "fixed": fixed,
+        "output_dir": "december-results",
+        "fit_filename": "december.json",
+        "max_subjects": 2,
+        "simulation_count": 2,
+        "fit_hyperparams": {"num_steps": 1, "best_of": 1, "pop_size": 2},
+        "mse_weights": {"spc": 2, "recall_count": 1},
+    }
+    with pytest.raises(ValueError, match="MSE|mse"):
+        run_analysis("fitting", settings | {"fitting_criterion": "likelihood"})
+    out = run_analysis("fitting", settings)
+    path = out["fit_paths"][name]
+    assert path == tmp_path / "december-results" / "december.json"
+    assert path.with_name("december_README.txt").exists()
+    assert not path.with_name("december_summary.csv").exists()
+    with path.with_name("december_parameters.csv").open() as source:
+        row = next(csv.DictReader(source))
+    assert "AIC" not in row and "log_likelihood" not in row
+    assert float(row["mse"]) == pytest.approx(
+        float(row["contribution_spc"]) + float(row["contribution_recall_count"])
+    )
+    repeat = run_analysis("fitting", settings)
+    assert repeat["fit_paths"][name].name == "december_002.json"
+    changed = run_analysis("fitting", settings | {"simulation_seed": 123})
+    assert changed["fit_paths"][name].name == "december_003.json"
+    run = {"project_root": str(tmp_path), "fit_paths": {"A": str(path)}, "redo_figures": False}
+    simulated = run_analysis("simulation", run | {"experiment_count": 2})
+    assert simulated["simulations"]["A"]["recalls"].shape == (16, 12)
+    with pytest.raises(ValueError, match="AIC requires"):
+        run_analysis("model_comparison", run | {
+            "fit_paths": {"A": str(path), "B": str(changed["fit_paths"][name])}
+        })
+
+
+def test_holdout_excludes_every_list_of_one_participant(tmp_path, response_settings):
+    from jaxcmr.specifications import configure_model
+
+    fixed = dict.fromkeys(configure_model("CMR")["parameters"]["free"], 0.5)
+    fixed.pop("recall_drift_rate")
+    settings = {
+        "project_root": str(tmp_path),
+        "data_path": response_settings["data_paths"][0],
+        "held_out_subjects": [3],
+        "fixed": fixed,
+        "fit_hyperparams": {"num_steps": 2, "best_of": 1, "screening_size": 4, "screening_batch_size": 2},
+    }
+    fold = run_analysis("leave_one_out", settings)
+    assert set(fold["subjects"][fold["train"]]) == {1, 2, 4}
+    assert set(fold["subjects"][fold["test"]]) == {3}
+    with fold["path"].open() as source:
+        (row,) = csv.DictReader(source)
+    assert int(row["training_lists"]) == 6 and int(row["test_lists"]) == 2
+    assert float(row["log_likelihood"]) == pytest.approx(2 * float(row["log_likelihood_per_list"]))
+
+
+def test_saved_list_scores_compare_without_loading_data_or_fitting(tmp_path):
+    """Use only the score file, even when no observation file is present."""
+    out = run_analysis("model_comparison", {
+        "project_root": str(tmp_path),
+        "data_path": "not-used.mat",
+    })
+    assert not out["records"]
+    rows = out["comparison"]
+    assert [row["Model"] for row in rows] == ["Source only", "Broad"]
+    assert [row["Free parameters"] for row in rows] == [13, 13]
+    np.testing.assert_allclose(
+        [row["AIC"] for row in rows],
+        [16375.572801461361, 16386.2024390092], rtol=0, atol=1e-9,
+    )
+    assert rows[1]["Delta AIC"] == pytest.approx(10.62963754784)
+    assert (out["output_dir"] / "pooled_model_comparison.csv").is_file()
+    assert not (out["output_dir"] / "model_parameters.csv").exists()
+
+
+@pytest.mark.parametrize("field, value, problem", [
+    ("dataset", "different", "same dataset"),
+    ("likelihood", "items_only", "same likelihood"),
+    ("stopping_rule", "other", "same stopping_rule"),
+    ("list_id", "3", "same lists"),
+    ("list_id", "1", "Duplicate"),
+    ("free_parameters", "3", "Inconsistent"),
+    ("log_likelihood", "nan", "log probability"),
+    ("log_likelihood", "2", "log probability"),
+])
+def test_saved_list_score_requirements(tmp_path, field, value, problem):
+    from jaxcmr.reporting import read_pooled_scores
+
+    rows = [
+        dict(model=name, list_id=trial, free_parameters=2, log_likelihood=-1,
+             dataset="study", likelihood="sequence", stopping_rule="ratio")
+        for name in ("One", "Two") for trial in (1, 2)
+    ]
+    rows[-1][field] = value
+    path = tmp_path / "scores.csv"
+    with path.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    with pytest.raises(ValueError, match=problem):
+        read_pooled_scores(path)

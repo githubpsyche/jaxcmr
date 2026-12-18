@@ -2,6 +2,8 @@
 title: About the example data
 ---
 
+For the fields shared by all studies, see [The JAXCMR data format](data/index.qmd). [From data to model comparison](tutorials/template-tour.ipynb) uses the observations described here.
+
 ## The experiment
 
 In this experiment, Dupertuys and colleagues asked whether emotion changes both
@@ -49,20 +51,21 @@ The supplied file contains **492 list records**: 246 mixed, 123 pure-emotional
 and 123 pure-neutral. Photographs are represented by item identifiers, and
 recall responses by scored sequences. Buffer photographs are excluded, so the
 study positions used in these templates refer to the twelve target photographs.
-One pure-emotional record contains eleven valid target items and a padded slot;
+One pure-emotional record contains eleven valid target items and a padded position;
 the fixed-length analyses identify and exclude that record.
 
 | Field | Meaning in these procedures |
 |---|---|
 | `subject` | Participant identifier, retained when simulating. |
+| `listLength` | Number of study positions on a list. For equal lengths, you can supply one number for every list in the file. |
 | `list_type` | Whole-list condition: 1 = mixed, 2 = pure emotional, 3 = pure neutral. |
-| `pres_itemnos` | Studied item codes within a trial; zero is a padded slot. |
+| `pres_itemnos` | Studied item codes within a trial; zero is a padded position. |
 | `pres_itemids` | Global picture identifiers used to align the distance matrix and categories. |
-| `recalls` | One-based **study positions** of recalled items; zero is an unused response slot. |
+| `recalls` | One-based **study positions** of recalled items; zero is an unused recall position. |
 | `valence` | Category at each study position: −1 = emotional, 0 = neutral. Check valid study items before counting categories. |
 
 Study positions and item identities are different: a recall code of 3 points to
-the third study slot, whose global picture identifier is found in `pres_itemids`.
+the third study position, whose global picture identifier is found in `pres_itemids`.
 
 ## Choosing a similarity matrix
 
@@ -83,7 +86,7 @@ The model uses the selected similarities directly. The distance analyses use one
 
 Selections are made in notebook cells and leave the source file unchanged:
 
-- Fitting uses all 492 lists by default. Pooled comparison uses the observations recorded in the supplied fits.
+- Fitting uses all 492 lists by default. When comparing JAXCMR fits, the notebook uses the lists recorded in those fits.
 - **SPC, PNR, stopping and temporal organization:** the 491 complete twelve-item
   lists.
 - **Conditional response probability by item distance:** the 246 mixed lists, using the supplied distance matrix.
@@ -93,9 +96,24 @@ Selections are made in notebook cells and leave the source file unchanged:
 
 Each participant with a defined score at a given point receives [equal weight](analyses/aggregation.qmd). When fewer than two people contribute, the [confidence limits](analyses/intervals.qmd) are blank. When two or more people contribute identical scores, both limits equal the mean. For example, the first point on the mixed-list stopping curve is zero for all 123 participants.
 
+## Fitting, simulation and comparison inputs {#simulation-example}
+
+[Download all four inputs](downloads/JAXCMR-example-inputs.zip){download=""} or choose a file below. The templates copy the files they need from JAXCMR. To use the ZIP in Colab, upload it in the Files panel and run `!unzip -n JAXCMR-example-inputs.zip` from your project folder. This keeps the paths below intact.
+
+| Input | Path in the project |
+|---|---|
+| [Study lists, recalls and ratings](templates/data/Dupertuys2026.mat){download=""} | `data/Dupertuys2026.mat` |
+| [Pooled CMR fit](templates/data/examples/Dupertuys2026_CMR_fit_best_of_4.json){download=""} | `data/examples/Dupertuys2026_CMR_fit_best_of_4.json` |
+| [Pooled eCMR fit with emotional enhancement fixed at zero](templates/data/examples/Dupertuys2026_eCMR_source_only_fit_best_of_4.json){download=""} | `data/examples/Dupertuys2026_eCMR_source_only_fit_best_of_4.json` |
+| [Per-list scores for the emcr3 comparison](templates/data/examples/Dupertuys2026_emcr3_scores.csv){download=""} | `data/examples/Dupertuys2026_emcr3_scores.csv` |
+
+The [simulation plots](templates/simulation.ipynb#example-results) and [parameter shifts](templates/parameter_shifting.ipynb#example-results) use the 17 December CMR fit to 492 lists, with semantic ratings from the MAT file and a model that predicts stopping. The [fitting notebook](templates/fitting.ipynb#example-results) shows a separate run with the same settings. Small numerical differences can affect simulated sequences.
+
+The two JSON files illustrate how to rescore saved estimates. Fixing emotional enhancement at zero gave the same likelihood in these two fits. The [saved-score comparison](evaluation/comparison.qmd#saved-scores) uses an earlier sample of 122 participants and 488 lists. Keep those scores separate from the 492-list fits.
+
 ## Archived practice fits
 
-For these records, choose `data_path = "data/Dupertuys2026.h5"`. The saved fits record that file and its checksum.
+For these records, choose `data_path = "data/Dupertuys2026.h5"`. The practice fits used the HDF5 copy of the observations and a separate file of semantic similarities.
 
 These older records used the corrected observations and semantic ratings. They imposed the observed recall count, ran just two generations of differential evolution and did not converge. The saved responses contain one simulation per list. Use these files only to inspect the earlier procedure. They do not represent the [current named specifications](models/index.qmd).
 
@@ -140,6 +158,6 @@ The files under `data/fits` and `data/simulations` are **historical examples**. 
 
 These earlier fits estimated nine parameters for CMR and ten for each eCMR specification. The likelihood omitted termination and the simulator reproduced the observed number of recalls on each list. Measures of recall order could vary across simulations, but the total number of recalls could not.
 
-Current [named specifications](models/index.qmd) estimate a stopping parameter, include termination in the likelihood and generate recall counts during simulation. Keep each saved fit with the observations and simulation settings used to produce it.
+Current [named specifications](models/index.qmd) generate recall counts during simulation. When fitting by likelihood, termination contributes to the score. Monitored specifications use behavioural measures instead. Keep each saved fit with the observations and simulation settings used to produce it.
 
-Open the [template catalog](templates.qmd) to choose an analysis or model.
+Open the [template catalogue](templates.qmd) to choose an analysis or [compare model specifications](models/index.qmd).

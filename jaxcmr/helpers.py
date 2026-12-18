@@ -160,6 +160,7 @@ def load_data(data_path: str | Path, max_subjects: int = 0) -> RecallDataset:
         or separate numeric variables with one row per trial. For ``.h5``
         and ``.hdf5`` files, use the transposed arrays under ``/data``.
         Both formats require subject, listLength, pres_itemnos and recalls.
+        Supply a single listLength for a common length or one value per list.
     max_subjects : int, optional
         Keep the lowest participant IDs in their original trial order.
         Zero keeps everyone.
@@ -191,6 +192,12 @@ def load_data(data_path: str | Path, max_subjects: int = 0) -> RecallDataset:
         data_arrays = {key: jnp.asarray(value) for key, value in read_mat_trials(path).items()}
     else:
         data_arrays = load_hdf5_arrays(path)
+        lengths = data_arrays["listLength"]
+        count = data_arrays["subject"].size
+        if lengths.size == 1:
+            data_arrays["listLength"] = jnp.broadcast_to(lengths.reshape(()), (count, 1))
+        elif lengths.size != count:
+            raise ValueError("Supply one listLength or one value per study list.")
     if max_subjects != 0:
         data_arrays = limit_to_first_subjects(data_arrays, max_subjects)
     dataset: RecallDataset = {

@@ -10,11 +10,13 @@ Study position tells us when someone saw an item. Output position tells us when 
 | 2 | A | 1, 0, 0, 0 |
 | 3 | B | 2, 0, 0, 0 |
 
-The same observations answer three questions. In each case the notebook first calculates the participant’s curve, then [averages across participants](aggregation.qmd) and [estimates an interval](intervals.qmd) at each point.
+The same observations answer three questions. The figures show each calculation on mixed lists of emotional and neutral photographs from the [Dupertuys study](../template-data.qmd). In each case the notebook first calculates the participant’s curve, then [averages across participants](aggregation.qmd). The bars show [95% confidence intervals](intervals.qmd) for the means.
 
 ## Was the item recalled? {#spc}
 
 The serial position curve (SPC) gives the probability of recalling each studied item at any time. The first item was recalled on lists 1 and 2. Its probability is 2/3, even though it came to mind first only once.
+
+![The mean recall probability for the first photograph on mixed lists was 72.0%. A recall at any output position counts.](../templates/results/spc/example.png){#fig-spc fig-alt="Serial position curve for twelve photographs. Recall is highest at study position one and ranges from about 60% to 66% across the remaining positions."}
 
 The denominator at a position counts lists with an item there. Padding contributes nothing. With `complete_lists_only = True` the template selects complete lists. If shorter lists are included, fewer lists can contribute at later positions. Recalling a repeated study item once credits every eligible presentation. Repeating the response adds no credit.
 
@@ -24,13 +26,15 @@ The denominator at a position counts lists with an item there. Padding contribut
 
 Set `output_positions = [0]` for the first response or `[1]` for the second. The output CSV numbers these responses 1 and 2.
 
+![Here we count only the first response on the same mixed lists. Participants started with the first photograph 33.7% of the time and the last photograph 11.4% of the time.](../templates/results/pnr/example.png){#fig-pnr fig-alt="Probability of first recall by study position. The curve peaks at the first photograph, falls in the middle of the list and rises again towards the end."}
+
 To calculate the probability that the **first study item** was recalled **second**, consider the three lists above.
 
 - On list 1, A was available and recalled second.
 - On list 2, A was recalled first, so it was unavailable.
 - On list 3, A was available but the participant stopped after B.
 
-The plotted probability is 1/2. A list can contribute to the denominator even if the participant stops before the chosen response. The numerator credits each study position of the item recalled at that output. Set `size` high enough to include all presentations of a repeated item.
+In the three-list example, the probability is 1/2. A list can contribute to the denominator even if the participant stops before the chosen response. The numerator credits each study position of the item recalled at that output. Set `size` high enough to include all presentations of a repeated item.
 
 The plot uses `conditional_pnr_with_repeats` within each participant. Calling `pnr` directly divides by all selected lists and would give 1/3 in this example. For the first response on complete lists the denominators agree.
 
@@ -47,4 +51,8 @@ The first zero marks the first opportunity at which no further item was recalled
 
 A list with no recalls contributes a stop at output position 1. The final bin includes sequences that fill every available recording slot. For those lists we do not observe exactly when the participant would have stopped. The plot shades that bin and the CSV identifies it with `terminal_bin`. A final conditional probability of one can arise solely from the recording limit.
 
+![Among mixed lists that reached six recalls, the mean probability of stopping there was 19.8%. The shaded bin groups lists with 11 or more responses.](../templates/results/termination_probability/example.png){#fig-termination-probability fig-alt="Conditional stopping probability starts at zero and rises to 44.6% after ten recalls. The final shaded bin reaches 100% because of the recording limit." width=620}
+
 [Stopping notebook](../templates/termination_probability.ipynb) · [Calculation](../reference/analyses-termination_probability.qmd) · [Participant table](../templates/results/termination_probability/participant_termination_probability.csv)
+
+[Recall analyses in Python](../overview/analyses.ipynb) · [Analysis API](../reference/analyses.qmd)
